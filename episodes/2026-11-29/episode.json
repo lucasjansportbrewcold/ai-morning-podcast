@@ -1,0 +1,13 @@
+{
+  "title": "Writing like an economist: one GPU, a co-trained judge, a meaning check",
+  "summary": "An Oxford economist fine-tuned an open 31B Gemma model on one rented GPU so its revisions pass as economists' own prose far more often than a frontier model with a style guide, using adversarial GRPO against a judge trained alongside it. The catch is that the better it sounds like the author, the more often it changes what the author meant, which makes a meaning check the key part of any AI-editing workflow.",
+  "shownotes": "Prompting does not hide the machine: guided Claude Opus 5.5 loses 119 of 120 blind showings, despite winning on quality 64 of 80 times\nParaphrase inversion: turning style into 5,425 paired examples, with number, citation and similarity screens\nOne A100, three LoRA adapters on a 4-bit Gemma 4 31B, $131.10 in API costs\nStage 1 supervised fine-tuning reaches about 40% outside attribution\nStage 2 adversarial GRPO against a co-trained judge: reward design, penalties, balancing rules and results up to 70.8%\nSelf-recognition: guided Opus scores 21.2% under the GPT judge but 7.7% under Opus\nPilot failures: an untrained judge hurts, and a temperature mismatch pushes the judge below chance\nThe meaning cost: annotator disagreement, run 1 failing the pre-specified fidelity rule, a reversed sign\nLimits, dual use, journal disclosure rules, He and Bu's policy evidence, and NWO's hidden-prompt ban\nTakeaways: a numbers-and-citations gate, claim-level diffs with two model families, a naive-Bayes audit of your own writing, cross-family judges, and the replication repo as an eval template\n\nSources\nhttps://fatih.ai/ai_economist.pdf\nhttps://github.com/kansoy/ai-economist\nhttps://marginalrevolution.com/marginalrevolution/2026/11/can-a-language-model-write-like-an-economist.html\nhttps://arxiv.org/abs/2610.38851\nhttps://paulgp.substack.com/p/ai-in-journals-conferences-and-submissions\nhttps://arxiv.org/abs/2512.06705\nhttps://www.erasmusmagazine.nl/en/?p=196845\n\nVoices: Mia: af_sarah, George: bm_george",
+  "date": "2026-11-29",
+  "guid": "morning-signal-2026-11-29",
+  "published": "2026-11-29T04:15:52+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-11-29/morning-signal-2026-11-29.mp3",
+  "audio_bytes": 12683098,
+  "duration_seconds": 1585.2846666666667,
+  "deep_dive": "Can a language model write like an economist? Kansoy's one-GPU adversarial writer, and why meaning checks are part of the cost",
+  "voices": "Mia: af_sarah, George: bm_george"
+}

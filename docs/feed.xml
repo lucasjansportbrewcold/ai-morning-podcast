@@ -9,6 +9,37 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Writing like an economist: one GPU, a co-trained judge, a meaning check</title>
+      <description>An Oxford economist fine-tuned an open 31B Gemma model on one rented GPU so its revisions pass as economists' own prose far more often than a frontier model with a style guide, using adversarial GRPO against a judge trained alongside it. The catch is that the better it sounds like the author, the more often it changes what the author meant, which makes a meaning check the key part of any AI-editing workflow.
+
+Prompting does not hide the machine: guided Claude Opus 5.5 loses 119 of 120 blind showings, despite winning on quality 64 of 80 times
+Paraphrase inversion: turning style into 5,425 paired examples, with number, citation and similarity screens
+One A100, three LoRA adapters on a 4-bit Gemma 4 31B, $131.10 in API costs
+Stage 1 supervised fine-tuning reaches about 40% outside attribution
+Stage 2 adversarial GRPO against a co-trained judge: reward design, penalties, balancing rules and results up to 70.8%
+Self-recognition: guided Opus scores 21.2% under the GPT judge but 7.7% under Opus
+Pilot failures: an untrained judge hurts, and a temperature mismatch pushes the judge below chance
+The meaning cost: annotator disagreement, run 1 failing the pre-specified fidelity rule, a reversed sign
+Limits, dual use, journal disclosure rules, He and Bu's policy evidence, and NWO's hidden-prompt ban
+Takeaways: a numbers-and-citations gate, claim-level diffs with two model families, a naive-Bayes audit of your own writing, cross-family judges, and the replication repo as an eval template
+
+Sources
+https://fatih.ai/ai_economist.pdf
+https://github.com/kansoy/ai-economist
+https://marginalrevolution.com/marginalrevolution/2026/11/can-a-language-model-write-like-an-economist.html
+https://arxiv.org/abs/2610.38851
+https://paulgp.substack.com/p/ai-in-journals-conferences-and-submissions
+https://arxiv.org/abs/2512.06705
+https://www.erasmusmagazine.nl/en/?p=196845
+
+Voices: Mia: af_sarah, George: bm_george</description>
+      <pubDate>Sun, 29 Nov 2026 04:15:52 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-11-29</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-11-29/morning-signal-2026-11-29.mp3" length="12683098" type="audio/mpeg"/>
+      <itunes:duration>00:26:25</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Thinking in loops: Inkling 2 Mini, Dory and latent reasoning</title>
       <description>Looped transformers reuse the same layers several times per token, trading chain-of-thought tokens for hidden computation, and Inkling 2 Mini and NVIDIA's Dory are the first serious open models built this way. We explain the mechanism, the cost and caching trade-offs, what it means for monitorability, and how to test whether a local looped model beats a dense one on your own tasks.
 

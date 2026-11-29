@@ -1,0 +1,168 @@
+MIA: Morning, Lucas. Sunday, so research gets the whole ride, and today's paper sits uncomfortably close to your day job. Fatih Kansoy at Oxford asks a simple question: can a language model write like an economist?
+GEORGE: Morning. And the answer is roughly: yes, on one rented GPU, and it'll occasionally flip the sign of a result while doing it. Which is exactly why it's worth half an hour.
+MIA: That last bit is the real story for me. But let's build up to it. Start with the baseline, because I think it's the most humbling number in the paper.
+GEORGE: Right. Kansoy takes Claude Opus five point five and gives it everything you'd give a careful research assistant. A writing guide, a list of clichés to avoid, and three published paragraphs to emulate. Then it revises drafts of sixty real paragraphs from economics papers written before twenty twenty-three.
+MIA: And then a blind judge.
+GEORGE: GPT six point one Sol. It sees the economist's original and the Opus revision, each pair in both orders, so a hundred and twenty showings. It picked the economists' own paragraph in a hundred and nineteen of them.
+MIA: A hundred and nineteen out of a hundred and twenty. With a style guide, examples, the lot.
+GEORGE: The lot. And here's the twist. In a separate preliminary trial, forty paragraphs drafted from notes, the same judge preferred the machine's prose on perceived quality sixty-four times out of eighty.
+MIA: But attributed how many to the authors?
+GEORGE: None. Zero.
+MIA: So the judge thinks the machine writes better, and also knows instantly it's the machine.
+GEORGE: Exactly. "Better written" and "passes as the author" are different axes. You can climb one without moving on the other.
+MIA: That matches something I keep running into. I built an editing skill with my whole style guide in it, banned words, preferred phrasings, and the output is clean, fluent, and obviously not me. I could never say why.
+GEORGE: Well, the judge said why. Asked what separates the guided revisions from published text, it named three shifts. Models swap technical words for plain ones. They spell out logical connections the economist left implicit. And they make sentence lengths more uniform.
+MIA: The plain-words one has a lovely example.
+GEORGE: Megginson and Netter, two thousand and one, write "renationalized". Opus turns it into "came back into state hands". And the instruction explicitly said to keep technical terms.
+MIA: That's what drives me mad. You tell it, it agrees, it does it anyway.
+GEORGE: There's a measurable version too. Share of words with three or more syllables: raw GPT drafts twenty-six point two percent, guided Opus twenty-four point six, the authors twenty-three point seven. So the surface statistic moves the right way, and the judge still picks the original a hundred and nineteen times out of a hundred and twenty.
+MIA: My hypothesis: written rules describe the style from the outside. But the model's prior, that pull toward explaining everything to a general reader, is so strong that a few lines of instruction can't beat it. It would need to see thousands of cases.
+GEORGE: And that's precisely the paper's next move. Instead of describing the style, give the model paired examples. He calls it paraphrase inversion.
+MIA: Walk me through it.
+GEORGE: Take a real paragraph by an economist. Have a frontier model paraphrase it, keeping every fact. Now you have a pair: machine-flavoured version, human original. Train a model to map the paraphrase back to the original. Do that a few thousand times and it learns the style shift from examples, not rules.
+MIA: It's clever because the paraphrase is basically a synthetic raw AI draft with the ground truth attached. You get the target for free.
+GEORGE: Think of teaching someone to restore paintings by first aging thousands of paintings in a known way. You always know what the original looked like.
+MIA: Where does the corpus come from?
+GEORGE: Two thousand one hundred and twenty economics and finance papers from nineteen ninety-five to twenty twenty-two, mostly working papers before copy-editing, from NBER and archives like EconStor, IZA and central banks. The pre-twenty twenty-three cut-off is there to avoid text already influenced by AI.
+MIA: Then the filtering. This is the bit I'd actually copy.
+GEORGE: After cleaning, GPT six point one Sol and Claude Sonnet five point five each paraphrased about half of six thousand one hundred and eighteen paragraphs. Then automated checks. Four hundred and ninety-two pairs thrown out because the paraphrase changed a number or a citation. Two hundred and one thrown out because it stayed too close to the original, similarity above zero point eight.
+MIA: Both directions. Too unfaithful and too faithful.
+GEORGE: Yes. A near-identical paraphrase teaches nothing, and one that changed a number teaches the model to invent numbers. That leaves five thousand four hundred and twenty-five pairs, split by paper into training and validation.
+MIA: Split by paper, not paragraph. Good, otherwise an author's voice leaks across the split.
+GEORGE: And every prompt carries context: the journal, the section, and the last sixty words of the preceding paragraph. So the model knows whether it's writing a finance introduction or an economic history section.
+MIA: Now the obvious worry. Train on published economics, test on published economics. Isn't the base model just remembering?
+GEORGE: He takes that seriously. The main test set is a hundred and thirty-seven introduction paragraphs from fifty-nine NBER working papers dated January to November twenty twenty-six, all after Gemma four's pre-training cut-off of January twenty twenty-five. With one caveat he states himself: he didn't check whether earlier versions of those papers circulated before twenty twenty-five.
+MIA: And the older material?
+GEORGE: A second cohort of fifty-four records from nineteen ninety-nine to twenty twenty-two, screened for verbatim recall. Three models get the title and the first half of each paragraph and try to continue it. Ten or more consecutive matching words, or fifteen percent of the distinct eight-word sequences, and it's out. Only Opus tripped it, on four of a hundred and thirty-six candidates.
+MIA: And who wrote the test drafts?
+GEORGE: GPT six point one Sol wrote all hundred and ninety-one. Remember that, it comes back.
+MIA: Okay, the bit that made me sit up. The hardware.
+GEORGE: One NVIDIA A one hundred with eighty gigabytes, on Google Colab, peaking at fifty-three point nine. The base is instruction-tuned Gemma four thirty-one B, quantised to four bits, and on that one frozen base sit three LoRA adapters.
+MIA: Three adapters on one base. Explain why that's the trick.
+GEORGE: Each adapter is a small set of extra weights bolted onto the same frozen model. One is the active writer, the thing being trained. One is a frozen copy of the writer after the first stage, used as an anchor. The third is the judge. So writer, reference and critic all share one thirty-one billion parameter model in memory. Normally that's three models and a cluster.
+MIA: One actor playing three roles with different hats.
+GEORGE: Same brain, different costume, swapped per call.
+MIA: And the money?
+GEORGE: Total API spending for the whole study: a hundred and thirty-one dollars and ten cents. Colab rental on top.
+MIA: That's the part I want you to hear, Lucas. That's a budget a single economist can justify. This isn't a frontier lab result.
+GEORGE: So, stage one. Plain supervised fine-tuning on the pairs, four hours thirty-nine minutes. The metric throughout is outside attribution: how often an outside judge takes the machine text for the authors'. On the twenty twenty-six papers, raw GPT drafts start at six point nine percent under the GPT judge and eight point four under Opus. After stage one: forty point one and forty point five.
+MIA: Versus guided Opus at?
+GEORGE: Twenty-one point two under GPT, seven point seven under Opus.
+MIA: So five thousand examples beat the best prompt by a mile. That's my style-guide answer. Show, don't list.
+GEORGE: I'd put it slightly more carefully. Examples carry information you can't put into words. An economist doesn't know they write "whereas" more than average. You can't write a rule for a habit you're not aware of.
+MIA: Which is a skill-design lesson. I tend to fill skills with rules. Maybe I should ship ten before-and-after pairs instead.
+GEORGE: Probably both, but here the pairs do the heavy lifting. Still, forty percent is halfway. Stage two closes the rest.
+MIA: The adversarial bit.
+GEORGE: It builds on a twenty twenty-six paper by Bou and colleagues, Reinforced Adversarial Learning. You have no verifiable reward for "sounds like an economist", but you do have reference examples. So you train a judge alongside the writer to tell real from generated, and the judge's verdict becomes the reward.
+MIA: A GAN, basically, with language models.
+GEORGE: Same spirit. The original used a thirty-two B writer and a two hundred and thirty-five B judge on a cluster. Kansoy squeezed it onto one four-bit base on one GPU.
+MIA: So first the judge has to be good.
+GEORGE: Right, and the paper checks what a lazy judge would key on. The rule "the longer paragraph is the author" already scores zero point seven one three on held-out pairs.
+MIA: Just length. Seventy-one percent.
+GEORGE: Just length. And a single-word naive Bayes classifier, no context, only word counts, gets zero point eight two four.
+MIA: Which words?
+GEORGE: The economists favoured "note", "fact", "indeed" and "whereas". The supervised writer favoured verbs like "examine", "identify" and "assess".
+MIA: Oh, that's so recognisable. "This paper examines." Every AI-edited abstract I've read this year.
+GEORGE: The pre-trained judge adapter reached zero point nine nine zero on held-out pairs. So it's a very competent critic before the fight starts.
+MIA: Now the reward. I've seen naive adversarial setups just teach the writer to cheat.
+GEORGE: Hence the guardrails. Each step the writer gets eight unseen drafts, four from the corpus pool and four from Brookings Papers on Economic Activity, and writes four revisions of each at temperature zero point seven. The judge scores each against the original, averaged over both presentation orders to remove order bias. The reward is the clipped log-odds that the revision is the author's.
+MIA: And the penalties.
+GEORGE: Minus ten if a number changed, if the word count falls outside zero point seven to one point four times the draft, or if there's no stopping token. Then a length adjustment, because we just saw the judge likes length, so otherwise the writer would pad. And a K L anchor pulling the writer back toward the stage one version, so it doesn't drift into weird text that happens to fool the judge.
+MIA: And the optimiser is GRPO.
+GEORGE: Group relative policy optimisation, no value model. You sample a group of answers to the same prompt, here the four revisions, and each one's advantage is simply how much better it scored than its siblings. Cheap, which is why it fits on one GPU.
+MIA: So what is the writer actually learning?
+GEORGE: To remove whatever cue the judge is using. Lexical habits, length, entropy. Whatever the judge latches onto, the writer is paid to erase, and the judge has to find a new cue.
+MIA: Which only works if neither side runs away with it.
+GEORGE: So there are balancing rules. Judge updates are skipped while its running accuracy is at least zero point nine. The writer pauses when judge accuracy drops below zero point six and resumes at zero point six five. And the run stops after fifteen consecutive paused steps.
+MIA: So the stopping condition is basically "the judge can't keep up any more".
+GEORGE: And both main runs ended exactly that way, after roughly seven hours each.
+MIA: Results.
+GEORGE: On the twenty twenty-six papers, run one passes as the author seventy point eight percent of the time under the GPT judge, run two sixty-eight point two. Under the Opus judge, fifty-five point eight and fifty-four point four.
+MIA: So under GPT, the judge picks the machine over the real economist more often than not.
+GEORGE: Yes, those intervals sit well above fifty. Under Opus the intervals include fifty percent, so the honest reading is that Opus can no longer tell them apart better than chance.
+MIA: And look at the guided Opus line again. Twenty-one point two under GPT, seven point seven under Opus itself.
+GEORGE: The paper calls that consistent with self-recognition, citing Panickssery, Bowman and Feng, twenty twenty-four. Opus sees its own fingerprints and isn't fooled.
+MIA: That's what I'd stamp on every eval dashboard. If your judge is the same family as your writer, the number tells you about the family, not just the text.
+GEORGE: Here it cut against Opus. Either way, the result depends on who sits in the judge's chair.
+MIA: Pooled numbers?
+GEORGE: Over all hundred and ninety-one records and both judges, adversarial training added twenty-one point one points in run one, from thirty-two point five to fifty-three point five percent, and twenty point eight in run two. Intervals roughly fifteen to twenty-seven points, so clearly positive. On the ninety-three records never touched in the pilots, the gains were twenty point two and twenty-one point five.
+MIA: Did it just get longer?
+GEORGE: Mean word count rose only one point four and zero point nine percent. The length correction did its job.
+MIA: And the older cohort?
+GEORGE: That's the sobering one. On the nineteen ninety-nine to twenty twenty-two paragraphs, no version passes fifty percent. The final adversarial writers land between twenty-five and thirty-one and a half. Neither judge credited a single raw draft to the authors.
+MIA: So the headline is really about recent papers. Worth keeping in mind. Any humans in this?
+GEORGE: A small reading test. Twenty-three web visitors, ninety-five responses, most holding or studying for a master's or doctorate. Against raw drafts they found the author's paragraph sixty-one point eight percent of the time. Against the trained writers, forty-one percent. The author calls the sample small and self-selected, so take it as directional.
+MIA: Okay, now my favourite part, because this is where I've actually been burned. The pilots.
+GEORGE: Pilot one used an untrained judge learning online. Its accuracy peaked at zero point six five and ended at zero point five three. And outside attribution got worse: down twelve point seven points under GPT, ten point eight under Opus.
+MIA: So a bad critic actively teaches you bad habits.
+GEORGE: Because the writer optimises whatever noise the judge reacts to. A weak reward signal isn't neutral, it's misleading.
+MIA: And pilot two.
+GEORGE: Pilot two is the gem. The judge had been trained on samples at temperature zero point seven, but the writer sampled at one point zero. Within five steps judge accuracy collapsed from zero point six three to zero point three four. Below chance.
+MIA: Below chance is the tell. It's not confused, it's confidently wrong.
+GEORGE: Exactly. A diagnostic run without training scored zero point two nine to zero point four six at temperature one, versus zero point nine two to one point zero at zero point seven. The author's reading: the judge had learned that lower-entropy prose means machine edit. Hotter sampling looks more varied, so the judge read it as human.
+MIA: So the judge was measuring temperature. Not style.
+GEORGE: A side effect of a sampling setting. Like a sommelier who's only ever tasted cheap wine served cold and decides "cold means cheap". Serve the cheap stuff at room temperature and you get a grand cru.
+MIA: I've had a version of this. An LLM judge for answer quality in a RAG eval, and when I swapped the generator the scores jumped. Turned out the judge mostly liked longer answers with more structure. It wasn't measuring correctness at all.
+GEORGE: Same failure. The matched-temperature restart gained twelve points on the pilot records. Adversarial training only worked once the judge was already competent and the temperatures matched. Though he's careful to say the pilots didn't separate judge pre-training from the matched temperature. Both changed at once.
+MIA: So for anyone building evals: whenever something upstream changes, rerun the judge on a fixed set of known pairs before trusting it.
+GEORGE: If accuracy on known pairs moves, your judge is measuring the pipeline, not the thing.
+MIA: Right. Now the uncomfortable part. Meaning.
+GEORGE: Two blind content annotators, again GPT six point one Sol and Claude Opus five point five, check whether each revision changed the content of the draft. The first finding is about the annotators themselves. GPT flags major changes in twenty point nine percent of the authors' own paragraphs, measured against the draft. Opus flags zero point five percent.
+MIA: Twenty-one versus half a percent on the same text.
+GEORGE: And Cohen's kappa between them is only zero point zero four to zero point three seven, while raw agreement is seventy-six to ninety-two percent.
+MIA: Explain that gap, because it's the most misread statistic in evals.
+GEORGE: Raw agreement looks high because most paragraphs aren't flagged by either, so they agree on "fine" by default. Kappa corrects for the agreement you'd get by chance given how often each one says yes. Once you do that, they barely agree on which paragraphs are actually problems.
+MIA: So the headline agreement hides that they're finding different problems.
+GEORGE: Exactly. Now the writers. The supervised writer gets twenty-eight point three percent major flags under GPT and six point eight under Opus. Guided Opus gets eight point four and zero point five.
+MIA: So the fine-tuned writer already changes meaning far more than the prompted model.
+GEORGE: And adversarial training in run one added another four point two points of major flags under GPT, with an interval from minus three point four to twelve point three. The pre-specified ceiling was ten points. The upper bound exceeds it, so run one fails the fidelity rule. Run two shows zero and minus two point one. It passes.
+MIA: I like that he wrote the rule down in advance and then reported his own run failing it.
+GEORGE: That's the bit I'd hold up as good practice. And the robustness check: count every major flag in run one as a failure, and the gain shrinks from twenty-one point one points to fourteen point one with GPT flags, nineteen point one with Opus flags. Still clearly positive, but smaller.
+MIA: And the qualitative check?
+GEORGE: Opus re-read thirty random flagged revisions. All thirty had real wording differences, and fourteen were judged substantive. One turned "are followed by" into "precipitates".
+MIA: Turning a correlation into a causal claim. In one word.
+GEORGE: In one word. Another reversed the sign of a relation.
+MIA: That's the one that would keep me up at night. A quietly flipped sign in an introduction paragraph that reads beautifully? That sails past a referee.
+GEORGE: And it's structural, not a bug. The writer is paid to sound like the author. Beyond the number check, nothing in that reward pays for faithfulness. So the paper's conclusion: meaning verification is a built-in cost of the workflow, not an afterthought.
+MIA: So who's the user here? Would you rather have a writer that sounds like you, or one that's provably faithful but sounds like a model?
+GEORGE: For research, faithful, without hesitation. Style is nice. A reversed sign is a retraction.
+MIA: I'd push back a bit. I think you want the stylish one and you pay for the check. "Sounds like a model" has a cost too: readers trust it less and skim it. The paper basically puts a price on that trade-off.
+GEORGE: Fair. You don't get the style for free, you get it with a verification bill attached.
+MIA: Skeptic pass. First, fooling an authorship judge isn't writing better economics.
+GEORGE: The paper shows that itself. Sixty-four of eighty quality wins, zero attributions. And optimising attribution can reward meaning drift, as run one shows.
+MIA: Second, the judges.
+GEORGE: GPT sees bigger gains than Opus, Opus's intervals include chance, and the content annotators' kappa goes as low as zero point zero four. Anything resting on one judge family is fragile. It's our October lesson on judge validation, now with numbers.
+MIA: Third, and I think this is the big one. All the test drafts came from GPT six point one Sol.
+GEORGE: Yes. So part of the gain may be undoing GPT's rewriting habits, and GPT may simply be best at spotting its own residue. Less "becoming an economist", more "un-GPT-ing". The paper says drafts from a third model family would test this.
+MIA: What else does he flag himself?
+GEORGE: The task revises a machine paraphrase of a finished paragraph under instructions to preserve content. That's not drafting from notes, which is what people actually do. The design can't separate absorbing tacit conventions from matching surface distributions. The outside judges ran at low reasoning effort. And both runs stopped because the thirty-one B judge couldn't recover, so a larger judge is the natural next step.
+MIA: And there's the dual-use reading. The same recipe makes AI-written text harder to detect.
+GEORGE: Which fits the disclosure picture. Paul Goldsmith-Pinkham listed journal rules in September: the AEA wants a brief description at submission, the Journal of Labor Economics an acknowledgment footnote for LLM writing or substantial rewriting. But of the top fifty RePEc journals, thirty-four had only publisher-level policies, and four had no public requirement he could find.
+MIA: And he puts AI writing at roughly twenty-five to fifty percent of working papers as of this summer. Then there's He and Bu: five thousand one hundred and fourteen journals, more than five point two million papers. About seventy percent of journals have AI policies, mostly disclosure rules, and AI writing rose with no significant difference between journals with and without one. Of seventy-five thousand papers published since twenty twenty-three, only seventy-six explicitly disclosed AI use.
+GEORGE: About zero point one percent.
+MIA: That's the economics of it for me. A disclosure rule without enforcement is cheap talk. And detection is losing, as this paper shows on one GPU.
+GEORGE: Which is roughly where NWO has landed. According to Erasmus Magazine, NWO's updated guideline bans hidden prompts in grant applications, covert instructions aimed at AI reviewers, like white text on white. Tests showed chatbots rated papers with such prompts more favourably.
+MIA: Prompt injection into peer review. Of course.
+GEORGE: Reviewers may not use generative AI and must certify that, though NWO admits it "cannot be ruled out that an external reviewer may still use an AI tool". And they use no AI-detection software, which they consider unreliable.
+MIA: So the practical answer is process controls. Disclosure and meaning checks, not detection.
+GEORGE: Agreed. Let's make it concrete.
+MIA: Lucas, first one, doable this week. Add a meaning-preservation gate to any AI-editing workflow. A Claude skill plus a hook is the obvious shape.
+GEORGE: Start deterministic, exactly as the paper does. Extract the multiset of numbers and the set of citations from input and output, and reject any edit where they differ. A few lines of code, and it catches the worst failures for free. Then a length band, zero point seven to one point four times the input.
+MIA: Then the expensive layer: a claim-level diff. Added or dropped claims, changed hedges, wrong entities, sign flips.
+GEORGE: "Are followed by" to "precipitates" is exactly a changed hedge. Use two annotators from different model families.
+MIA: And when they disagree, don't average it away. Disagreement means a human looks.
+GEORGE: With a kappa of zero point zero four, averaging just blends two different opinions into a number that means nothing.
+MIA: Second, which I love. Run a naive-Bayes style audit on your own writing. Take your pre-twenty twenty-three paragraphs and AI-edited versions, train a single-word classifier. The top-weighted words are your personal "examine, identify, assess" list.
+GEORGE: Then put them into your editing prompt as words to keep or avoid. A tiny version of what the judge learned, but tuned to you.
+MIA: Third.
+GEORGE: If you use an LLM judge for any A B comparison of writing: show both orders, correct for length, and use a judge from a different family than the writer. That twenty-one point two versus seven point seven gap is the warning.
+MIA: And fourth, clone the repo.
+GEORGE: Prompts plus the training, judging and content-check code and the anonymised verdicts are public under MIT. The corpus paragraphs can't be shared, since they're other researchers' work. But a script, run all dot py, reproduces the tables and figures without a GPU and checks the headline numbers.
+MIA: Why bother if you're not retraining?
+GEORGE: Because it shows how the paper-clustered bootstrap and the pre-specified pass-fail rules are coded. That's a reusable template for evaluating your own AI tools with the rules fixed in advance. Retraining needs one eighty gigabyte GPU plus OpenAI and Anthropic keys.
+MIA: One honesty note I appreciated: he says language models were used under his direction to draft and edit the paper itself, and to check its numbers and citations.
+GEORGE: Which is the workflow he's arguing for. The machine drafts, you verify.
+MIA: Things to watch: drafting from notes instead of revising a paraphrase, a third judge family, a bigger internal judge. And for me, non-English writing. Dutch policy prose would be a fascinating test.
+GEORGE: A CPB note has a very particular voice. I'd love to see whether a few thousand pairs could catch it.
+MIA: Somebody should try. That's the ride. Enjoy your Sunday, Lucas.
+GEORGE: See you tomorrow.
