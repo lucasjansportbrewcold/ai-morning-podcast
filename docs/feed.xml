@@ -9,6 +9,36 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Ask Jeeves about inflation: how AI advice flips household spending</title>
+      <description>An NBER RCT with 3,870 Americans finds that a short chat with an AI assistant turns the usual "expect higher inflation, buy the car now" response into belt-tightening, without changing what people understand or believe about inflation. The authors argue that system prompts and model choice could shape how inflation expectations pass into spending; the episode covers their LLM-coded transcript pipeline, the AFM's new Dutch findings, and an advice-direction probe you can build this week.
+
+Deep dive: Gorodnichenko and Heil, 'What Would Jeeves Do? Inflation Expectations, AI Advice, and Household Spending' (NBER WP 36084, November 2026)
+The puzzle: inflation beliefs move, actions barely do - guidance as the missing link
+The 2x2 RCT design: CPI information vs. a GPT-5.4 Mini chatbot, 3,870 respondents, month-later follow-up
+What people ask AI and what it advises: 72% of conversations net spend-less, growing more cautious over the chat
+Headline result: same belief shift, opposite spending response (2SLS, robustness, quasi-random advice)
+Follow, don't learn: no gains in comprehension or narratives, literacy even dips
+The model is the policy: a 41-point swing from the system prompt; 6% to 75% spend-less advice across six models
+The measurement layer: LLM coding of 86,742 sentences and a validation stack that re-estimates the regression
+Dutch angle: AFM occasional paper on generative AI and consumers' financial choices (23 November 2026)
+Skeptic corner: external validity, planned vs. realized spending, experimenter demand
+Takeaways: an advice-direction probe for Dutch money questions, copying the validation stack, logging advice direction in your own agents
+
+Sources
+https://www.nber.org/papers/w36084
+https://philippheil.github.io/WhatWouldJeevesDo_GH.pdf
+https://www.afm.nl/nl-nl/sector/actueel/2026/nov/pb-gen-ai-keuzes-consumenten
+https://www.afm.nl/~/profmedia/files/publicaties/2026/occasional-paper-generatieve-ai-keuzes-consumenten.pdf
+https://www.banken.nl/nieuws/27647/een-op-de-zeven-nederlanders-vraagt-generatieve-ai-om-hulp-bij-geldzaken
+
+Voices: Mia: af_heart, George: bm_george</description>
+      <pubDate>Sun, 06 Dec 2026 05:12:48 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-06</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-06/morning-signal-2026-12-06.mp3" length="11349461" type="audio/mpeg"/>
+      <itunes:duration>00:23:39</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Writing like an economist: one GPU, a co-trained judge, a meaning check</title>
       <description>An Oxford economist fine-tuned an open 31B Gemma model on one rented GPU so its revisions pass as economists' own prose far more often than a frontier model with a style guide, using adversarial GRPO against a judge trained alongside it. The catch is that the better it sounds like the author, the more often it changes what the author meant, which makes a meaning check the key part of any AI-editing workflow.
 

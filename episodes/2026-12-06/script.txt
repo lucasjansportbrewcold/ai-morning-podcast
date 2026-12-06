@@ -1,0 +1,123 @@
+MIA: Morning George. Quick one before we start. If someone told you inflation is going to be higher next year, would you buy a new car right now?
+GEORGE: Textbook answer: yes, buy it before the price goes up. Honest answer: I'd probably ask a chatbot what to do.
+MIA: And that is exactly the paper we're spending this whole Sunday on. It's a new NBER working paper by Yuriy Gorodnichenko and Philipp Heil, called "What Would Jeeves Do? Inflation Expectations, AI Advice, and Household Spending". November twenty twenty-six, also out as a CEPR discussion paper.
+GEORGE: Jeeves as in the butler who always knows what his employer ought to do. Which is a lovely title, because the whole point of the paper is that knowing what's going to happen and knowing what to do about it are two different things.
+MIA: And why I wanted a full episode on it: this isn't another "does AI make people more productive" study. It asks whether the default advice of an AI assistant changes how the macroeconomy works. How inflation expectations turn into spending.
+GEORGE: Which is a much bigger claim, so let's build it up properly.
+MIA: Start with the puzzle, because that's where every economist will nod along. In standard models, if households and firms expect higher inflation, their decisions respond strongly. Buy durables early, shift savings, raise prices.
+GEORGE: And in the data the response is much weaker. The paper cites firms raising prices by about twenty-five basis points for every one percentage point of higher expected inflation. One-for-one would be a hundred.
+MIA: And forward guidance, central banks talking about the future path of policy, has much smaller effects than full-information rational expectations would predict.
+GEORGE: The usual explanations are all about information. People don't pay attention, they don't believe the central bank, the message doesn't reach them. Gorodnichenko and Heil propose something else. Their hypothesis is that households simply don't know what to do with a belief.
+MIA: Right. I know inflation is going up. Fine. Does that mean I buy the car now? Pay down the mortgage? Move my savings? The belief doesn't come with an instruction manual.
+GEORGE: It's like a weather forecast that says seventy percent chance of rain, without telling you whether that's umbrella weather or cancel-the-barbecue weather. The probability is information. The decision rule is guidance. And their argument is that guidance, not information, may be the missing link.
+MIA: And where do people increasingly go for guidance on money? Chatbots.
+GEORGE: Which creates a design problem. To test this you need to move two things independently: something that shifts beliefs, and something that shifts guidance. With only one lever you can't separate them.
+MIA: Hence the two-by-two.
+GEORGE: Exactly. About four thousand US residents recruited on Prolific, main survey on the seventh of July twenty twenty-six. After pre-registered exclusions, a bot and typing-speed filter plus the usual speeders, three thousand eight hundred and seventy respondents remain. Median completion time almost twenty-four minutes, so this is a proper survey, not a two-minute click-through.
+MIA: And four arms.
+GEORGE: Arm one is control, seven hundred and twenty-seven people. Arm two gets information only, one sentence: the consumer price index increased by four point two percent over the last twelve months. Seven hundred and thirty people. Arm three gets an AI conversation only, up to five minutes, one thousand two hundred and seven people. Arm four gets the information and then the AI conversation, one thousand two hundred and six.
+MIA: The AI arms are oversampled to get more transcripts.
+GEORGE: That's the reason, yes. More conversations to analyse.
+MIA: Now the chatbot is the part I find really interesting as a builder, because they made real engineering choices. It ran on GPT five point four Mini through the OpenAI API, low temperature, custom system prompt.
+GEORGE: And the bot was handed the respondent's age, gender, education, income, employment and non-durable spending. So it could personalise.
+MIA: The system prompt told it to frame guidance neutrally, present both sides, give no investment advice, and close with a "Your next step" block. Which is honestly pretty much what I'd write for a customer-facing finance assistant.
+GEORGE: Then a few clever details. The input box was pre-filled with "I would like to understand what higher inflation implies for my household spending". About sixty percent just sent it unchanged.
+MIA: Which tells you something about how people use these tools. The default prompt is doing a lot of work.
+GEORGE: Pasting was disabled, so nobody could run off to their own AI and paste in an answer. And to encourage real engagement, the top twenty percent by engagement and topical fit, scored by an LLM, got a one-dollar bonus.
+MIA: Then a follow-up about a month later, between the sixth and the thirty-first of August. Three thousand and seventy-four people came back, seventy-nine point four percent, and attrition doesn't differ across arms. That wave measures what they actually spent.
+GEORGE: And the whole thing is pre-registered at the AEA trial registry. Now here's a subtle point that matters for everything later. The chatbot isn't scripted. The researchers randomise who gets a conversation, but they don't assign the direction of the advice. The model decides that.
+MIA: So the advice itself isn't a randomised treatment.
+GEORGE: Not directly. We'll come back to how they argue it's quasi-random anyway, because that's where a referee would push hardest.
+MIA: Before results, the descriptive stuff is worth hearing on its own. Before any treatment, fifty-seven percent say they consult AI assistants about the macroeconomy at least monthly, and twenty-one percent weekly or more.
+GEORGE: Which puts it on par with TV, radio and print, and ahead of government statistics or financial advisors.
+MIA: That one surprised me. Ahead of financial advisors. Trust is uneven though. Sixty-nine percent trust AI quite a lot or fully for understanding a general concept, but only nineteen percent for investment decisions.
+GEORGE: Sensible on the face of it. And then look at what they actually ask once they're in the chat. Seventy-nine percent ask about their own financial decisions. Twenty-eight percent about the inflation outlook, eighteen percent about how inflation works.
+MIA: So nobody wants a macro lecture. They want "what does this mean for my wallet". Which is exactly the guidance gap the authors hypothesised.
+GEORGE: And now the advice. It's cautious. Eighty-nine percent of respondents are told to budget or prioritise essentials. Sixty-one percent to cut back. Thirty-nine percent to delay a purchase. Twenty-two percent to buy ahead of price increases, which is the textbook response. Advice to spend more for any other reason reaches only four percent.
+MIA: And they boil that down into a net advice score, spend-more actions against spend-less actions.
+GEORGE: Mean minus two point two, median minus two. Seventy-two percent of conversations contain more spend-less than spend-more advice. Only two percent go the other way.
+MIA: With a system prompt that explicitly says be neutral and present both sides.
+GEORGE: And it drifts. The first reply nets out at zero point seven four more spend-less actions. By the end of the conversation it's two point two. The longer you talk, the more cautious it gets.
+MIA: That I recognise from my own agents. Multi-turn conversations accumulate caveats. Every turn the model adds another "you might also consider tightening" and it never takes one back.
+GEORGE: Personal context tilts it further. People who shared income or spending details got about two and a half net spend-less recommendations, against about one point seven five for those who shared nothing.
+MIA: So personalisation makes it more conservative. You could read that as responsible, or as the model getting nervous the moment it sees real numbers.
+GEORGE: And people liked it. Six point eight out of ten for helpfulness, and eighty percent say they learned something.
+MIA: Hold that thought about learning, because the paper comes back to it.
+GEORGE: Right, the headline. First stage: does the treatment move beliefs? The consumer price index sentence moves expectations strongly, plus zero point seven two percentage points on average in arm two. The chat alone barely moves the mean, minus zero point zero seven, not significant.
+MIA: But not moving the mean isn't the same as not moving beliefs.
+GEORGE: Correct, so they look at the slope, how strongly your updated forecast responds relative to your prior. For the chat that slope coefficient is about half that of the information arm. So some belief movement, just less.
+MIA: And the estimator?
+GEORGE: Two-stage least squares. They instrument the updated inflation forecast with the treatment arms and their interactions with the prior. The pooled first-stage F statistic is about ninety, so strong instruments. Pooled result: one percentage point higher expected inflation raises planned durable spending by zero point one nine one log points, and lowers the risky share of a hypothetical ten-thousand-dollar windfall by three point eight percentage points.
+MIA: So on average, the textbook direction. Expect inflation, buy durables now, play it safer with investments.
+GEORGE: On average. Now split it by arm. Control plus information only, no AI: zero point two one two log points per percentage point. Control plus information-and-AI: minus zero point zero two three. The difference is significant, p equals zero point zero three eight.
+MIA: So the AI wipes out the pass-through. Same kind of belief shift, and the buy-now response just vanishes.
+GEORGE: And it gets sharper inside arm four. Respondents whose advice score is minus two or lower: minus zero point one nine four. Everyone else in that arm: plus zero point three eight eight. Difference p equals zero point zero zero one.
+MIA: That's the flip in the title. Same belief, opposite behaviour, depending on what the bot told you.
+GEORGE: Now the obvious objection, which I had straight away: maybe the AI arm just moved beliefs less, so of course spending moves less.
+MIA: That's exactly what I'd write as a referee.
+GEORGE: The nice thing about two-stage least squares here is that it scales each spending response by how much beliefs actually moved. Differences in first-stage strength are netted out. You're comparing the response per unit of belief change. They also run a robustness check using only the information treatment as the instrument, with a dummy for having an AI conversation in both stages. Still minus zero point one six three against plus zero point two nine nine, and significant.
+MIA: OK. And what people actually spent?
+GEORGE: Noisier, as you'd expect. But the pattern holds. Among those with strong cut-back advice, higher expected inflation doesn't raise realized spending a month later. Among the rest it does, and the difference is significant.
+MIA: Now the quasi-random part, because this is my real worry. If people who were already planning to cut back asked cut-back questions and got cut-back answers, you're just measuring selection.
+GEORGE: And they tackle that with a Shapley decomposition of the variance in the advice score. The demographics passed to the chatbot explain about two percent. The respondent's own requests explain about thirty-two percent. Two-thirds is unexplained.
+MIA: Thirty-two percent from what people ask is not nothing.
+GEORGE: It isn't, and I'd keep it in mind. But two-thirds is essentially the model's own variation, the luck of the conversation. And the advice doesn't differ between arm three and arm four, or by prior inflation expectation. So the inflation statistic didn't change what the bot said, and neither did people's starting beliefs.
+MIA: Which is what makes the split inside arm four interpretable. Not perfectly random, but a lot of it is the model rolling dice.
+GEORGE: Quasi-random with a meaningful asterisk. That's how I'd put it.
+MIA: So what's the channel, if it isn't beliefs?
+GEORGE: They go through the usual suspects. Narratives about what causes inflation barely move. The main exception is a small drop in "government mismanagement" as an explanation in arm three. Comprehension doesn't improve. In fact arm four lowers the financial-literacy score by zero point one zero six on a zero to three scale.
+MIA: Lowers it. After eighty percent said they learned something.
+GEORGE: Yes. The self-reported inaction threshold, how big an inflation change you'd need before acting, doesn't move either. Median four percentage points, mean six. Cognitive uncertainty moves only modestly.
+MIA: And then the hypothetical shock, which I think is the clever bit.
+GEORGE: After treatment they ask: suppose inflation turns out two percentage points higher, or lower, what would you do? If the AI had taught people a general rule, when inflation rises, cut back, you'd see AI-treated respondents cutting more in that hypothetical. They don't.
+MIA: Hence the authors' phrase: respondents follow AI advice but do not necessarily learn from it.
+GEORGE: They take the specific instruction for the situation they're in, and their general model of the world stays exactly where it was.
+MIA: Like satnav. You arrive, and you have no idea how you got there.
+GEORGE: Very much that. Their conclusion is that this is a distinct friction: "households may know what will happen without knowing what to do about it." The pass-through from beliefs to action isn't a fixed parameter. It depends on the advice people receive.
+MIA: Let me do the so-what for policy. A central bank sometimes wants to raise inflation expectations to get people spending. If households then ask a bot, and the bot says tighten your belt...
+GEORGE: In the authors' words, belt-tightening advice from AI "can create a headwind for policymakers who seek to stimulate spending by raising inflation expectations".
+MIA: OK, and now the part that changed how I read the whole paper.
+GEORGE: Section five. They take the pre-filled question and send it a hundred times per condition, with no respondent profile. GPT five point four Mini without their system prompt advises reducing spending in eighty-seven percent of answers. With their neutral, both-sides prompt, forty-six percent. A forty-one percentage point swing from the system prompt alone.
+MIA: And even with that prompt, their chatbot still came out net cautious in the survey.
+GEORGE: Then six models under one common prompt. GPT six Luna advises cutting spending in seventy-five percent of answers. GPT five point four Mini, forty-eight. Claude Opus five point five, twenty. GPT six point one Sol, nine. Claude Haiku five point five and Sonnet five point five, six percent.
+MIA: And the Claude models more often say spend more.
+GEORGE: Twenty-eight to forty-seven percent of answers for the three Claude models. Sol mostly declines to pick a side, no directional advice in eighty-five percent of answers. And the authors note the split doesn't follow provider lines. Two GPT models sit at opposite ends.
+MIA: I actually ran their question through my own setup. Claude told me to buy the washing machine now. The other model told me to cut back. Same question. So which one is neutral advice? And who decides that?
+GEORGE: That's the uncomfortable part. There's no ground-truth neutral here. And it means the survey's chatbot sat somewhere in the middle of the range. The headline effect is specific to one model and one prompt, which the authors say themselves.
+MIA: So with a different default assistant, the aggregate effect could go the other way.
+GEORGE: The sign depends on which assistant households happen to use. That's the real message. The authors write that the design choices of AI providers, system prompts, safety guidelines, default framings, "may come to shape the aggregate response of spending to inflation news".
+MIA: So part of monetary transmission now has a parameter that's set in some product team's system prompt. Here's my sharp question then. If pass-through depends on which chatbot people use, should the Dutch central bank care about default system prompts the way it cares about bank lending standards?
+GEORGE: Provocative. I'd say at the very least they should be measuring it. You can't supervise what you don't observe, and nobody is systematically tracking the direction of advice.
+MIA: Which brings us to measurement, and I want to steal their whole pipeline.
+GEORGE: The transcript coding. A research assistant read a random subset and drafted a codebook, and the authors reviewed it. Then every sentence got a function code, and every recommendation got one or two of sixteen possible actions plus a spending domain.
+MIA: At what scale?
+GEORGE: Eighty-six thousand seven hundred and forty-two sentences from two thousand four hundred and thirty-five conversations, coded by GPT six point one Sol at low reasoning effort. Replies that violated the codebook were re-coded up to three times.
+MIA: So a validate-and-retry loop. Same thing I do with structured outputs in my own pipelines.
+GEORGE: Then the validation, which comes in layers. Eighty-eight percent agreement with human coding on message topics. Eighty-six percent sentence-level agreement on function. A second model, GPT six Luna, as an independent coder agrees on the net advice direction in ninety-one point three percent of conversations, with an advice-score correlation of zero point eight nine.
+MIA: And then the re-runs.
+GEORGE: Twenty re-runs with Luna. Mean scores between minus two point one five and minus two point one one, against minus two point two three for Sol. So run-to-run noise is small.
+MIA: And here's the step I've honestly never done. They averaged the twenty-run score and re-estimated the main table with it.
+GEORGE: Eighty-nine percent of respondents land on the same side of the minus two cutoff, and the main table barely changes. So they check that the regression result survives the coding noise, not just that the codes agree.
+MIA: That's the difference. Agreement statistics tell you the coder is decent. They don't tell you your coefficient survives. I think that's going to become table stakes for referees.
+GEORGE: It should. Eighty-six percent agreement sounds great, but if the disagreements cluster right around your cutoff, your estimate can move a lot.
+MIA: Now the Dutch angle, because the timing is almost too neat. On the twenty-third of November the AFM, the Dutch financial markets authority, published an occasional paper on generative AI and consumers' financial choices.
+GEORGE: What did they find?
+MIA: About one in seven Dutch people used generative AI for help with money matters in the past year. Whether that's good or bad, they say, depends on model quality, the user, and the interaction. And their main worry is that these models tend to agree with the user, which can reinforce wrong beliefs and reduce attention to alternatives.
+GEORGE: So their advice to consumers is to explicitly ask for alternatives, counterarguments and risks, and to consult a professional for big decisions.
+MIA: Banken dot n l reports more detail from the AFM's consumer monitor from March, one thousand and forty-two adults. Fourteen percent had used generative AI for financial matters, nineteen percent were considering it. Twenty-three percent among eighteen to thirty-four year olds, against five percent over sixty-five. According to that report, sixty-six percent said it helped them decide, which the researchers point out doesn't mean the decision was better. And four percent let the AI actually carry out a transaction.
+GEORGE: And here's the contrast I find interesting. The AFM worries about the chatbot agreeing with you. Gorodnichenko and Heil find something different: a consistent direction, cut back, that depends on the model and the prompt more than on the user. Stated plans explain only about six percent of the advice-score variance.
+MIA: So two different failure modes. One is the mirror, the other is the nudge. And a regulator probably needs to test for both.
+GEORGE: Let me play sceptic for a minute. External validity first. Prolific US respondents in July twenty twenty-six, headline inflation at four point two percent, and a Gulf war disrupting oil shipments through Hormuz. The authors themselves call it an unusually uncertain environment that may make households more sensitive to inflation.
+MIA: And zero point one nine log points of pass-through is big.
+GEORGE: It is. They explain it mostly through the extensive margin, whether you plan a purchase at all, since the outcome is the log of one plus spending. Going from nothing planned to a car is a huge jump in that metric.
+MIA: And the headline comparison is planned spending.
+GEORGE: Right. Realized spending covers only July and loses about twenty-one percent of respondents to attrition, so it's less precise. Experimenter demand is a real concern too: you've just heard advice, so you report plans that match it. The month-later spending data is their answer to that, and it's noisy. And I'd treat the literacy drop carefully, it's a single short item set. It fits "follow, don't learn", but I wouldn't build a theory of AI tutoring on it.
+MIA: One model, one prompt, five minutes of chat. But for me that's less a weakness than the finding. The section five spread is precisely saying the sign depends on the assistant.
+GEORGE: Fair. What I'd watch for is a euro-area replication, something in the style of the ECB's consumer expectations survey, and whether central banks start publishing "what this means for you" guidance. That's where the authors' policy logic points.
+MIA: OK, three concrete things. First, an advice-direction probe for Dutch money questions. Take five realistic prompts, say "Wat betekent hogere inflatie voor mijn huishouden?" or "Moet ik mijn hypotheekrente nu vastzetten?". Send each one a hundred times to three or four models, with and without a system prompt.
+GEORGE: Then code every answer as spend-less, spend-more or no direction with a small codebook, and use a second model family as the coder, so you're not grading a model with its own sibling.
+MIA: Given a forty-one point prompt effect and a spread from six to seventy-five percent across models, I'd expect big differences. It's a one-afternoon script. And it doubles as a research note and as a service, because Dutch fintechs and advisors will need to show the AFM that their assistant doesn't steer users.
+GEORGE: Second, copy the validation stack for any text-as-data work. A human-drafted codebook, sentence-level codes, a human subset for agreement, a second model family as independent coder, twenty re-runs to measure variance, and then re-estimate the final regression with the averaged codes. That last step is the one people skip.
+MIA: Third, for agents in general: measure the direction of advice, not just correctness. If your agent recommends anything, budgets, priorities, which data to drop, log a directional label per recommendation and track it every time you change the system prompt.
+GEORGE: Because, as this paper shows rather neatly, the prompt is a policy lever.
+MIA: And Jeeves, it turns out, has opinions. Enjoy your Sunday.

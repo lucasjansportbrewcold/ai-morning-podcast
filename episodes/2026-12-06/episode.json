@@ -1,0 +1,13 @@
+{
+  "title": "Ask Jeeves about inflation: how AI advice flips household spending",
+  "summary": "An NBER RCT with 3,870 Americans finds that a short chat with an AI assistant turns the usual \"expect higher inflation, buy the car now\" response into belt-tightening, without changing what people understand or believe about inflation. The authors argue that system prompts and model choice could shape how inflation expectations pass into spending; the episode covers their LLM-coded transcript pipeline, the AFM's new Dutch findings, and an advice-direction probe you can build this week.",
+  "shownotes": "Deep dive: Gorodnichenko and Heil, 'What Would Jeeves Do? Inflation Expectations, AI Advice, and Household Spending' (NBER WP 36084, November 2026)\nThe puzzle: inflation beliefs move, actions barely do - guidance as the missing link\nThe 2x2 RCT design: CPI information vs. a GPT-5.4 Mini chatbot, 3,870 respondents, month-later follow-up\nWhat people ask AI and what it advises: 72% of conversations net spend-less, growing more cautious over the chat\nHeadline result: same belief shift, opposite spending response (2SLS, robustness, quasi-random advice)\nFollow, don't learn: no gains in comprehension or narratives, literacy even dips\nThe model is the policy: a 41-point swing from the system prompt; 6% to 75% spend-less advice across six models\nThe measurement layer: LLM coding of 86,742 sentences and a validation stack that re-estimates the regression\nDutch angle: AFM occasional paper on generative AI and consumers' financial choices (23 November 2026)\nSkeptic corner: external validity, planned vs. realized spending, experimenter demand\nTakeaways: an advice-direction probe for Dutch money questions, copying the validation stack, logging advice direction in your own agents\n\nSources\nhttps://www.nber.org/papers/w36084\nhttps://philippheil.github.io/WhatWouldJeevesDo_GH.pdf\nhttps://www.afm.nl/nl-nl/sector/actueel/2026/nov/pb-gen-ai-keuzes-consumenten\nhttps://www.afm.nl/~/profmedia/files/publicaties/2026/occasional-paper-generatieve-ai-keuzes-consumenten.pdf\nhttps://www.banken.nl/nieuws/27647/een-op-de-zeven-nederlanders-vraagt-generatieve-ai-om-hulp-bij-geldzaken\n\nVoices: Mia: af_heart, George: bm_george",
+  "date": "2026-12-06",
+  "guid": "morning-signal-2026-12-06",
+  "published": "2026-12-06T05:12:48+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-06/morning-signal-2026-12-06.mp3",
+  "audio_bytes": 11349461,
+  "duration_seconds": 1418.578,
+  "deep_dive": "What would Jeeves do? An RCT on how AI advice changes what households do with their inflation expectations",
+  "voices": "Mia: af_heart, George: bm_george"
+}
