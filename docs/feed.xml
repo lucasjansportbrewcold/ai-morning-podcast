@@ -9,6 +9,44 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>A $17.52 fake internet, Qwen4, and the Dutch 2.4-point gap</title>
+      <description>Claude Code's self-invoked feedback tool, the first open-weight Qwen4, AI-found crypto weaknesses turning into NSA and NCSC policy, and Furman's arithmetic showing the Netherlands needs among the biggest AI productivity boosts to fix its debt. The deep dive covers Ai2's DR Tulu 2: how a locally built "fake internet" with a deliberately weak search engine trains a 4B research agent that rivals models 100 times its size.
+
+Claude Code's SendFeedback tool: what it drafts, what leaves your machine, and how to deny it
+Qwen4-35B-A3B: first open-weight Qwen4, MoE with ~3.8B active, 1M context, Apache-2.0
+AI-found cryptographic weaknesses: NSA urges immediate PQC move, reported research freeze, Dutch NCSC call
+Furman: AI will help budgets but unlikely to save them; the Netherlands needs 2.4 pp extra productivity growth
+Deep dive: DR Tulu 2 and DR-Anything, training research agents in a simulated search environment, and why a weaker retriever trains a better agent
+
+Sources
+https://news.ycombinator.com/item?id=50788769
+https://code.claude.com/docs/en/tools-reference
+https://code.claude.com/docs/en/tools-reference#sendfeedback-tool-behavior
+https://huggingface.co/blog/qwen4
+https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/
+https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html
+https://words.filippo.io/nsa-advisory/
+https://marginalrevolution.com/marginalrevolution/2026/12/the-show-so-far-2.html
+https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/
+https://www.binnenlandsbestuur.nl/digitaal/ncsc-roept-op-om-te-migreren-naar-post-quantumcryptografie
+https://www.ncsc.nl/nieuws/ga-aan-de-slag-met-de-migratie-naar-post-quantumcryptografie
+https://econvitals.org/posts/2026-12-06-can-ai-fix-government-budgets/
+https://www.nber.org/papers/w35437
+https://www.brookings.edu/articles/can-ai-restore-fiscal-sustainability-in-the-us/
+https://allenai.org/papers/dr-tulu2
+https://allenai.org/blog/dr-tulu2
+https://huggingface.co/allenai/DR-Tulu2-4B
+https://github.com/allenai/dr-tulu2
+https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/
+
+Voices: Mia: af_bella, George: bm_george</description>
+      <pubDate>Mon, 07 Dec 2026 04:17:07 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-07</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-07/morning-signal-2026-12-07.mp3" length="14040717" type="audio/mpeg"/>
+      <itunes:duration>00:29:15</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Ask Jeeves about inflation: how AI advice flips household spending</title>
       <description>An NBER RCT with 3,870 Americans finds that a short chat with an AI assistant turns the usual "expect higher inflation, buy the car now" response into belt-tightening, without changing what people understand or believe about inflation. The authors argue that system prompts and model choice could shape how inflation expectations pass into spending; the episode covers their LLM-coded transcript pipeline, the AFM's new Dutch findings, and an advice-direction probe you can build this week.
 
