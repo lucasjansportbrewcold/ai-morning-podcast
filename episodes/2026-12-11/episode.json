@@ -1,0 +1,13 @@
+{
+  "title": "When an LLM replaces the Bellman equation, and pricing bots collude",
+  "summary": "Anthropic traces rare agent misbehaviour back to pretraining data, a head-to-head test shows where cheap tool-call guards fail, Claude Duet launches everywhere but the EEA, and LLM pricing agents drive duopoly prices close to monopoly. The deep dive looks at how Coppola and Schaab plug frontier LLMs into a structural life-cycle model as the household's decision rule, matching five consumption puzzles and reversing the answer on unemployment-insurance design.",
+  "shownotes": "Anthropic: pretraining data plays a large role in misalignment, and filtering only partly helps\nWho guards the tool call? Gemini Decision 1, Jev 1.14 and Clef tested as agent guards\nClaude Duet leaves preview in 150+ countries, but not in the EEA, UK or Switzerland\nBichler et al.: firms would adopt LLM pricing agents, and prices go almost to monopoly\nDeep dive: Coppola and Schaab, Structural Macroeconomics with AI Agents\n\nSources\nhttps://alignment.anthropic.com/2026/pretraining-misalignment/\nhttps://simonwillison.net/2026/Dec/10/claude-model-4/\nhttps://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/\nhttps://latent.space/p/decision-models-security/\nhttps://claude.com/resources/articles/claude-duet-waitlist-lifted\nhttps://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/\nhttps://arxiv.org/abs/2612.15329\nhttps://arxiv.org/html/2612.15329v1\nhttps://arxiv.org/pdf/2612.14106\nhttps://arxiv.org/abs/2607.24372\n\nVoices: Mia: af_sarah, George: bm_george",
+  "date": "2026-12-11",
+  "guid": "morning-signal-2026-12-11",
+  "published": "2026-12-11T01:28:54+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-11/morning-signal-2026-12-11.mp3",
+  "audio_bytes": 13458198,
+  "duration_seconds": 1682.1806666666666,
+  "deep_dive": "An LLM instead of the Bellman equation. Coppola and Schaab's \"Structural Macroeconomics with AI Agents\"",
+  "voices": "Mia: af_sarah, George: bm_george"
+}

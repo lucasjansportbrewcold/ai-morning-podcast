@@ -9,6 +9,35 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>When an LLM replaces the Bellman equation, and pricing bots collude</title>
+      <description>Anthropic traces rare agent misbehaviour back to pretraining data, a head-to-head test shows where cheap tool-call guards fail, Claude Duet launches everywhere but the EEA, and LLM pricing agents drive duopoly prices close to monopoly. The deep dive looks at how Coppola and Schaab plug frontier LLMs into a structural life-cycle model as the household's decision rule, matching five consumption puzzles and reversing the answer on unemployment-insurance design.
+
+Anthropic: pretraining data plays a large role in misalignment, and filtering only partly helps
+Who guards the tool call? Gemini Decision 1, Jev 1.14 and Clef tested as agent guards
+Claude Duet leaves preview in 150+ countries, but not in the EEA, UK or Switzerland
+Bichler et al.: firms would adopt LLM pricing agents, and prices go almost to monopoly
+Deep dive: Coppola and Schaab, Structural Macroeconomics with AI Agents
+
+Sources
+https://alignment.anthropic.com/2026/pretraining-misalignment/
+https://simonwillison.net/2026/Dec/10/claude-model-4/
+https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/
+https://latent.space/p/decision-models-security/
+https://claude.com/resources/articles/claude-duet-waitlist-lifted
+https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/
+https://arxiv.org/abs/2612.15329
+https://arxiv.org/html/2612.15329v1
+https://arxiv.org/pdf/2612.14106
+https://arxiv.org/abs/2607.24372
+
+Voices: Mia: af_sarah, George: bm_george</description>
+      <pubDate>Fri, 11 Dec 2026 01:28:54 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-11</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-11/morning-signal-2026-12-11.mp3" length="13458198" type="audio/mpeg"/>
+      <itunes:duration>00:28:02</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>A $17.52 fake internet, Qwen4, and the Dutch 2.4-point gap</title>
       <description>Claude Code's self-invoked feedback tool, the first open-weight Qwen4, AI-found crypto weaknesses turning into NSA and NCSC policy, and Furman's arithmetic showing the Netherlands needs among the biggest AI productivity boosts to fix its debt. The deep dive covers Ai2's DR Tulu 2: how a locally built "fake internet" with a deliberately weak search engine trains a 4B research agent that rivals models 100 times its size.
 
