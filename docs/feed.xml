@@ -9,6 +9,35 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>When should agents talk? The equal-budget test for agent teams</title>
+      <description>A new Stanford-led paper grades multi-agent systems against the same agents working alone at the same token budget, and finds that debate and blackboards rarely beat a plain vote, while forwarding verbatim facts between agents that each hold part of the picture beats even the best-of-n. We unpack why moving facts beats moving opinions, why self-organising teams burn two-thirds of their tokens on coordination, how groups can train on their own verified work, and how to test your own subagent pipelines this week.
+
+The unfair comparison: teams spend roughly N times the tokens, and the equal-budget ladder (beat one agent, beat the majority vote, beat pass@n) separates more compute from real collaboration
+Information structure: on shared-information benchmarks debate, blackboards and coordinators stay at or below the compute-matched vote; on split-facts HiddenBench, evidence protocols reach Level 3
+Move facts, not opinions: fact forwarding with host-enforced verbatim lines hits 0.959, above an equal-budget agent holding all facts (0.942); Hugging Face laptop rerun with a 4-bit Qwen3-4B
+Self-organisation: 27B agents spontaneously form a hub (+0.181 accuracy) but spend about two-thirds of tokens on coordination; a self-written prompt freezes the hub and reaches Level 3
+Groups that train on their own work: label-free generations with gated release on fresh tasks; gains are collective, plus the Hanabi and reused-confirmation-set warnings
+Credit assignment: under recall, adding claims always pays; Shapley credit was the only rule that raised precision (58.4%)
+Context: Anthropic's multi-agent research system token figures, Anthropic's professor and grad-student biology discovery system, and General Reasoning's Avalon-M1 latency report
+This week: grade a subagent pipeline on the ladder, use teams only for split information with verbatim fact forwarding, freeze discovered organisations, don't score union-of-claims outputs on recall, gate self-improvement on fresh tasks
+
+Sources
+https://arxiv.org/abs/2611.32606
+https://arxiv.org/pdf/2611.32606
+https://huggingface.co/blog/training-swarms-part-2
+https://www.youtube.com/watch?v=eog15BLdmh4
+https://github.com/lixuan27/RCI-official
+https://www.gr.inc/releases/avalon-m1
+https://www.anthropic.com/engineering/multi-agent-research-system
+
+Voices: Mia: af_heart, George: bm_george</description>
+      <pubDate>Sat, 12 Dec 2026 04:18:43 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-12</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-12/morning-signal-2026-12-12.mp3" length="13169809" type="audio/mpeg"/>
+      <itunes:duration>00:27:26</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>When an LLM replaces the Bellman equation, and pricing bots collude</title>
       <description>Anthropic traces rare agent misbehaviour back to pretraining data, a head-to-head test shows where cheap tool-call guards fail, Claude Duet launches everywhere but the EEA, and LLM pricing agents drive duopoly prices close to monopoly. The deep dive looks at how Coppola and Schaab plug frontier LLMs into a structural life-cycle model as the household's decision rule, matching five consumption puzzles and reversing the answer on unemployment-insurance design.
 

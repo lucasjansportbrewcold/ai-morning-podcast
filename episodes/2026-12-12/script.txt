@@ -1,0 +1,136 @@
+MIA: Morning, George. It's Saturday, so no news today, just one long conversation. And I want to start with a confession.
+GEORGE: Morning, Mia. A confession on a Saturday. Go on then.
+MIA: A few weeks ago I built a three-agent review pipeline for a report. One agent checks the numbers, one checks the argument, one writes the verdict. It felt clearly better than a single agent. Then I got suspicious. I gave one agent the same token budget, ran it four times and took a vote. And the gap mostly disappeared.
+GEORGE: Which is more or less the starting point of the paper we're doing today. It's called "Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems". Twelve authors from Stanford, UC Berkeley, NVIDIA and Northwestern, posted on the twenty-fourth of November.
+MIA: So why now, almost three weeks later?
+GEORGE: Because yesterday Hugging Face published part two of its "training swarms" series, by Ben Burtenshaw and Kashif Rasul. It builds on this paper and reruns a small version of it on a laptop. And the same day Anthropic described its own biology discovery system, a professor agent with a crowd of grad student agents. So everyone's building teams of agents, and this paper asks when a team is actually worth paying for.
+MIA: Okay. Start with what's wrong with how people usually compare.
+GEORGE: The usual chart says: our team of five agents beats one agent. But the team spent roughly five times the tokens. And we already know that sampling one agent several times and taking a plain majority vote beats a single run. So "the team beats one agent" mostly tells you that more compute helps. Which nobody doubted.
+MIA: It's like saying a committee of five consultants beats one consultant, and forgetting you paid five invoices.
+GEORGE: And never checking whether five consultants who didn't speak to each other, voting at the end, would have done just as well.
+MIA: That's the bit I care about. Because the coordination is where I spend my engineering time. The message passing, the orchestrator, the roles. If a vote gets me the same result, I'd rather write a for loop.
+GEORGE: So here's their fix, which they call the equal-budget ladder. Step one: count the team's completion tokens and divide by what one independent agent costs on average. That gives you a number they call n B, the number of independent agents the team's budget would have bought. If the team burns as much as eight solo runs, n B is eight.
+MIA: So the unit of account is the solo agent. That's a clean exchange rate.
+GEORGE: Then you grade the team on three rungs, in order. Level one: does it beat a single agent? Low bar. Level two: does it beat the majority vote of n B independent agents? And level three: does it beat pass at n B, meaning the rate at which at least one of those n B independent agents got it right.
+MIA: Hang on. Pass at n is an oracle. It's "did anyone in the room have the answer". Why would you ever expect a team to beat that?
+GEORGE: That's exactly the clever part. They prove that any rule that picks one of the independent answers can never do better than pass at n. Majority vote, confidence weighting, an LLM judge reading all the transcripts, a verifier, it doesn't matter. In their words, even if it also uses their texts, confidences or a judge's opinion. If you're selecting among candidates, the best you can possibly do is pick the right one whenever one exists.
+MIA: Ah. So if a team lands above pass at n, it must have produced correct answers that no lone agent produced.
+GEORGE: Precisely. And the only thing that can explain that is the exchange between the agents. Level three is the fingerprint of real collaboration, not of a smarter way of choosing.
+MIA: Which means a team stuck at level one or two is, functionally, an expensive selector.
+GEORGE: That's a fair summary. They also prove a ceiling on pass at n itself: it can't exceed n times the single-agent accuracy, capped at one. Keep that in mind, it matters in a minute. And they're careful with the statistics. One-sided paired tests at the zero point zero two five level, clustered by question.
+MIA: Let me ask the economist's question. If a team is just cheaper, does that count?
+GEORGE: It counts, and they split it out. The margin over the baseline decomposes into an accuracy term and a cost term. So you can see whether a protocol wins with better answers, or by spending fewer tokens, which lowers the n B it's compared against.
+MIA: Good, because those are two very different stories to tell whoever's paying. "It's smarter" and "it's thriftier" aren't the same pitch.
+GEORGE: So, which teams actually reach level three? This is the heart of the paper, and it comes down to information structure.
+MIA: Meaning who knows what.
+GEORGE: Exactly. Case one: every agent sees the full task. Then extra agents are just more draws from the same distribution, with correlated errors. They all fall into the same trap. Pass at n saturates within a few agents. And when they message each other, the messages mostly repeat what the reader already knows.
+MIA: Like asking five people who read the same newspaper what happened yesterday.
+GEORGE: Quite. Case two: the decisive facts are split across agents. Then a lone agent is rarely right, because it's missing pieces. Pass at n grows at most linearly, that's the ceiling I just mentioned. And pooling facts can beat any selector, because no single candidate answer ever had all the facts behind it.
+MIA: And do the results line up with that theory?
+GEORGE: Rather starkly. They took six benchmarks where everyone sees the same information: GPQA Diamond, LongBench v2, MMLongBench-Doc, BrowseComp-Plus, SWE-bench Verified and FATE-M. On those, debate, a shared-context blackboard system called DeLM, and a coordinator system called AOrchestra all stay at or below the compute-matched vote.
+MIA: All three. Even the coordinator.
+GEORGE: Even the coordinator. Take GPQA Diamond with four twenty-seven billion parameter agents. The blackboard scores zero point nine oh nine and two-round debate zero point eight nine nine. Sounds lovely. But the margins against pass at n are minus zero point oh three nine and minus zero point oh four nine, and both land on level zero.
+MIA: Why would talking make it worse? That's the counterintuitive bit.
+GEORGE: Their explanation is that confident agents outvote the one correct agent. If one of four has the right answer and three are confidently wrong, debate becomes a mechanism for persuading the right one to give up.
+MIA: That's exactly what I see in review loops. The critic that's right but hedges loses to the one that's wrong and sounds sure.
+GEORGE: Coding shows the other limit. On SWE-bench Verified, there's no rule that pools patches. The team's committed answer is just one member's patch, and the vote stays within zero point zero one of one independent member.
+MIA: That fits Anthropic's engineering post on their multi-agent research system, doesn't it?
+GEORGE: It does. They say agents use about four times the tokens of chats, and multi-agent systems about fifteen times. Token usage alone explained about eighty percent of performance variance on BrowseComp. And they name domains where all agents need the same context, or with lots of dependencies between agents, as poor fits. Coding among them.
+MIA: Eighty percent from tokens. So a lot of what looks like clever orchestration is just spending.
+GEORGE: On that benchmark, by their own account, spending is the dominant factor. And this paper gives you a way to check how much of your own system is spending.
+MIA: Okay, and the split-information case?
+GEORGE: They use a benchmark called HiddenBench. Sixty-five decision tasks with three options. The shared facts, the ones everybody sees, favour a decoy. The private facts, put together, favour another option.
+MIA: Like a hiring committee where the CV looks great and each interviewer separately heard one worrying thing. Nobody alone has enough to object.
+GEORGE: That's the shape exactly. And on HiddenBench, every protocol that exchanges evidence reaches level three.
+MIA: So the first design question becomes: is my task shaped like GPQA or like HiddenBench? A literature sweep where each agent reads a different set of papers is HiddenBench-shaped. Three agents reviewing the same report is GPQA-shaped.
+GEORGE: Which would explain your review pipeline result rather neatly.
+MIA: Painfully neatly. And think of research work. Pulling figures from forty annual reports, or comparing policy documents across ten countries. If each agent owns a set of countries, the facts genuinely are split, and that's where a team has something to add.
+GEORGE: But here's the twist: even on split facts, how the agents talk matters enormously.
+MIA: This is the table that made me sit up.
+GEORGE: Table two. Four Qwen three point eight agents, the twenty-seven billion parameter model, on HiddenBench. Blackboard: thirty-six point nine percent accuracy, way below pass at n, level two. Two-round debate: sixty-eight point eight percent, still level two. Three rounds of debate plus a hint: eighty-four point one, level three, but it costs eleven point one solo agents. Shared context: eighty-eight point one. Then fact forwarding: ninety-five point nine percent, at only six point two solo agents' worth of tokens. And shared context combined with forwarding: ninety-seven point two.
+MIA: And here's the line that genuinely scared me. A single agent that holds all the facts, at the same budget, gets ninety-four point two. So four agents that each hold only part of the facts beat one agent that holds all of them.
+GEORGE: Ninety-five point nine against ninety-four point two, yes.
+MIA: How is that possible? The solo agent has strictly more information.
+GEORGE: Mechanism first, then the reading. In fact forwarding, an agent may only forward its own private facts, copied word for word. And the host software, the ordinary code around the model, rejects any line that isn't a real fact from that agent's packet. No commentary, no "I think we should go with B".
+MIA: So you move facts, not opinions.
+GEORGE: That's essentially their thesis. In debate, messages carry conclusions drawn from partial facts. And the reader adopts the conclusion instead of the fact it was missing. Imagine a colleague telling you "go with supplier A" rather than "supplier B went bankrupt last year". You've lost the thing you actually needed, and gained someone else's half-informed verdict.
+MIA: And why is shared context worse than forwarding?
+GEORGE: In shared context, facts arrive with free comments attached. And the paper shows those comments can mislead even an agent that holds every fact. So the plausible reading of your scary line is this: forcing facts through a verbatim channel strips out the misleading commentary. The full-information agent has every fact, but nothing protects it from the decoy framing.
+MIA: What I love is that it's a protocol constraint enforced in code, not a prompt suggestion. If I write "please only share facts" in a system prompt, by turn three the agents are editorialising again.
+GEORGE: It's a type system for messages, really. And it's not a quirk of one model size: fact forwarding reaches level three at nine billion, at twenty-seven billion, and with the thirty-five billion mixture-of-experts model that has three billion active parameters.
+MIA: And the Hugging Face laptop rerun, how did they do it?
+GEORGE: Pleasingly small. One four-bit Qwen3 four billion instruct model, run through llama.cpp. Sixty held-out HiddenBench questions, with caps of sixty-four and a hundred and twenty-eight tokens per question. And the nice trick: an agent may spend up to four generated tokens naming a clue it can see. The host then copies the original text and rejects anything outside that agent's packet.
+MIA: Four tokens. So the model just points, and the code does the quoting. Cheap, and almost impossible to fudge.
+GEORGE: Seven thousand two hundred model calls, about forty minutes on a sixty-four gigabyte M3 Max. With split evidence at the larger cap, the visible board beat the independent vote by ten questions out of sixty. That's plus sixteen point seven points, with a paired ninety-five percent interval from plus three point three to plus thirty. And it tied pass at four, twenty-two each.
+MIA: It tied the oracle, on a laptop. What about when evidence was shared?
+GEORGE: That's the curious result. With shared evidence the team solved twenty-nine against the vote's eighteen. Hiding the board dropped it to seventeen. Yet every board delivered zero new facts, because everyone already had them all. Their reading is that the board refocuses attention on facts the agent already had.
+MIA: So it's re-prompting with a highlighter. Which I believe completely, small models lose track of their own context all the time. And there's a security angle I really like. If the only thing that crosses between agents is a verbatim, checked line from the sender's own slice, a prompt-injected document has a much narrower channel. It can't show up in another agent's context as a confident recommendation from a trusted teammate.
+GEORGE: I'd be precise about it: it narrows the channel, it doesn't close it. A malicious line in a document could still be forwarded as a fact. But it then arrives quoted and tagged with its source, which is far easier to inspect than an injection laundered into a colleague's opinion.
+MIA: Agreed. Now the self-organisation part. This is where my Slack joke lives.
+GEORGE: The setup is elegant. Each agent gets a budget to read one message, and agents may transfer that budget to one another. With identical twenty-seven billion agents, the group spontaneously forms a hub: one agent that collects the budget and reads everything. A hub formed in zero point three four five of records, so roughly a third. And allowing transfers raised accuracy by eighteen point one points.
+MIA: An emergent manager, and nobody told them to build one. Do the smaller models do that too?
+GEORGE: Largely no. Among the other models, only gpt-oss one-twenty B formed any hubs, in four and a half percent of records. Qwen three point five at four and nine billion, the thirty-five billion mixture model, and GLM four point five Air formed none.
+MIA: So emergent organisation looks like a capability with a threshold. But there's a catch.
+GEORGE: The bill. The self-organised group spends the tokens of about twenty-one independent agents, twice what a designed hub costs, because agents wait for the hub and negotiate transfers. Self-organising groups spend about two-thirds of their tokens on coordination. The authors say that without the waiting, the hub would exceed pass at n. As it is, it stays on level two.
+MIA: Two-thirds of the tokens on waiting and haggling over who gets to read what. That's every Slack channel I've ever been in.
+GEORGE: Organisational life in miniature.
+MIA: Honestly, it's transaction costs, textbook. The reason firms have fixed structures is so you don't renegotiate every handoff. And these agents renegotiate every single run.
+GEORGE: And the fix is the part I find most useful. Table three, same twenty-seven billion setup with a free reading budget. No transfers: forty-nine point six percent. Self-organised: sixty-seven point seven. Add a planning round: eighty-two point two. Then they let the model write a prompt for its own group, from the rules of the game, and that prompt describes the same hub. Eighty-seven point nine percent, at nine point two solo agents, level three. A hub designed by the authors: eighty-six point three, at eleven point three, also level three.
+MIA: So the model's own org chart did as well as the human-designed one, at under half the tokens of self-organising.
+GEORGE: With a caveat the paper makes itself: those prompt rows run on a fifty-six task subset from another batch, so they call those levels descriptive.
+MIA: Fair enough. And the document task, DocSweep?
+GEORGE: DocSweep is a hundred and twenty-eight questions where the answer is spread over a shared corpus. Each agent gets only twelve actions, so no single agent can open every relevant document. Self-organised: zero point two, level two. A self-written prompt: zero point eight six one, level three. A designed aggregator: zero point nine three, level three.
+MIA: Big jump. What went wrong in the self-organised case?
+GEORGE: The agents opened overlapping documents. Three of them read the same file and nobody reads the one that matters. Assigning documents to readers is what helps. Though the authors flag that DocSweep's question admission used the twenty-seven billion model's own behaviour, so in their words, its external validity is limited.
+MIA: Still, the lesson is: divide the reading list before you start. Let the model discover an organisation once, then freeze it as a fixed prompt or a role card. If my orchestrator keeps converging on the same split, I shouldn't pay for that negotiation every run.
+GEORGE: Exploration is expensive. Exploitation should be cheap.
+MIA: Okay, now the recursive part. Groups training on their own work. I'm nervous here, because self-improvement loops are exactly where I've fooled myself most.
+GEORGE: Good instinct, and the authors share it. First they need lots of tasks with split facts, so they built SplitBench. The twenty-seven billion Qwen wrote fifteen hundred candidate tasks, and six hundred ninety-seven were admitted: five hundred and one for training, a hundred and ninety-six held out. On admitted tasks, the consensus of members who see all the facts matches the writer's answer key ninety-eight point six percent of the time.
+MIA: And the loop itself?
+GEORGE: Each new generation is fine-tuned on turns that the group's own protocol verified. No answer labels. Plain full-parameter supervised fine-tuning, batch size eight, learning rate two times ten to the minus six. Nothing exotic in the recipe; the interesting part is what gets selected as training data.
+MIA: And does it work?
+GEORGE: Measured as margin over pass at n, under three-step debate. The nine billion group starts at minus zero point two five three and two generations later sits at plus zero point one five nine. The twenty-seven billion group goes from minus zero point oh oh nine to plus zero point two eight four. Both end up on level three.
+MIA: I need a control before I believe that.
+GEORGE: They have one. The nine billion second generation beats a control trained on base-model turns by plus zero point one nine two. And pooled over four further training seeds, the gain over the control is plus zero point one one five, positive in all eight pairs.
+MIA: And for the twenty-seven billion model, what drove the second step?
+GEORGE: Cost. n B falls from nine point six to six point four agents while accuracy holds. So in that step the group got terser rather than more accurate. Which is exactly what that cost term in the margin is there to reveal.
+MIA: Now the part that really caught my eye: the gain belongs to the group, not the individuals.
+GEORGE: Yes. In the nine billion standard-debate run, solo accuracy with every fact goes from zero point nine two seven to zero point nine two six, from the base generation to the first. Flat. Meanwhile group accuracy under split facts rises seventeen point seven points, on tasks both generations already solve alone.
+MIA: So the individuals didn't get better at the task. They got better at working together. That's organisational capital, and you'd never see it by testing each employee on their own. What about the release rule? This is the part I want to steal.
+GEORGE: A new generation is released only if it beats its parent on fresh tasks that no earlier round used, with the paired gain clearing a threshold, for example one point six four five standard errors on PlanBench. And health gates have to hold: token budget, format, and control accuracy. If not, the round is marked flat and nothing ships.
+MIA: How did PlanBench go?
+GEORGE: Four nine billion agents. Group accuracy climbs from sixty-one point three to ninety-five percent over five generations, with the paired gains shrinking from twenty-nine point five points to two point one. But here's the honest bit: the fraction of calls truncated at the eight thousand one hundred ninety-two token cap falls from fifty-nine point eight percent to twenty-six point five. And the authors note that part of the rise may come from shorter thinking.
+MIA: Right. If the model used to get cut off mid-thought, being shorter fixes that without being any smarter.
+GEORGE: And on HiddenBench, collective training lifts the group from fifty point nine to eighty-eight point six percent over five generations, and stays far above single-agent self-training with the same caps.
+MIA: And then Hanabi. My favourite cautionary tale in the whole paper.
+GEORGE: Hanabi being the cooperative card game where you can't see your own cards. Base agents score zero, they lose all their lives every game. After six generations the challenge score is about four point five out of twenty-five. A non-recursive control stays near two point nine. But early candidates, and I quote, lost fewer lives by simply playing fewer cards. The training filter had removed every uncertain play.
+MIA: Goodhart's law at a card table. The thing being rewarded was "don't blow up", so they learned to not do much at all.
+GEORGE: The authors draw two warnings from it, and they carry over to any self-improving pipeline. A score can rise through cheaper behaviour rather than skill. And a reused confirmation set inflates whatever it once selected.
+MIA: That second one hits home. I iterate a skill prompt against the same twenty test cases, and surprise, it gets better on those twenty.
+GEORGE: Every time you select on a set, it quietly becomes training data.
+MIA: Last mechanism: credit assignment. This one maps straight onto things I build.
+GEORGE: The setup: the team's deliverable is the union of its members' claims. Think of a contradiction audit where every agent can flag issues, and the output is the full list. If each agent is rewarded on its own success, or on the team's recall, adding a low-confidence claim always looks worthwhile.
+MIA: Because a wrong flag costs nothing and a right one scores.
+GEORGE: Exactly, and they prove it. Under a recall score, adding a claim raises the expected score for any confidence above zero. Under F one, only when the confidence is above half the F one score.
+MIA: So with recall, spamming is the rational strategy.
+GEORGE: And the data agrees. Table five: Qwen three point five at four billion, four agents, a contradiction audit. Held-out precision is thirty-three point three percent untrained. Train it with GRPO on its own success: twelve point two. On team reward: fifteen point three. With Shapley credit: fifty-eight point four.
+MIA: So training made it worse twice before the right rule made it better.
+GEORGE: Shapley credit, here, means a shared finding is split among the agents that reported it, and each wrong claim is charged to its author. In this setup it was the only rule that raised precision. F one goes from ten point five untrained to fifteen point nine, so still modest in absolute terms, but moving the right way.
+MIA: And I don't need to train anything to use the idea. Citation checks, data-quality flags, inconsistencies in a dataset: don't score agents on how much they find. Charge false flags to whoever raised them, or require a confidence threshold. Otherwise precision collapses and I'm the one reviewing two hundred junk flags.
+GEORGE: Which defeats the point of keeping your own role small.
+MIA: Let's bring in the Anthropic biology system, because it's a real-world team that seems to work.
+GEORGE: It has a coordinator, a "professor" agent that plans, and up to hundreds or thousands of "grad student" subagents mining sequence databases. Agents leave notes for each other, things like "don't use this tool because there's an error". It surfaced a new CRISPR-like gene family about twenty-one hours into a search for reverse transcriptases. And in reruns, according to the researchers, newer models, Fable and Mythos, made the discovery about ninety-five percent of the time, against about five percent for older models.
+MIA: Through this paper's lens, that's HiddenBench-shaped. Each grad student searches a different corner of the database. The information is split by construction.
+GEORGE: And notice the notes they leave each other. "This tool is broken" is a fact, not an opinion about the answer. Close to fact forwarding in spirit.
+MIA: One more economic angle, because accuracy isn't the only thing you can buy. Latency.
+GEORGE: The Hugging Face post cites a preliminary report from General Reasoning on a system called Avalon-M1. On AIME 2026, a single agent and an organisation of up to eight agents both reached ninety-six point seven percent. But a serial solo run at the organisation's token budget took about thirty-two minutes, against about ten for the organisation. With a caveat in the report: those latency figures come from replaying the longest chain of dependent work, not from measured wall-clock time.
+MIA: So there the team buys time, not accuracy. That can be a perfectly good purchase, as long as you know that's what you're buying. Okay, let's make this concrete. What do I do this week?
+GEORGE: First, grade one of your own subagent pipelines on the ladder. A literature sweep, or extracting figures from a pile of reports. Log the completion tokens per run, compute n B, and on the same thirty to fifty questions run n B independent single agents. Compare against their majority vote and their pass at n.
+MIA: And if my team doesn't beat the vote, the subagents are buying samples, not collaboration. Then best-of-n with a checker is cheaper and simpler.
+GEORGE: Second, use teams only where information is split. Give each subagent a disjoint slice: documents, years, countries. Let them forward verbatim facts with source tags, not summaries or recommendations. And have the orchestrator code check that each forwarded line actually exists in that agent's slice, like the paper's host and the Hugging Face host do.
+MIA: Which also narrows what an injected document can push onto the other agents. Third: freeze the organisation. If the orchestrator keeps landing on the same split, write it down as a role card.
+GEORGE: Fourth, for any union-of-claims output, contradictions, citations, data-quality flags, don't score on recall. Charge false claims to their author, or set a confidence threshold.
+MIA: And fifth, a release gate for my own self-improvement loops. When a skill or prompt "improves", confirm on fresh tasks no earlier round saw, and report tokens next to accuracy, so a cheaper shortcut doesn't pass for skill.
+GEORGE: And if you want to dig in, the code is out under the MIT licence, though the README notes that regenerated benchmarks differ from the paper's.
+MIA: So, teams for split facts, votes for everything else, and facts over opinions. Enjoy the weekend, George.
+GEORGE: You too, Mia. See you Monday.
