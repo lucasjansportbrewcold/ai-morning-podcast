@@ -1,0 +1,136 @@
+MIA: Morning George. Sunday, so we get one paper and room to really dig in, and this one sits right where economics meets the stuff we actually build.
+GEORGE: Morning Mia. It's a Cambridge paper by Haolang Zhao, Yunbo Long and Alexandra Brintrup, out on the ninth of December, called "Shared roots, national divides". The question is easy to ask and very hard to answer: who sells training data and annotation labour to the companies building large language models, and how tangled is that web?
+MIA: And the framing is what got me. This is production-network economics, the Acemoglu et al. twenty twelve line of work, where you ask whether a shock to one firm washes out or cascades. Except applied to the AI data supply chain.
+GEORGE: Right. And the reason nobody's done it is that the raw material doesn't exist. When economists map production networks, they use VAT records, credit bureau data, regulatory filings.
+MIA: The classic being Hungary. Diem and coauthors in twenty twenty-two had the complete VAT records, and found that for about zero point zero three five percent of firms, a single default would put around twenty-three percent of national output at risk. A sliver of firms, a huge systemic exposure.
+GEORGE: And for AI data there's no VAT ledger. Nobody files "we bought ten thousand hours of annotation from this vendor". The authors did a scoping review, three hundred and forty-one works out of two thousand two hundred and thirty-one unique records, and found ninety empirical studies of data supply. Forty name firms, eleven look at relations between firms, and none quantifies a firm-level network.
+MIA: Why so thin? I'd have guessed the ethnography people mapped this ages ago.
+GEORGE: They've done the fieldwork, but they anonymise the firms, for good reasons. And the transparency indices consistently score developers lowest on exactly two things: training data and data labour. So there are plenty of pieces, but they've been deliberately sanded down so they can't be joined into a network.
+MIA: So the pitch is: if the registry doesn't exist, build one from public evidence. With an agent.
+GEORGE: With an agent. Which makes this a two-for-one for us. The findings are about market structure, but the method is a serious example of AI as a research instrument, including how you validate it.
+MIA: Okay, walk me through the build. Because I've built research agents and the failure mode is always the same: it finds the obvious stuff, writes a confident report, and you have no idea what it missed.
+GEORGE: They start from a hundred and forty-nine seeds: seventy-one developers and seventy-eight data or annotation companies. Each seed gets its own agent run with one of two fixed prompts. Developer-side runs trace upstream: where did your pre-training data come from, who labelled or generated data for you, what did you do in-house. Supplier-side runs go both ways: clients downstream, subcontractors upstream.
+MIA: Why bother with both sides? If OpenAI buys from Scale, that's one edge whichever end you find it from.
+GEORGE: Because a buyer's records never show a supplier's full client list. Search only from the developers and you see each one's suppliers in isolation. Search from Scale's end and you see the whole client list at once. Shared suppliers, the very thing the paper is about, only become visible from the supplier end.
+MIA: So it's a selection effect hiding inside the search design. One-sided search structurally undercounts exactly the nodes you care about.
+GEORGE: Exactly. And it generalises to any network you build with an agent.
+MIA: What's the agent itself?
+GEORGE: It's called VeriTrace, and the interesting bit is how it picks the next search. It keeps what they call a cognitive graph of concepts, some resolved, some not. The unresolved ones get turned into checkable expectations, and the gap between expectation and evidence decides what to search for next.
+MIA: So instead of "search until the context window is full", it's closer to a hypothesis queue.
+GEORGE: Nice way to put it. A detective's pinboard where the empty spaces tell you where to look. And crucially, evidence is stored as verbatim quotes with URLs, and the reports may only cite stored evidence.
+MIA: That's the thing I'd steal tomorrow. Most fake citations I've seen come from the writing step, where the model paraphrases from memory. If the writer can only point at an evidence store, you've closed that door.
+GEORGE: Mostly closed it. And the scale is real. Retrieval ran in June twenty twenty-six: a hundred and forty-nine runs, a hundred and twenty in English and twenty-nine in Chinese, each capped at twenty rounds. Planning and report writing used qwen three point five plus, page reading used qwen three point five flash, through Alibaba Cloud's DashScope, with Serper returning ten results per query.
+MIA: And the totals?
+GEORGE: Eleven thousand eight hundred and twenty-three searches. A hundred and fifteen thousand three hundred and ninety-nine results, duplicates included. Thirteen thousand seven hundred and sixty-one pages read in depth. Thirty-four thousand seven hundred and thirty-six evidence records with source quotations. And a hundred and forty-nine cited reports.
+MIA: Which is a pile of prose, not a network. That's the step everyone underestimates.
+GEORGE: Right, extraction. DeepSeek V4 Pro pulls out typed relations, and teams, models and datasets get attributed to their parent company. So "Scale AI annotates for GPT four" becomes an edge from Scale AI to OpenAI. Then entity resolution: name variants are merged by in-context clustering with deepseek v4 flash at temperature zero, over fourteen thousand six hundred and seventy calls. They hand-checked all four hundred and fifteen clusters with more than one member and found three wrong merges. Merge precision of ninety-nine point three percent.
+MIA: That beats what I get from fuzzy string matching plus a pile of hand-written rules, honestly.
+GEORGE: Last filter: only priced edges survive. Market transactions, equity-linked, and in-house. Open and grant-funded supply is dropped.
+MIA: Which makes sense if your question is commercial dependence. A grant-funded dataset isn't a supplier that can go bankrupt or get bought.
+GEORGE: So five thousand nine hundred and eighteen raw relations go in, and out come one thousand three hundred and eighty-six nodes and one thousand nine hundred and fifty typed commercial supply edges.
+MIA: Okay, here's where I want to spend time, because I got burned on this. A while back I ran a model-as-judge over an extraction pipeline and it said roughly eighty percent supported. I hand-checked a batch and felt good. Then I realised I'd only ever looked at things the judge had accepted.
+GEORGE: So you knew something about one kind of error and nothing about the other.
+MIA: Exactly. How do they handle it?
+GEORGE: Two layers. First, a judge from a different model family. Extraction was DeepSeek, the judge is Qwen. And the judge doesn't read the agent's report. It re-fetches the original cited pages and checks every claim against those.
+MIA: That second part matters more than the family switch, I think. If the judge reads the paraphrase, it's checking whether the summary agrees with itself.
+GEORGE: Grading the essay against the student's own notes, yes. Then layer two: two PhD experts blind-review fifty units from each of four strata. Supported or not, crossed with existence claims, is there a relationship at all, and field claims, the details like type or direction.
+MIA: And why stratify instead of just sampling two hundred at random?
+GEORGE: Because if the judge supports ninety percent, a proportional sample hands you almost no rejected cases. You can't tell whether the judge is too strict or too lax. Force fifty into each cell and you estimate both error directions separately, then reweight to population shares for the headline.
+MIA: So two numbers: wrongly accepted and wrongly rejected.
+GEORGE: Yes. And the result was lopsided. The experts rarely overturned a "supported" verdict, but they often accepted things the judge had rejected. So the judge is conservative, and the support rates are lower bounds.
+MIA: Which is far more useful than a single agreement score. A kappa tells you they disagree. It doesn't tell you which way.
+GEORGE: The headline rates, averaged over three judge runs: existence support rate zero point nine zero zero, field grounding rate zero point seven nine four. Contradictions are rare: zero point zero five nine on fields, zero point zero zero one on existence.
+MIA: So the agent basically never invents a relationship the source contradicts. It's the details that get fuzzy.
+GEORGE: Right. At edge level, ninety-two point four percent of the one thousand nine hundred and fifty edges have at least one underlying relation supported by its cited sources. And here's a choice I liked: they kept the under-sourced edges.
+MIA: That sounds backwards. Why keep the weak ones?
+GEORGE: Because poorly documented relations aren't random. They're the discreet deals, the small vendors, the one obscure page. Drop them and you preferentially delete exactly the hidden part of the network.
+MIA: Survivorship bias, built in by your own cleaning step. Fair enough.
+GEORGE: One more number I found telling. Agreement between the two experts, measured with Gwet's A C one, was zero point nine two three on existence and zero point seven four two on fields. The Qwen judge agreed with its own reruns at zero point nine three two and zero point eight eight seven.
+MIA: So the judge is more consistent with itself than the humans are with each other. Which is not the same as being more right.
+GEORGE: Precisely. Consistency is cheap for a model. And when two experts disagree on fields, that tells you those questions are genuinely ambiguous.
+MIA: Was anything actually thrown out?
+GEORGE: One edge. The Atlantic supplying data to Cohere, because the sources explicitly denied a commercial agreement. And they deliberately don't report recall, because there's no complete inventory to measure it against.
+MIA: I respect that more than an invented recall number. But here's my worry with any agent-built dataset. The agent finds what's on LinkedIn and in press releases. Is this a map of the industry, or a map of who likes PR?
+GEORGE: Fair hit, and the evidence base half confirms it. Seven thousand and eighty-five distinct pages across two thousand three hundred and eight hostnames, so it's spread out: the top ten hostnames are only seventeen point two percent of citations. Company websites supply thirty-eight point five percent, news twenty-four point three.
+MIA: And the single most cited site?
+GEORGE: LinkedIn, with one thousand four hundred and ninety-two citations. Then arXiv at one thousand two hundred and fifty-five, and Hugging Face at nine hundred and eighty-three.
+MIA: LinkedIn at number one says a lot. That's people's job histories. Real signal, but signal about who talks.
+GEORGE: So the honest framing is a map of disclosures, not of the market. A developer that quietly sources in-house scores low by construction. Keep that in mind for everything that follows.
+MIA: Noted. So what does the map look like?
+GEORGE: The nodes are classified by what they buy and supply into five roles. Five hundred and thirty-eight upstream suppliers, eighty vendors of data work, sixty-one model developers, six hundred and seventy-three downstream recipients, and thirty-four model users that feed data or labour back. Developers have three hundred and eighty-four direct relations with upstream suppliers, two hundred and fifteen of them for data. The Associated Press licensing part of its text archive to OpenAI is the textbook case.
+MIA: How connected is it?
+GEORGE: Very. One thousand two hundred and twenty-nine nodes, eighty-nine percent, sit in one weakly connected component. Among buyers with at least five direct suppliers, the median is eight direct suppliers, rising to forty-six when you trace two tiers. Microsoft has the most direct suppliers, thirty-nine, and reaches a hundred and eighty-one within two hops.
+MIA: Eight to forty-six is the bit a procurement team never sees. You know your vendors. You don't know your vendors' vendors.
+GEORGE: Exactly. And the distribution is heavy-tailed: the top five percent of nodes by degree hold forty-three point one percent of total degree. But formally it's not scale-free. A power law beats an exponential, but both a lognormal and a truncated power law beat the power law, significantly.
+MIA: Why does that matter beyond pedantry?
+GEORGE: Because "scale-free" comes bundled with a set of ready-made conclusions about hubs, robustness, fragility. If the network isn't scale-free, you can't import those for free. So instead the authors test every claim against null models built from this very network.
+MIA: Show me, don't assume. You mentioned flows going backwards?
+GEORGE: Two return flows against the main direction. Developers supply models back to annotation vendors, for pre-annotation and synthetic data. And corporate users feed data back to developers, Allianz being the example.
+MIA: So the labeller uses the lab's model to label data for the lab. That loop should make anyone who cares about data quality a little nervous.
+GEORGE: Hold that thought. We'll need it for contamination.
+MIA: Okay, the economic core. Who matters, and how much do the big labs share?
+GEORGE: Two indices. A developer index combines purchasing breadth with how far a developer's models reach downstream. OpenAI sits at one, Anthropic zero point eight one, Meta zero point seven eight, Google zero point seven zero, NVIDIA zero point four one, then Microsoft and Alibaba at zero point two eight each.
+MIA: And the supplier side is where Acemoglu comes back.
+GEORGE: Right. In the twenty twelve paper there's a second-order interconnectedness term: what matters isn't just how many depend on you, but whether important firms share you. The supplier overlap score adapts that. Every pair of developers sharing a supplier gets weighted by how important both developers are.
+MIA: So a vendor serving OpenAI and Anthropic counts far more than one serving two tiny startups.
+GEORGE: Yes. Normalised, Scale AI is at one, Mercor zero point eight eight, Appen zero point seven six, Turing zero point seven five, Surge AI zero point seven three, TELUS International zero point six six. Of the top fifteen developers, Scale serves seven and Appen eight.
+MIA: Now the obvious objection. Of course big labs share big suppliers. Popular vendors are popular. Is there anything here beyond that?
+GEORGE: That's exactly what the null models test. Observed network-wide overlap is ninety-one point two. Null model A randomises by degree propensity two thousand times and expects seventy, give or take seven, so the observed value sits about three standard deviations above. Null model B does degree-preserving swaps and expects fifty-nine point three, give or take six point three. That's a z score of about five, and none of a thousand randomisations reached the observed value.
+MIA: So even holding every firm's number of partners fixed, the leaders pile onto the same suppliers more than chance would.
+GEORGE: And it's not just big matching with big. Of the seventy-eight buyers of the ten highest-overlap suppliers, fifty-nine, seventy-six percent, have a developer index below zero point zero five. And of the two hundred and fourteen suppliers the top fifteen developers use, a hundred and fifty-five, seventy-two percent, serve only one or two buyers.
+MIA: So a long tail of bespoke suppliers, plus a small core that everyone at the top shares. Pairwise?
+GEORGE: OpenAI shares eighteen suppliers with Google and sixteen with Microsoft. The largest Chinese pair is Alibaba and Baidu, with eight. And of the forty American and Chinese developer pairs, sixteen share no supplier at all.
+MIA: Do they say why the core overlaps?
+GEORGE: Two candidates: few suppliers can meet frontier requirements, or it's a deliberate move to secure exclusive inputs. They say settling it needs transaction-level evidence.
+MIA: Okay, shocks. For practitioners this is the part that matters.
+GEORGE: Two types. First, disruption: bankruptcy, acquisition, sanctions, a strike. The top fifteen developers have three hundred and twenty-seven data and labour purchasing links. Remove the twenty highest-overlap suppliers and you cut twenty-nine point four percent of them, hitting thirteen of the fifteen developers. Remove forty and it's forty-four point six percent. Compare that with six percent for forty random suppliers from the whole network, and eighteen point seven percent for forty drawn at random from the panel's own suppliers.
+MIA: That last comparison is the fair one. Even against the labs' own supplier lists, hitting the shared ones does more than twice the damage.
+GEORGE: Right. But disruption is partly buffered by multi-sourcing. Lose one vendor and you shift work to another. Painful, not fatal.
+MIA: And we've seen it happen. The paper cites how, after Meta's twenty twenty-five investment in Scale AI, Reuters reported Google planned to move its business elsewhere, and OpenAI said it had already been scaling back. It also cites reports that Microsoft and xAI moved to reduce or end their business with Scale.
+GEORGE: An acquisition shock, and the labs rerouted. The buffer working as intended.
+MIA: But the second type is the one that worries me.
+GEORGE: Contamination. A poisoned batch, or annotation practice that slowly drifts. Multi-sourcing doesn't help at all, because the defect isn't an absence. It's something sitting in data you've already received. And it travels downstream through model reuse.
+MIA: How far?
+GEORGE: Scale AI directly serves twenty-one buyers, and model-supply links reach a hundred and four more. That's a hundred and twenty-five organisations, fourteen point seven percent of the eight hundred and forty-eight that receive supplies, and eight point eight times the mean supplier, which reaches fourteen point three. The top twenty-five suppliers combined reach two hundred and seventy-five organisations, thirty-two point four percent.
+MIA: That assumes the defect survives every hop, though.
+GEORGE: It does, and the authors stress it's an upper bound on potential reach. Whether a defect actually propagates depends on filtering at each step, which the data can't show. Reachability, not transmission.
+MIA: But the poisoning results suggest it doesn't take much to get through.
+GEORGE: They cite two. Wan and coauthors, twenty twenty-three: as few as a hundred poison examples in instruction tuning can make a trigger phrase degrade outputs across hundreds of unseen tasks. And Alber and coauthors, twenty twenty-five, in a medical setting: replacing zero point zero zero one percent of training tokens made a model more likely to propagate errors while it still passed standard benchmarks.
+MIA: Still passed the benchmarks. That's the line that sticks. Your eval suite says fine, and it isn't.
+GEORGE: And their framing is Toyota twenty eleven in reverse. There, the shared dependence was hidden down in tier three. Here it's already visible in tier one. You don't even have to dig.
+MIA: Bring it home for me. We multi-source too: a Claude model for agents, an open-weight model for embeddings, a hosted reranker. But for all I know, two of those were tuned on data from the same annotation vendor. Does diversification even mean anything?
+GEORGE: It means something for one risk and nothing for the other. Multiple providers protect you from an outage, a price hike, a deprecation. They don't protect you from a shared bad batch, or a model silently changing underneath you. For that you need your own evals on your own data, run continuously, because that's the one filter you control.
+MIA: Redundancy for disruption, monitoring for contamination.
+GEORGE: That's the whole thing in five words.
+MIA: Now the "national divides" half of the title.
+GEORGE: They run community detection, the Leiden algorithm with directed modularity, with no geographic input at all. It finds thirty-three communities, sixteen with at least thirty members, at a modularity of zero point seven five one. Across three hundred degree-preserving rewirings the mean was zero point six four two, and none reached the observed value.
+MIA: And the communities turn out to be countries.
+GEORGE: Largely. The biggest has a hundred and twenty-seven members, sixty-six American, centred on OpenAI, Google, Meta and Microsoft. The second has a hundred and twenty-four, seventy-five Chinese, around Alibaba, ByteDance and domestic suppliers. The third is Korean, eighty-five members, fifty-one of them Korean, around Crowdworks, Samsung, Naver and SK Telecom.
+MIA: And Europe? I'm bracing myself.
+GEORGE: A hundred and eight named European-headquartered organisations. Only twenty-three sit in the European community, centred on Silo AI, RWS and Aleph Alpha. Sixty-nine are in communities where the US has the most members. Axel Springer supplies data to OpenAI, Mistral AI supplies models to Microsoft.
+MIA: So Europe mostly plugs into the American network rather than forming its own bloc. How do the two big blocs differ?
+GEORGE: Sharply. The median independent-sourcing share is ninety-one percent for sixteen US developers and seventy-five percent for nine mainland Chinese developers. Anthropic is the outlier among the American leaders at seventy-six percent, the others all above ninety. And the median number of distinct upstream work countries is eighteen and a half for the American developers versus three for the Chinese.
+MIA: Where's the labour, concretely?
+GEORGE: Chinese buyers' records name seventy-one work locations, sixty-eight of them China. US buyers' records name fifty countries, and India is mentioned forty-nine times, more than the US itself at thirty-nine. Kenya thirty-six.
+MIA: So the American model is outsourced and global, the Chinese one is in-house or equity-linked, domestic, and star-shaped around a single developer, Baidu being the example.
+GEORGE: And between the blocs, very little. Of six hundred and sixteen links between named American or Chinese organisations, five hundred and eighty-three, ninety-four point six percent, stay within one country. Thirty-three cross: seventeen from the US to China, sixteen the other way.
+MIA: And what crosses is asymmetric, I'd guess.
+GEORGE: Very. From the US to China, nine of the seventeen are model access, from six developers: OpenAI, Anthropic, Google, Microsoft, NVIDIA and Reka. Plus data links like LeetCode to DeepSeek and Disney to MiniMax. From China to the US, thirteen of sixteen carry data or annotation, from firms like DataoceanAI, Magic Data and DataTang, to Microsoft, Google, Amazon, Meta and NVIDIA.
+MIA: That's Farrell and Newman's weaponised interdependence, almost textbook. A handful of channels, each one a chokepoint either side could squeeze.
+GEORGE: Which leads to the policy proposal. A list of systemically important data suppliers, the way bank regulators designate systemically important banks, using the overlap score. Plus due-diligence tracing through subcontracting tiers down to the team that did the work, modelled on Germany's Supply Chain Due Diligence Act and the EU's twenty twenty-four Corporate Sustainability Due Diligence Directive.
+MIA: And the AI Act already has a hook. The Commission presented its mandatory training-data template for general-purpose AI providers on the twenty-fourth of July twenty twenty-five. Providers have to "list main data collections and explain other sources used", and those rules apply from the second of August twenty twenty-five.
+GEORGE: Though that's a summary of collections, not a map of who annotated what through which subcontractor. The paper's proposal goes a tier deeper.
+MIA: Quick skeptic pass before we wrap. Links aren't volumes.
+GEORGE: That's the big one. An edge from Scale AI counts the same whether it's a pilot or a nine-figure contract. Twenty-nine point four percent of links cut is not twenty-nine point four percent of data supply lost. Public sources rarely give transaction values, purchase shares or switching costs, so the authors can say who's exposed, but not how long delays would last or how large losses would be.
+MIA: And it's a June twenty twenty-six snapshot of priced relations, in a market that visibly reshuffled after the Meta and Scale deal. Plus the agent framework is by the same first author, and the whole pipeline runs on Qwen and DeepSeek.
+GEORGE: Cross-family judging helps, but it's still two model families checking each other, anchored by two hundred expert-checked units. In their favour, the robustness checks are solid. Randomly delete ten to twenty percent of edges, or reverse their direction, five hundred times per level, and the excess sharing stays significant in one thousand four hundred and ninety-five of fifteen hundred deletion runs and in all fifteen hundred reversals. The thing that moves is Scale's reach ratio, which falls from eight point eight to about three point two under reversal.
+MIA: So the concentration finding is sturdy, and the contamination numbers are soft. Okay, what do we actually do with this?
+GEORGE: The first one's yours, I think.
+MIA: Copy the validation design. One model family extracts, a different one judges against the re-fetched source, never the extractor's summary. Hand-label fifty per stratum, judge-accepted and judge-rejected, reweight to population shares, and report both error directions next to the judge's run-to-run agreement and the human-to-human agreement. Then you know whether your headline number is a floor or a ceiling.
+GEORGE: Second, search from both ends. Building a dataset of firm relations, or who cites whom in Dutch policy reports? Run the agent from both sides. One-sided search misses the shared nodes by construction.
+MIA: Third, map your own stack. Half an hour: which models, embedding providers, rerankers and M C P servers sit behind each of your RAG apps and skills, and which single provider would take out several at once. And remember, multi-sourcing fixes outages, not bad batches.
+GEORGE: And the fourth is a business idea. An idea, mind, not a finding.
+MIA: Dutch small and medium-sized firms deploying AI will increasingly get supplier due-diligence questions from customers and auditors. The building blocks exist: training-content summaries under the AI Act, due-diligence rules for supply chains. An agent that builds a sourced, judge-verified map of a firm's AI vendor chain, with two-sided search, a verbatim evidence store, cross-family verification and a human spot check, is a very concrete product. It's this paper's pipeline pointed at one company.
+GEORGE: At a small-business budget rather than a Cambridge research grant.
+MIA: That's the one I'd test first. Enjoy the ride, see you tomorrow.
+GEORGE: Cheers, Mia. Mind the cyclists.

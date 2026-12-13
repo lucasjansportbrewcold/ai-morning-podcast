@@ -9,6 +9,32 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Scale AI as a nexus supplier: mapping who feeds the frontier labs</title>
+      <description>A Cambridge team used a research agent to map 1,950 paid data and labour supply links behind LLM developers, and found that the leading labs share tier-1 suppliers like Scale AI, Mercor and Appen more than chance predicts, with supply split along US–China lines. We unpack the network economics, the shock simulations and the cross-family validation design Lucas can reuse for his own LLM-built datasets.
+
+Why there is no registry of AI data supply, and why production-network economics needs one
+Building the network with the VeriTrace agent: two-sided search, verbatim evidence store, extraction and entity resolution
+Validating without ground truth: cross-family judge plus a stratified expert check, and why support rates are lower bounds
+Network structure: five roles, heavy tail but not scale-free, return flows
+Shared suppliers among competitors: overlap score, null models, disruption versus contamination shocks
+National divides: US, Chinese and Korean blocs, Europe's position, asymmetric US-China channels, policy ideas and the EU AI Act training-data template
+Limitations and practical takeaways: validation design, two-sided search, mapping your own AI dependencies, a Dutch due-diligence business idea
+
+Sources
+https://arxiv.org/pdf/2612.15301v1
+https://arxiv.org/html/2612.15301v1
+https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/
+https://digital-strategy.ec.europa.eu/en/news/commission-presents-template-general-purpose-ai-model-providers-summarise-data-used-train-their
+https://digital-strategy.ec.europa.eu/en/faqs/template-general-purpose-ai-model-providers-summarise-their-training-content
+
+Voices: Mia: af_bella, George: bm_george</description>
+      <pubDate>Sun, 13 Dec 2026 04:21:37 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-13</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-13/morning-signal-2026-12-13.mp3" length="13314580" type="audio/mpeg"/>
+      <itunes:duration>00:27:44</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>When should agents talk? The equal-budget test for agent teams</title>
       <description>A new Stanford-led paper grades multi-agent systems against the same agents working alone at the same token budget, and finds that debate and blackboards rarely beat a plain vote, while forwarding verbatim facts between agents that each hold part of the picture beats even the best-of-n. We unpack why moving facts beats moving opinions, why self-organising teams burn two-thirds of their tokens on coordination, how groups can train on their own verified work, and how to test your own subagent pipelines this week.
 

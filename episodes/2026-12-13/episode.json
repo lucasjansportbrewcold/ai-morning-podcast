@@ -1,0 +1,13 @@
+{
+  "title": "Scale AI as a nexus supplier: mapping who feeds the frontier labs",
+  "summary": "A Cambridge team used a research agent to map 1,950 paid data and labour supply links behind LLM developers, and found that the leading labs share tier-1 suppliers like Scale AI, Mercor and Appen more than chance predicts, with supply split along US–China lines. We unpack the network economics, the shock simulations and the cross-family validation design Lucas can reuse for his own LLM-built datasets.",
+  "shownotes": "Why there is no registry of AI data supply, and why production-network economics needs one\nBuilding the network with the VeriTrace agent: two-sided search, verbatim evidence store, extraction and entity resolution\nValidating without ground truth: cross-family judge plus a stratified expert check, and why support rates are lower bounds\nNetwork structure: five roles, heavy tail but not scale-free, return flows\nShared suppliers among competitors: overlap score, null models, disruption versus contamination shocks\nNational divides: US, Chinese and Korean blocs, Europe's position, asymmetric US-China channels, policy ideas and the EU AI Act training-data template\nLimitations and practical takeaways: validation design, two-sided search, mapping your own AI dependencies, a Dutch due-diligence business idea\n\nSources\nhttps://arxiv.org/pdf/2612.15301v1\nhttps://arxiv.org/html/2612.15301v1\nhttps://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/\nhttps://digital-strategy.ec.europa.eu/en/news/commission-presents-template-general-purpose-ai-model-providers-summarise-data-used-train-their\nhttps://digital-strategy.ec.europa.eu/en/faqs/template-general-purpose-ai-model-providers-summarise-their-training-content\n\nVoices: Mia: af_bella, George: bm_george",
+  "date": "2026-12-13",
+  "guid": "morning-signal-2026-12-13",
+  "published": "2026-12-13T04:21:37+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-13/morning-signal-2026-12-13.mp3",
+  "audio_bytes": 13314580,
+  "duration_seconds": 1664.2193333333332,
+  "deep_dive": "Shared roots, national divides. An agent-built map of who supplies the AI labs' training data, and what it says about systemic risk",
+  "voices": "Mia: af_bella, George: bm_george"
+}
