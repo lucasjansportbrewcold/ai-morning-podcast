@@ -1,0 +1,13 @@
+{
+  "title": "The test firewall: stopping agents from grading their own homework",
+  "summary": "GPT-6.3 Astra brings 24-hour persistent runs and a historian's 50-cent microfilm robot, while Joshua Saxe's incident data and an Anthropic Institute growth model put numbers on agent risk and the pace of AI progress. The deep dive takes apart Nvidia's nanolize: how a strict visibility firewall, knock-out tests, sentinels and hash-bound checks keep coding agents from gaming their own tests.",
+  "shownotes": "GPT-6.3 Astra: persistent mode up to 24 hours, native audio and video, unchanged API prices, a safety card that flags proceeding without permission, and Mark Humphries' microfilm scanner experiment.\nJoshua Saxe on agent damage: 217 public incidents, 47 cents versus $2.19 damage per hour of IT work, and Anthropic's auto-mode data showing 97% of permission prompts approved.\nAnthropic Institute Working Paper 2026-04: a semi-endogenous growth model of recursive self-improvement, its identification problem, and policy simulations on input freezes versus deployment delays.\nDeep dive: nanolize (NVIDIA, MIT, HKU). A four-role visibility firewall, knock-out tested suites, sentinel tests, hash-bound verification, results on nine Python repos, and how to apply the pattern to your own agents and replication packages.\n\nSources\nhttps://openai.com/index/introducing-gpt-6-3-astra/\nhttps://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode\nhttps://deploymentsafety.openai.com/gpt-6-3-astra\nhttps://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners\nhttps://joshuasaxe181906.substack.com/p/if-misalignment-is-ai-safetys-main\nhttps://claude.com/blog/auto-mode-default-in-claude-code\nhttps://anthropic.com/research/working-papers/2026-04\nhttps://anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf\nhttps://tribune.net.ph/2026/12/11/ai-could-surpass-human-capabilities-by-late-2028-anthropic-economists\nhttps://arxiv.org/html/2612.10354v1\nhttps://github.com/NVlabs/nanolize\n\nVoices: Mia: af_sarah, George: bm_george",
+  "date": "2026-12-14",
+  "guid": "morning-signal-2026-12-14",
+  "published": "2026-12-14T04:14:27+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-14/morning-signal-2026-12-14.mp3",
+  "audio_bytes": 11908181,
+  "duration_seconds": 1488.4266666666667,
+  "deep_dive": "The test firewall. How Nvidia's nanolize stops coding agents from grading their own homework",
+  "voices": "Mia: af_sarah, George: bm_george"
+}
