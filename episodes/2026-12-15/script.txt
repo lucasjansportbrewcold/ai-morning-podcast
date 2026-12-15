@@ -1,0 +1,130 @@
+MIA: Morning, Lucas. Let's start with OpenAI, because yesterday they shipped something that's really a statement about where the human sits in the loop. It's called Skydive.
+GEORGE: Morning. Skydive is a new interface in the ChatGPT desktop app on macOS. It sees your screen, clicks, types, moves between apps, takes typed or spoken instructions, and it can draw text and annotations over your screen. It runs on the GPT six model family.
+MIA: Computer use isn't new, though. What's actually different is the mechanism, right?
+GEORGE: Yes. The old computer use was a loop: take a screenshot, send it to the model, the model picks an action, take another screenshot. Like playing chess by post. Skydive streams a live video feed of the desktop instead, so the model keeps watching while its own actions are running. And your voice goes straight into the model as audio tokens, no transcription step in between.
+MIA: Speed numbers?
+GEORGE: OpenAI says more than ten times faster than ChatGPT's existing computer use. On OSWorld two point one, tasks took about two minutes instead of eleven. For reference, they put the median human time at one point six hours per task.
+MIA: But accuracy was similar to the old feature. So it's faster, not more reliable. Same mistakes, just quicker.
+GEORGE: That's the fair reading. Speed improved, reliability didn't.
+MIA: Here's what bugs me. With a screenshot loop you get a natural checkpoint every step. Screenshot, proposed action, you can hang a hook right there. If the model watches a live stream, what exactly is the action that the safety check inspects?
+GEORGE: Their answer is real-time safeguards that look at what Skydive is about to say or do, and can block a response or stop an action before it happens. So the checkpoint moves from the perception side to the action side. The video is continuous, but clicks and keystrokes are still discrete events, and that's where the gate sits.
+MIA: Which is the right place, honestly. You don't hook what it sees, you hook what it does.
+GEORGE: And there are human controls on top. Your input takes priority, so just moving the mouse takes control back. Pressing Escape twice stops the session. And before some actions, like sending a message or permanently deleting files, it pauses for a few seconds and asks you to review.
+MIA: A few seconds. That's the part I don't buy as real oversight. At video speed you'll learn to wave it through within a day. It's a cookie banner for your file system.
+GEORGE: Fair. It's a speed bump more than a review. And there's one thing the announcement doesn't mention at all, which is prompt injection. This is an agent that continuously reads a screen full of web pages and emails. All of that is untrusted input, and it's now streaming straight into the model.
+MIA: What about privacy?
+GEORGE: Screen images, video and microphone audio aren't saved. A transcript, a text summary of the screen and an action record may be kept if the safety checks flag a concern.
+MIA: And for you, Lucas, it's academic for now. It's rolling out from the fourteenth on macOS to Pro users outside the European Economic Area, Switzerland and the UK, plus all Business Premium users globally. European Pro users and Windows users get it "soon".
+GEORGE: The other change that same day is arguably bigger. According to The Decoder, the separate Chat and Work tabs are gone, and the agent features now live inside regular conversations.
+MIA: This is the one I care about. Chats start in Instant mode, and for complex tasks ChatGPT switches to a higher reasoning level by itself, or suggests it. And ChatGPT and Codex now share one allowance on Plus, Pro and Business. Text-only Instant chats stay unlimited.
+GEORGE: So the model decides when to spend your budget.
+MIA: Right, and that's an economics question dressed up as a design choice. Skydive draws on the same shared pool: five hours a week on Pro one hundred, ten on Pro two hundred, twenty-five on Pro five hundred at default speed. If the router decides your quick question is complex, it eats into your week. You can switch off Automatic Higher Intelligence in the general settings, and then it only suggests. I'd do that on day one, at least until you know how the router behaves.
+GEORGE: And the general lesson for your own agents: automatic escalation is convenient, but it makes cost and behaviour less predictable. If you build a router, log every escalation decision so you can audit it later.
+MIA: Speaking of cheap computer use. DeepSeek.
+GEORGE: DeepSeek upgraded V four point one Flash to version twelve fourteen, also on the fourteenth, across web, app and API. The API model name, deepseek-flash, and the pricing are unchanged. Two new things: parallel tool calls, and better computer use. Given permissions, the model can read the screen and operate the computer, and it works inside DeepSeek's own harness, Codex, Claude Code and OpenCode.
+MIA: Parallel tool calls first. What does that buy you in practice?
+GEORGE: If the model needs three file reads, it fires them in one turn instead of three round trips. DeepSeek says the waits for tool results get shorter at a similar total output length. So you gain latency, not tokens.
+MIA: I put it into Claude Code as a subagent model, and my first question was: what happens when two parallel calls write to the same file?
+GEORGE: That's on your harness, not the model. Parallel reads are free. Parallel writes need either serialising or a lock. The model has no idea your file system lacks transactions.
+MIA: Scores.
+GEORGE: All self-reported. Terminal Bench four point one: sixty-one point one, up from thirty-nine point two for the previous version. That's a big jump. OSWorld version two point one: eighty-three point three. And on THU ResearchMath, a private set of sixty-five Tsinghua research maths problems: sixty-five point seven. They ran the coding-agent evaluations inside the Claude Code framework, by the way.
+MIA: Put those next to the frontier.
+GEORGE: The Decoder's comparison table has Claude Opus five point five at sixty-six point four on Terminal Bench and eighty-seven point two on OSWorld. GPT six point two Sol at sixty-one point five and seventy-five point five. On research maths DeepSeek clearly trails: Sol eighty-six point two, Opus eighty-one point three.
+MIA: Careful with that OSWorld number, though.
+GEORGE: Very. DeepSeek measured it on their own offline subset of eighty-two tasks, so the model couldn't look answers up online. You can't compare it directly with anyone else's OSWorld score.
+MIA: Now the bit that matters to me. Price per million tokens, off-peak versus peak, according to The Decoder: input on a cache miss fifteen or thirty cents, output sixty cents or a dollar twenty, and cache hits three tenths of a cent or six tenths of a cent. For batch extraction with a stable system prompt, that's close to free.
+GEORGE: And the weights are on Hugging Face and ModelScope under the MIT licence. Nathan Lambert describes it as a five hundred and fifty billion parameter mixture of experts, and expects it to rank as the second or third strongest open model, with bigger gains in coding than in science.
+MIA: For a Dutch user, though, the API and the weights are two different questions. Sending client data to DeepSeek's API is one thing. Running MIT weights on a European host is quite another.
+GEORGE: Which brings us to Washington. Lambert flags two US proposals. The SAFE AI Act, a draft still under discussion, would push liability for fine-tunes and modifications of open-weight models trained above ten to the twenty-sixth FLOPs back onto the original developer, and add a mandatory safety framework. The TRACE Act, a House bill that's been formally introduced, would require know-your-customer checks for downloading open-weight models from Hugging Face and GitHub, and would automatically put models from China and other countries of concern under that regime.
+MIA: So a DeepSeek download behind an identity check.
+GEORGE: In the US, if it passed. Lambert thinks neither is likely to pass under the current administration, but he expects states to copy them.
+MIA: So the practical move: if you rely on open weights, mirror the ones you use inside the EU now and pin the exact version. Then try twelve fourteen as a subagent for your read-heavy steps, with the writes kept sequential.
+GEORGE: And treat a model doing computer use in a background session the way you'd treat a new intern with admin rights. Permissions first, enthusiasm second.
+MIA: Okay, the paper I enjoyed most this week, because it's where my two interests meet. Cohere Labs used MCP tools as an economic measure.
+GEORGE: The authors are Zanele Munyikwa, Campbell Lund, Thomas Euyang, Aidan Peppin and Marzieh Fadaee. The idea: most automation research measures either exposure, what models could in principle do, or usage, what people actually ask them. This measures supply: what developers actually build as tools for agents.
+MIA: What's the data?
+GEORGE: Seven public MCP directories, observed in May twenty twenty-six, including the official registry, Glama, Smithery and mcp dot so. A hundred and twenty-three thousand server listings, and after deduplicating by source repository, six hundred and ninety-four thousand, four hundred and eleven unique tools. Though only forty-two point one percent of servers had a tool list that could be parsed.
+MIA: And then they match tools to O-Net tasks.
+GEORGE: Right. Out of eighteen thousand seven hundred and ninety-six O-Net task statements, they kept nine thousand four hundred and twenty-three that can be done in software. Each tool retrieves its nearest task using Cohere's multilingual embeddings, and Command A Plus judges the pair as good, partial or bad. Good means the tool covers the full scope of the task. Only eighteen thousand and fifty-eight came out good, two point six percent. Nearly five hundred and ninety-two thousand were partial.
+MIA: How well does that hold up?
+GEORGE: Blind human raters checked a hundred and twenty good pairs and found seventy-six point seven percent precision. The errors cluster in rarely matched tasks: sixteen point seven percent wrong when a task has at least a hundred matched tools, forty-three point three percent when it has fewer than ten. The adjusted match rate is roughly two percent.
+MIA: So here's my reaction. Half my own MCP tools are "search this folder" or "read this PDF". By their standard, that's partial. A piece of a task. Is that a bug in O-Net, or exactly the point?
+GEORGE: It's exactly the point. Their bottom-up clustering found one thousand one hundred and thirty-nine occupational clusters. Six hundred and ninety-three are what they call subatomic, fragments of a task. Four hundred and eleven are composite, bundles of several tasks. And thirty-five are genuinely new, with no O-Net precedent at all.
+MIA: And the new ones are the fun part.
+GEORGE: Twenty-one of those thirty-five are about work on or with agents. The largest: skill repository management, one thousand four hundred and sixty-four tools. Semantic search and retrieval, one thousand one hundred and twenty-five. Multi-agent orchestration management, eight hundred and eleven. And a lot of them are about oversight: configuring, monitoring, verifying, intervening.
+MIA: So the new job category that's emerging is what we both do all day. Managing agents.
+GEORGE: Then the expertise angle. Using Autor and Thompson's measure, matched tasks sit near the middle of each occupation on average. Tools reach more specialised work in healthcare and computing, and more routine work in legal and production. But some of those groups are four or five occupations, and the authors themselves call it suggestive.
+MIA: The correlations are what I'd look at. Tool coverage correlates zero point five four with the Eloundou exposure measure, so supply roughly follows where people said LLMs could help. And in a smaller subsample, expert-rated capability correlates with coverage, while workers' own desire for automation doesn't.
+GEORGE: Developers build where it's feasible, not where workers want help.
+MIA: Which is a business idea in itself, frankly. Limits?
+GEORGE: It's published supply, not deployment or reliability, and the authors say so. Private enterprise MCP servers are missing, and that's probably where the serious work happens. Nearly fifty-eight percent of listings had no parseable tool list. And the matching uses one vendor's own models end to end.
+MIA: So the real result is methodological. Task-level exposure measures bound automation rather than count it, because machine work units are both finer and coarser than human task statements. If you do labour market work, the dataset is open. Worth an afternoon.
+GEORGE: And verifying, as it happens, is our deep dive.
+MIA: Right. IBM Research put something called Programmatic Inference, ProgInf, on the Hugging Face blog yesterday, with the paper out earlier this month. And it goes straight at a failure I hit every single week.
+GEORGE: Which one?
+MIA: The model gets the substance right and quietly misses something checkable. A word limit. A number of items. A total that has to match the table. The summary is great, it's just thirty words too long.
+GEORGE: The paper's starting point is that the usual fix, asking the model to check itself in its chain of thought, is just more tokens. That check isn't executable. It doesn't control any flow. It can't tell you which substep failed. And because generation is stochastic, the same requirement passes in one sample and fails in the next.
+MIA: And a retry regenerates everything, so you fix the word count and break the facts.
+GEORGE: Quite. The alternative people use, hand-written validators and retry loops, works, but it sits outside the inference call and gets rebuilt for every prompt.
+MIA: Which is literally my setup. Every skill gets a validator script and a retry.
+GEORGE: So here's what ProgInf does. Think of a compiler. Before answering, a program generator turns your request into a Python program. Then the program is executed, and its output is the answer.
+MIA: Who writes the program?
+GEORGE: Granite four point one with a LoRA adapter, at three and eight billion parameters. Inside the program, the deterministic work, counting, sums, sorting, formatting, is plain Python. The semantic work, understanding, extracting, writing, goes through calls named m dot instruct to an executor, which is the same base model without the adapter.
+MIA: So the model calls itself, but with a program wrapped around it.
+GEORGE: Yes. And each call gets requirements attached. Either a Python validator for exact conditions, like every sentence at most twenty words, or a model judge for semantic ones. When a requirement fails, a repair strategy retries only that call, with the reason for the failure as feedback, until the attempt budget runs out.
+MIA: Local repair. Not regenerate everything.
+GEORGE: Right. It all runs in a resource-limited sandbox, on one vLLM host serving both roles. The program can only import from the standard library and must put its answer in a variable called result. And it's built on Mellea, IBM's open-source Python library for model calls with requirements, validation and retry strategies.
+MIA: Give me the concrete example.
+GEORGE: From the paper, a FollowBench summary task: two paragraphs, at most five sentences per paragraph, at most twenty words per sentence. The program writes three Python validators plus one semantic requirement. Attempt one gets rejected with the message: paragraph one, sentence one has twenty-seven words. Attempt two, rejected, twenty-six words. Attempt three passes. Direct Granite eight billion broke the word limit in both runs.
+MIA: And what matters is that the feedback is precise. Not "try again", but this sentence, this many words.
+GEORGE: That's the whole trick. A model is bad at counting words in its head, Python is perfect at it, and the model is perfectly fine at shortening a sentence once you tell it which one.
+MIA: First objection. Why not just prompt a big model to write the program? Why train anything?
+GEORGE: Because it doesn't work. Zero-shot prompted programs fall thirty point two points below simply answering directly, at three billion. IBM says the untrained small generator wrote programs that fail to run seventy-four percent of the time.
+MIA: Ouch. So, training.
+GEORGE: Two steps. First, supervised fine-tuning on about thirty-four thousand instruction and program pairs for the three billion model, and about twenty-four thousand for the eight billion one, generated by GPT-OSS one-twenty-B and filtered by actually executing them. Rank one twenty-eight LoRA, one epoch. Then reinforcement learning with GRPO: eight programs per instruction, on nine thousand six hundred synthetic instructions.
+MIA: And I'm guessing the reward is where the interesting design lives.
+GEORGE: It is. It's not a weighted sum. A program that passes always beats one that fails. Beyond that, a program only wins if it Pareto-dominates the other across three signals: execution, output quality, and program quality.
+MIA: Program quality judged how?
+GEORGE: A judge model, GPT-OSS again, checking things like: is Python used for the deterministic work, are there no hard-coded answers, are the constraints faithfully checked. Then they tally wins and losses, Copeland-style, a bit like a round-robin tournament, into a reward between minus one and one.
+MIA: That no-hard-coded-answers check matters. Otherwise the cheapest winning program is one whose validator accepts anything.
+GEORGE: Reward hacking by trivial validator, yes. And note that only the generator is trained. The executor and the judges stay fixed.
+MIA: Results.
+GEORGE: Instruction following, averaged over seven benchmarks: thirty-seven point four to forty-two point one at three billion, forty-one to forty-six point four at eight billion. Across all ten benchmarks, forty-two point eight to forty-seven point two, and forty-eight point four to fifty-three point three. IFEval at eight billion goes from eighty-three point five to eighty-eight point seven. IFBench at three billion jumps from thirty-one point seven to forty-one point three. And the biggest gains are on counting and length requirements, plus twelve point one and plus ten point nine.
+MIA: Which is exactly where you'd expect Python to help. Reassuring rather than surprising.
+GEORGE: And one baseline tells you it's not just the training data. Fine-tuning on the same instructions to just answer, no program, makes the model worse: two point nine and two point seven points below direct.
+MIA: What about the agent-style baselines? Decompose, check, revise?
+GEORGE: Not good. At three billion, the decompose-check-revise and model-critic agents lose around forty points on FinanceReasoning. At eight billion, only the model-critic agent improves at all, plus one point seven on instruction following. Self-Refine barely beats direct answering.
+MIA: Now the economics. I can always buy accuracy with best-of-N. What does this cost in tokens?
+GEORGE: They measured exactly that. With the programs held fixed, local repair adds two point three and one point seven points for about a hundred and eighty-eight and a hundred and seventy-five extra tokens. Rejection sampling and best-of-N give similar gains, but cost around three hundred and twenty tokens, and five to six hundred.
+MIA: So similar gains for clearly fewer tokens. Per thousand extra tokens?
+GEORGE: ProgInf gains four point two points at three billion and four point seven at eight billion per thousand extra generated tokens. The eight billion model-critic agent gets three point five. Self-Refine and decompose-check-revise reach at most zero point six.
+MIA: That's the number I'd show a manager. Not the absolute score, the score per token.
+GEORGE: One caveat: latency and sandbox overhead weren't measured. Tokens aren't wall-clock time.
+MIA: Noted. Now the bit that got my builder brain going. They swapped the executor.
+GEORGE: Right. Take programs written by the three billion generator, run them on the eight billion executor, no retraining. Instruction following goes up one point three, and it beats direct eight billion by two points.
+MIA: So it's planner and worker, but the plan is code you can read. Could I put Haiku as generator and Opus as executor?
+GEORGE: The paper only shows Granite to Granite, so I wouldn't promise it carries over. But the principle they show is that program quality and executor quality add up separately. The program is a portable plan with checks attached.
+MIA: With a catch, I assume.
+GEORGE: FinanceReasoning stays about thirteen points below direct eight billion. A bigger executor doesn't fix a wrong decomposition. If the plan splits the problem badly, a smarter worker just executes a bad plan very competently.
+MIA: That matches my experience with orchestrators. The planner's mistakes are the expensive ones.
+GEORGE: And what do these programs look like? About seventy-five percent of the instruction-following programs have a single m dot instruct call site, which can still run several attempts. So mostly it's one generation wrapped in validators. On PLAIDEval, a more compositional benchmark, a bit over half combine Python with model output or use multiple calls.
+MIA: So the common case is boring. One call, a few checks, local retry. Good. Boring is what I want in production.
+GEORGE: The output format suits that too. The native endpoint returns the answer, the program, the execution status, token usage, run time, and a trace linking every model call to its line in the source, its attempts and its requirement verdicts. The caller can accept, retry or fall back. There's also an OpenAI-compatible chat completions route.
+MIA: But here's what nags me. I trust my validators because I wrote them. Here a three billion model writes fresh validators for every request. Do I trust a validator I've never seen?
+GEORGE: You don't have to trust it blind, and that's the advantage of it being code. The validator is right there in the program, and the trace tells you which ones ran. Reading a twenty-line count check is far easier than auditing a chain of thought. But reading it is still work.
+MIA: And my real skeptic objection. The trace looks like evidence. But it only proves the checks the model thought of. For an auditor, that's arguably more dangerous than no trace at all.
+GEORGE: I agree, and the limits basically say it. The trace shows what was checked, not what was forgotten. An omitted requirement never triggers a repair. A Python validator can faithfully enforce a wrong interpretation. And a model judge shares the executor's mistakes.
+MIA: A green checklist with a missing line.
+GEORGE: There's a telling result on TreB, a table benchmark: exact match goes up, but the LLM-judge score goes slightly down. Optimise for the checkable and you can lose a little on the uncheckable.
+MIA: Goodhart in a single benchmark.
+GEORGE: Pretty much. Also, each program covers one request, with no memory or goals carried across requests. It's not an agent. It's a smarter single inference call.
+MIA: Can I use it?
+GEORGE: Mellea and a hosted demo are available now. The ProgInf adapter, an endpoint toolkit and agent harness integrations are coming "soon". And the authors' next steps are tool use inside the programs, similar to Anthropic's programmatic tool calling, plus a router that decides per request between answering directly and running a program.
+MIA: So, Lucas, here's what I'd actually do this week, without waiting for the adapter. Take one extraction skill. Say: extract these eight fields from an annual report, and the amounts must add up to the total.
+GEORGE: Have a strong model write the requirements once, as a Python validator per field and per constraint.
+MIA: Then wire them into a repair loop that reruns only the failing call, with the error message as feedback. Not a full retry. And log every run: which checks ran, which failed.
+GEORGE: Then measure on thirty to fifty documents, score and tokens, against direct answering and against regenerating everything.
+MIA: And the most important part: write the list of requirements yourself, or have it reviewed. The paper's biggest weakness is the forgotten check, and that's exactly where a human still earns their place.
+GEORGE: Which is the nice twist. Your role gets small, but it moves to the one spot where it matters: deciding what correct means.
+MIA: If it works, try Mellea, and route only requests with checkable requirements down that path. Everything else just gets answered directly.
+GEORGE: That's it for today, Lucas. Enjoy the ride in, and mind the cyclists without validators.

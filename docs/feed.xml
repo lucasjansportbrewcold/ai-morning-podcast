@@ -9,6 +9,35 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Compile the request: self-checking programs, Skydive and 694k MCP tools</title>
+      <description>OpenAI streams your screen to an agent, DeepSeek ships cheap open weights with parallel tool calls, and a Cohere study maps which work 694,411 MCP tools open up to agents. In the deep dive: IBM's Programmatic Inference, where a small model turns every request into a Python program with its own checks and local repair.
+
+OpenAI Skydive: ChatGPT operates your Mac from a live video feed; Chat and Work tabs merge, with automatic escalation and a shared ChatGPT/Codex allowance
+DeepSeek V4.1-Flash-1214: parallel tool calls, computer use, MIT weights, and the SAFE AI Act and TRACE Act proposals on open weights
+Cohere Labs, Agentic Task Ecosystem: 694,411 MCP tools matched to O*NET tasks, and new agent-oversight work clusters
+Deep dive: IBM Research Programmatic Inference (ProgInf), compiling a request into a self-checking Python program with local repair
+
+Sources
+https://openai.com/index/meet-skydive/
+https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/
+https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt
+https://api-docs.deepseek.com/zh-cn/updates/
+https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/
+https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek
+https://arxiv.org/abs/2612.17438
+https://arxiv.org/html/2612.17438v1
+https://arxiv.org/pdf/2612.08326
+https://huggingface.co/blog/ibm-research/programmatic-inference
+https://github.com/generative-computing/mellea
+
+Voices: Mia: af_heart, George: bm_george</description>
+      <pubDate>Tue, 15 Dec 2026 04:16:06 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-15</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-15/morning-signal-2026-12-15.mp3" length="12152218" type="audio/mpeg"/>
+      <itunes:duration>00:25:19</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>The test firewall: stopping agents from grading their own homework</title>
       <description>GPT-6.3 Astra brings 24-hour persistent runs and a historian's 50-cent microfilm robot, while Joshua Saxe's incident data and an Anthropic Institute growth model put numbers on agent risk and the pace of AI progress. The deep dive takes apart Nvidia's nanolize: how a strict visibility firewall, knock-out tests, sentinels and hash-bound checks keep coding agents from gaming their own tests.
 
