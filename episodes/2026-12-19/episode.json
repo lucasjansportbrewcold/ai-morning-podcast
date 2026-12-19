@@ -1,0 +1,13 @@
+{
+  "title": "Silent decisions: what your agent chose and you never noticed",
+  "summary": "OpenAI measured how often Codex makes research-design decisions on its own, how few it discloses, and whether researchers can tell what it did: right 45% of the time against a 33% coin-toss baseline. We connect that to Auto-review, Scale's PSI Bench and the Handoff report, and build a decision ledger plus a self-quiz you can add to your own agents this week.",
+  "shownotes": "Actions versus decisions: why sandbox guards like OpenAI's Auto-review never see judgment calls made inside the sandbox\nThe L1 to L5 research-decision ladder and OpenAI's log classifier over about 150,000 Codex context windows\nWhat the logs show: 16x more decisions against 8x more traffic, just under half of L2+ decisions disclosed, objections after a median of 1.5 hours\nThe comprehension quiz: 43% unsure, 45% correct against a 33% baseline, and confidence that does not track accuracy\nSkeptic corner: unvalidated classifier, after-the-fact quiz, OpenAI grading itself\nScale Labs' PSI Bench: knowing when to ask improves least with model capability\nThe Handoff report: measuring oversight by seeding flaws and counting how many get caught\nThis week: a decision ledger with a Stop hook, a self-quiz on your agent sessions, a seeded flaw, and delegation tiers\n\nSources\nhttps://openai.com/index/human-oversight-of-ai-research\nhttps://openai.com/safety-alignment/auto-review/\nhttps://labs.scale.com/blog/psi-bench\nhttps://arxiv.org/html/2611.30711v1\nhttps://openai.com/index/research-acceleration-view-inside-openai/\nhttps://openai.com/index/preserving-human-understanding/\nhttps://arxiv.org/abs/2606.26959\n\nVoices: Mia: af_bella, George: bm_george",
+  "date": "2026-12-19",
+  "guid": "morning-signal-2026-12-19",
+  "published": "2026-12-19T04:17:23+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-19/morning-signal-2026-12-19.mp3",
+  "audio_bytes": 11661072,
+  "duration_seconds": 1457.5333333333333,
+  "deep_dive": "Silent decisions. Measuring what your agent decided without telling you, and how to keep oversight real",
+  "voices": "Mia: af_bella, George: bm_george"
+}

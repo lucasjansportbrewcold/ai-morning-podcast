@@ -9,6 +9,35 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Silent decisions: what your agent chose and you never noticed</title>
+      <description>OpenAI measured how often Codex makes research-design decisions on its own, how few it discloses, and whether researchers can tell what it did: right 45% of the time against a 33% coin-toss baseline. We connect that to Auto-review, Scale's PSI Bench and the Handoff report, and build a decision ledger plus a self-quiz you can add to your own agents this week.
+
+Actions versus decisions: why sandbox guards like OpenAI's Auto-review never see judgment calls made inside the sandbox
+The L1 to L5 research-decision ladder and OpenAI's log classifier over about 150,000 Codex context windows
+What the logs show: 16x more decisions against 8x more traffic, just under half of L2+ decisions disclosed, objections after a median of 1.5 hours
+The comprehension quiz: 43% unsure, 45% correct against a 33% baseline, and confidence that does not track accuracy
+Skeptic corner: unvalidated classifier, after-the-fact quiz, OpenAI grading itself
+Scale Labs' PSI Bench: knowing when to ask improves least with model capability
+The Handoff report: measuring oversight by seeding flaws and counting how many get caught
+This week: a decision ledger with a Stop hook, a self-quiz on your agent sessions, a seeded flaw, and delegation tiers
+
+Sources
+https://openai.com/index/human-oversight-of-ai-research
+https://openai.com/safety-alignment/auto-review/
+https://labs.scale.com/blog/psi-bench
+https://arxiv.org/html/2611.30711v1
+https://openai.com/index/research-acceleration-view-inside-openai/
+https://openai.com/index/preserving-human-understanding/
+https://arxiv.org/abs/2606.26959
+
+Voices: Mia: af_bella, George: bm_george</description>
+      <pubDate>Sat, 19 Dec 2026 04:17:23 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-19</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-19/morning-signal-2026-12-19.mp3" length="11661072" type="audio/mpeg"/>
+      <itunes:duration>00:24:18</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Is an AI forecast worth a bigger sample? Hydra, Mistral 5, Titanium</title>
       <description>Perplexity's Hydra shows teamwork can be trained into an open model, Mistral 5 brings strong European open weights with a licence catch, and Gemini Titanium plus the Dutch AP's breach alarm put prompt-injection defence back on the table. In the deep dive, Kessler and Taubinsky turn AI predictions of experimental results into one estimable number, "forecast information", and show on 1,500 Amazon A/B tests why sign accuracy of 51% can still be worth 38% more sample.
 
