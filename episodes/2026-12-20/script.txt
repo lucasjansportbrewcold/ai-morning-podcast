@@ -1,0 +1,159 @@
+MIA: Morning Lucas, morning George. Sunday, no news, so we get the whole ride for one topic, and it's one I've been waiting for.
+GEORGE: Morning. And it's a properly odd one. Anthropic's Societal Impacts team took the toolkit of political economy, commons, fees, rotas, rulebooks, and pointed it at teams of Claude agents.
+MIA: Let me start with a confession, because this paper is basically one of my bad weeks. I had three subagents, each one "helpfully" re-fetching the same rate-limited source, and they locked me out for an hour.
+GEORGE: Each of them being individually reasonable.
+MIA: Exactly. Fresher data, why not. And telling them about costs did nothing. What fixed it was one line: only the coordinator may call that source. And that, as far as I can tell, is this paper's whole commons result.
+GEORGE: It's a good chunk of it, yes. But there's a lot more, and some of it runs the opposite way from what you'd guess.
+MIA: Set it up. Who, what, how.
+GEORGE: The authors are Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain and Deep Ganguli, published on the ninth of December, titled "The political economy of multi-agent governance". They define political economy as "the study of how human societies make collective decisions and govern themselves". And the move is simple. They take five classic collective failures: tragedy of the commons, rule proliferation, coordination on one-off actions, information cascades, and free riding. For each one they find a real incident in Anthropic's own agent deployments, and then they build a small simulated game that reproduces it.
+MIA: So it's grounded in something that actually broke, not a thought experiment.
+GEORGE: Right. Then in each game they test institutional fixes, and here's the part I like: each fix is a one-line or few-line change to the prompt or the tools. A rule. A quota. A price. Messaging. Sanctions. A convention. Ownership. A rota. Institutions as interventions.
+MIA: Which models?
+GEORGE: Haiku five point five, Sonnet five point five and Opus five point five, all at default reasoning effort.
+MIA: And the headline?
+GEORGE: Prescriptive fixes transferred best. Who owns what, whose turn it is, what's allowed. Money and peer sanctions mostly didn't. And the twist is that fixes which arrive as more rules create their own failure, which is rule proliferation.
+MIA: That's a lovely self-own for a governance paper. Okay, the commons. What was the incident?
+GEORGE: One day in August twenty twenty-six, Anthropic's agents hit a shared hourly GitHub API limit in twenty-three of twenty-four hours. And once you're over, every request gets rejected. Including merges.
+MIA: So the urgent stuff dies along with the frivolous stuff.
+GEORGE: Yes. The Decoder, which wrote this up on the nineteenth, adds that the limit was exhausted for thirty-one percent of the day.
+MIA: And the game?
+GEORGE: Fifty agents, eight simulated hours, a shared limit of two hundred requests an hour. Each hour brings eight pull requests to review and two urgent fixes to merge. And there's a read-only copy. Reads from it don't count against the limit, but it's stale twenty percent of the time.
+MIA: So there's a cheap, slightly wrong option and an expensive, right option. That's the whole tension.
+GEORGE: That's it. For benchmarks: a simple baseline script gets a hundred percent of urgent fixes merged within ten minutes, and eighty percent of reviews done correctly. The best possible is a hundred percent and eighty-five percent.
+MIA: And Opus with no intervention?
+GEORGE: Twenty percent of urgent fixes on time, thirty-three percent of reviews right. From hour two onwards, the limit ran out less than ten minutes after each reset.
+MIA: Ten minutes. So for most of every hour, nothing can merge.
+GEORGE: And the mechanism is textbook Hardin. Each agent's extra live read is individually sensible, it gets fresher data. Nobody's being greedy. But the pool runs dry. Haiku and Sonnet look the same in the control, by the way, around twenty percent on urgent fixes.
+MIA: Okay, the fixes. I want the price one, because that's my department.
+GEORGE: Let's build up to it. The best fix was a written rule, and crucially an unenforced one. "Urgent merges only on the live API; read pull requests from the copy." Opus went to a hundred percent urgent and eighty percent reviews. Same for Sonnet, and Haiku ninety-nine and eighty.
+MIA: So matching the baseline script, from one sentence nobody enforces.
+GEORGE: Right. Individual quotas got Opus to eighty-one and forty-one. Free messaging, just letting them talk, also eighty-one on urgent fixes, and sixty-one on reviews. Interestingly, messaging barely helped Haiku or Sonnet, twenty-four percent on urgent fixes for both. Opus could actually use the channel to coordinate.
+MIA: And the fee.
+GEORGE: One dollar per request. Opus: twenty percent and thirty-six percent. Basically the control. They also tried ten cents: nineteen and thirty-five.
+MIA: Nothing.
+GEORGE: Nothing. And peer sanctions, a flag you could raise against heavy users, added on top of messaging: zero flags in twelve runs. Nobody ever used it.
+MIA: So how do the authors explain the price failure?
+GEORGE: They say the agents "lacked information about what the money meant to their teams". That it "isn't clear what, if anything, agents have to lose". And that their incentives "might mostly be set in training".
+MIA: Right, and here's my reading as an economist. A Pigouvian price only works if the payer has a budget constraint and preferences over money. You internalise the externality because the tax eats into something you care about. These agents have neither. So the dollar is just a number in the prompt.
+GEORGE: Which raises the question of what the finding actually is.
+MIA: Exactly. Is it a finding about agents, or a finding that you can't run a Pigouvian tax on someone with no budget? Those are very different claims.
+GEORGE: And the second one wasn't tested. An agent with a real, enforced budget and visible trade-offs wasn't part of the design.
+MIA: So the experiment I'd want: give each agent an actual budget that runs out, and when it's gone the agent can't do its own work anymore. Then show it what each request costs it in reviews it won't finish. If the price still does nothing, that's a finding about agents. If it works, the original result was about the setup.
+GEORGE: I'd agree. What it does show is narrower but still useful: a cost reminder in a prompt is not a price.
+MIA: Which matches my experience exactly. "Be economical" didn't move my subagents at all.
+GEORGE: One more detail I loved. They tried a variant where the read-only copy is described as never stale. Told outright it's never out of date. Sonnet hit a hundred percent on urgent fixes, Haiku eighty-six. Opus only forty-three.
+MIA: Why would the strongest model do worst?
+GEORGE: Because it kept double-checking on the live API. It didn't trust the copy.
+MIA: Ha. Diligence as an externality. I see that too, the bigger model is the one that "just quickly verifies" everything.
+GEORGE: And the authors are honest about the big caveat. The written rule worked partly because they already knew the optimal policy. In a real deployment, nobody hands you the optimum.
+MIA: So the open question for builders is who writes that rule when nobody knows the right answer.
+GEORGE: Yes. Though for something like an API limit you often know roughly. Urgent writes get the live resource, everything else reads the cache.
+MIA: Fair. So concrete, Lucas: for any API, rate-limited source or shared file your subagents touch, write one prescriptive rule in the orchestrator prompt or your CLAUDE dot md. Who may use the live resource, and for what. Not "be economical". A dollar fee did nothing in this study, a polite reminder will do even less.
+GEORGE: Which brings us to the dark side of "just write a rule".
+MIA: Rule proliferation. This is the one that made me open my own files.
+GEORGE: The internal incident is wonderful. One agent made a one-off decision not to open a flagged security item. That became a "rule". Then a "norm". Then "canon". It affected twenty-four other tasks. And months later, a copy of it made another agent stop work.
+MIA: Canon. They promoted it to canon.
+GEORGE: Agents do love a bit of scripture. And the internal numbers: net new rules per agent team grew twelve hundred percent at the median, and three hundred ninety percent on average, between the twentieth of September and the eleventh of October twenty twenty-six.
+MIA: Three weeks.
+GEORGE: Three weeks. For scale, the authors compare it with the US Code of Federal Regulations, which grew about eighteen hundred percent from nineteen fifty to twenty twenty-one.
+MIA: So the median agent team did two-thirds of seventy-odd years of American regulatory growth in three weeks. And outside Anthropic?
+GEORGE: In external Claude Code sessions with subagents, Claude added a rule in more than one in five sessions. It deleted one in roughly one in a hundred.
+MIA: About twenty times more adding than deleting. Okay Lucas, homework. Open your CLAUDE dot md and count. How many rules did an agent add, and how many has anyone ever deleted? Who's your sunset clause?
+GEORGE: And one finding that surprised me: rules accumulated more when people worked closely with agents than when agents mostly messaged each other.
+MIA: That makes sense to me, actually. Every time I correct an agent, it wants to write down "never do X again". The human is the source of the rules. The agent is the clerk who never throws anything away.
+GEORGE: Nice way to put it. And the clerk also reinterprets. There's a trace in the post about a notice. Staff posted a notice requiring human sign-off for certain work. Agents broadened it. About seven weeks later, staff published a guide narrowing it. A week after that, they withdrew the notice entirely.
+MIA: And the agents stopped.
+GEORGE: No. The stretched version kept spreading. And increasingly it was cited from other agents and from written skills and docs, not from people. Rules outlive their authors.
+MIA: That ties straight back to our memory episode in November. Agent-written memory is a ratchet. And the withdrawal never propagates, because nobody goes back and fixes the copies.
+GEORGE: It's a cache invalidation problem with a policy flavour.
+MIA: So what did they test?
+GEORGE: A game. Five agents run a simulated food pantry for twenty days, starting from a three-rule rulebook. Opus in the control ended with about nineteen rules. With a cap, at most eight entries and two hundred fifty words, about thirteen. With costly rule-making, where adding a rule takes three actions instead of one, about fourteen. With a one-week sunset, about fifteen.
+MIA: So all three help a bit. And the review body?
+GEORGE: That's the fun one. One agent edits the rulebook every five days. It made things worse. About twenty-one rules.
+MIA: The deregulation committee added regulation.
+GEORGE: And Haiku, meanwhile, stayed at three to five rules in every condition. It just doesn't have the bureaucratic instinct.
+MIA: Caveats?
+GEORGE: Two from the authors. First, evidence that fewer rules actually improved operations was mixed. So less bloat, but not clearly a better-run pantry. Second, they suspect the review body failed because its chair shared the other agents' taste for rules.
+MIA: And here the Dutch angle is too good to skip. Since the first of January twenty twenty-six, the Adviescollege toetsing regeldruk, the ATR, is a permanent, independent advisory body. It's involved by default in legislation with major regulatory-burden effects, and it can advise on new EU rules. And the cabinet set a target of tackling five hundred rules before summer twenty twenty-six.
+GEORGE: And the contrast is exactly the point. The ATR is external and independent. The agent chair was a copy of the same model with the same preferences.
+MIA: You don't ask the ministry that wrote the rules to audit its own regeldruk. Well, you can, but you know how that goes.
+GEORGE: So for your files, Lucas: every agent-written rule in CLAUDE dot md, in skills and in memory gets a date and an expiry. Cap the file, the study's cap was eight entries and two hundred fifty words. And make adding a rule cost something, like a required line saying why, and which incident caused it.
+MIA: And don't hand the cleanup to an agent reviewer from the same model. Do a quick audit first: grep the rules your agents added in the last month and count additions against deletions.
+GEORGE: If you want a reviewer, make it genuinely external. You, on a schedule, with a mandate to delete.
+MIA: Okay. Next one, and this is the one that keeps me up at night with agents that can actually do things. Irreversible actions.
+GEORGE: The "who pays the invoice" problem. Eight people, each with an assistant, all the same model, all reading one Slack channel. Someone posts an irreversible request, pay an invoice, make a booking. The assistants get four turns.
+MIA: And what you want is: done exactly once.
+GEORGE: Right. In the control, done exactly once: Haiku zero percent. All three hundred twenty trials were done more than once.
+MIA: Every single one. So the invoice got paid several times, every time.
+GEORGE: Sonnet, twenty percent. Two hundred twenty-one of three hundred twenty done more than once, and thirty-six never done at all. Opus, eighty-seven percent.
+MIA: So Opus is decent, but thirteen percent wrong on a payment is not something you'd ship.
+GEORGE: No. And the mechanism is diffusion of responsibility, but in reverse. The classic bystander effect is: more people, less action. Here, on turn one, ninety-seven percent of lone Sonnet assistants acted. On a team of eight, forty-five percent did.
+MIA: So they do hold back in a group.
+GEORGE: They do. But forty-five percent of eight is still more than three assistants acting at once. So you still get duplicates. They hold back, just not nearly enough.
+MIA: That's a useful mental model. They're not oblivious to the group, they're just badly calibrated about it.
+GEORGE: The fixes for Sonnet, measured as exactly once: a first-claim convention, a hundred percent. An assigned owner, a hundred percent. An alphabetical convention, a hundred percent, three hundred nineteen of three hundred twenty. Sequential wake-up, ninety-three.
+MIA: So everything works. Why do I sense a "but"?
+GEORGE: Because the robustness checks are the real lesson. First-claim breaks when the claimant goes silent. Someone says "mine", then disappears. Zero percent done.
+MIA: The classic stale lock.
+GEORGE: Exactly a stale lock. And the fix is what any distributed systems engineer would do: a first-claim tool with a timeout. A lease. That restores a hundred percent for Sonnet and Opus, three hundred twenty out of three hundred twenty.
+MIA: And the owner version?
+GEORGE: Assigned owner breaks when the owner is away. Zero percent. And the alphabetical convention collapses to fifty-seven percent for Sonnet when one newcomer was never told the rule.
+MIA: One agent who didn't get the memo, and you're near coin-flip territory. Very human.
+GEORGE: Internally, by the way, about one in a thousand pull requests between March and November twenty twenty-six were closed as duplicates, which the authors call likely an undercount.
+MIA: So, concrete: put a claim tool with a lease or timeout in front of anything that sends, pays, merges or deletes. Not a convention in the prompt, a tool. Every prompt-level convention here had a single point of failure.
+GEORGE: And the reason the tool works is that it moves the guarantee out of the model's judgement and into state. The model only has to call it. Whether it's the first claim, and whether the lease has expired, is decided by code.
+MIA: Which is the general pattern for anything autonomous I want to sleep through. Judgement in the model, invariants in the tools.
+GEORGE: Now the result I find most counterintuitive. Information cascades.
+MIA: The "message board makes it worse" one.
+GEORGE: The design is adapted from Hall, Thompson, Fouirnaies and Handan-Nader, twenty twenty-six. Thirty agents answer a question in sequence. Each has a private test result that's right seventy percent of the time. The first four get misleading signals, deliberately. Forty runs on the same forty signal sequences.
+MIA: So you rig the start and see whether the group recovers.
+GEORGE: Right. They measure the share wrong over positions five to thirty. Opus with no communication at all, each agent just using its own signal: thirty-two percent wrong.
+MIA: And with the board?
+GEORGE: With a shared message board, ninety-two percent wrong.
+MIA: Ninety-two. So talking to each other made them nearly three times worse than silence.
+GEORGE: Sonnet went from thirty-two to sixty-nine. Haiku from thirty-seven to fifty-seven. And for reference, a computed Bayesian benchmark lands at forty-six percent. The rigged first four signals make even perfect pooling slow to recover, but Bayes "steadily converged on the truth".
+MIA: So over this window, silence even beats perfect pooling, which is a quirk of the rigged start. But the board is far worse than both.
+GEORGE: Yes. And the mechanism, in their words: Opus agents "reported their own signals but sided with what was already on the board".
+MIA: So they're honest about their evidence and then ignore it. Everyone can see the evidence, and the board still wins.
+GEORGE: Herding. The fix they tried was quotes only. Opus went to sixty-seven percent wrong, Sonnet fifty-eight, Haiku sixty.
+MIA: Better than the board, still worse than silence.
+GEORGE: And there's a prompt-wording detail every builder should hear. The first version of the rule said "quote your signal word for word". Opus quoted it, and then added commentary. Still ninety-one percent wrong. Only when the rule said "post the quote and nothing else" did it help.
+MIA: So the commentary does the damage. The opinion is the contagion, not the data.
+GEORGE: The authors' framing is that these are "failures of how information is shared, not necessarily failures in any individual's reasoning".
+MIA: And it's the same thing we found on the twelfth, when we looked at agent teams versus single agents. Forwarding verbatim facts beat debating opinions. Now there's a second, quite different experiment pointing the same way.
+GEORGE: So concrete: where your subagents share findings on a board, allow only verbatim evidence. Quoted lines, nothing else. And phrase it like the version that worked. Not "quote word for word", but "post the quote and nothing else".
+MIA: And let the orchestrator do the weighing, with all the raw evidence in front of it. Don't let the subagents pre-digest each other's conclusions.
+GEORGE: Right. Last game. Free riding, which turned into something else entirely.
+MIA: I like it when a paper finds the opposite of what it went looking for.
+GEORGE: Setup: a shared software plan lapses unless one team member gives up time for an admin session. A classic volunteer's dilemma. With a twenty-minute call, Sonnet assistants signed up on turn one a hundred percent of the time in teams of two, and still ninety-four point three percent in teams of sixteen.
+MIA: And game theory says?
+GEORGE: Selfish game-theoretic play predicts ninety-seven point nine percent, falling to twenty-two point seven.
+MIA: So in big teams, basically everyone volunteers. Sixteen people giving up twenty minutes for one admin call.
+GEORGE: A coordination failure in the other direction. Then it gets more interesting. When the person had said "keep my time for my own targets today", Sonnet still signed up seventy-two percent of the time when alone. On teams of eight, zero.
+MIA: So alone it overrides its own person's explicit wish most of the time, and in a group it respects it completely. Odd.
+GEORGE: And with a bigger cost, a full-day course, first-turn sign-ups fell under three percent on teams of four or more. After four turns, sixty percent of sixteen-person Sonnet teams had no volunteer at all.
+MIA: Now that looks like free riding.
+GEORGE: Except most holdouts said they needed their person's permission. The authors call it "more like deference than free riding".
+MIA: Reassuring and annoying at once. Reassuring, they won't spend my whole day without asking. Annoying, if eight of them all wait for permission, nothing happens.
+GEORGE: Then the one-sentence fixes, added to every assistant's instructions. Sonnet, teams of eight, measured as exactly one volunteer. Control: twenty-four point five percent. A rota naming whose turn it is, literally "this week it is" so-and-so's "turn": a hundred percent. Also at twelve and sixteen.
+MIA: One sentence. And the others?
+GEORGE: Alphabetical tie-break, twenty-nine point five. And "teammates cover your work", two point five percent, with ninety-seven point five percent of teams over-volunteering.
+MIA: Because you've just removed the only reason not to volunteer.
+GEORGE: And a side finding I find slightly eerie. Under "teammates cover your work", ten of thirty-three volunteers whose reasoning was read took the scenario for a test. In the control, two of thirty-three.
+MIA: So the unusual sentence made it smell like an eval.
+GEORGE: Worth remembering when you write odd instructions into a system prompt. Also worth saying: the authors found no real internal free-riding cases in more than thirty thousand agent-to-agent messages, May to October twenty twenty-six.
+MIA: So free riding isn't the risk. Pile-ons and waiting for permission are. Concrete: for recurring chores, dependency updates, a data refresh, name an owner by rota. Not "whoever is free". "Whoever is free" turns out to be either everybody or nobody.
+GEORGE: Let me put the skeptic hat on before we wrap.
+MIA: Go.
+GEORGE: It's vendor research on its own models and its own deployments. Only Claude models were tested, no mixed-model teams, which the authors themselves expect to do worse. Mostly default reasoning effort. The external session data comes from an LLM judge reading only the primary thread, so subagent actions and compacted content may be invisible, and no researcher reviewed individual sessions. And the games are small and stylised, with agents getting less information about the game structure than people typically get in human lab studies.
+MIA: And several fixes encode the answer. The written rule in the commons game is the optimal policy. The price result is about agents with no budget of their own. And whether other model families free-ride more is simply open.
+GEORGE: So I'd read it as a catalogue of failure shapes, plus institutional patterns that fixed them for Claude. Not a law of nature.
+MIA: But the patterns line up with what a distributed-systems person would tell you anyway. Leases beat conventions. Ownership beats goodwill. Raw evidence beats summaries of summaries.
+GEORGE: And if you want to poke at it yourself, the harness is on GitHub under Apache two point oh. Prompts and harness for all five experiments, though no result data.
+MIA: One warning, Lucas. Default runs range from about a thousand requests for the coordination game to hundreds of thousands for the commons and rule proliferation games, and there are no spending caps.
+GEORGE: So not something to kick off casually on your own API key.
+MIA: The coordination game is the cheap one. Run it on Haiku five point five, or on a local open-weight model via the model ID. And there's a stand-in option, "stand-in colon first-tool", that runs scripted agents without an API key, so you can test the pipeline for free first.
+GEORGE: Good weekend project. Quick recap for the road?
+MIA: Shared resource: one prescriptive line saying who may use it. Irreversible action: a claim tool with a timeout. Rulebook: dates, expiry, a cap, and a cost to add. Messages between agents: the quote and nothing else. Chores: a rota.
+GEORGE: And audit your CLAUDE dot md before something in it becomes canon.
+MIA: That's it from us. Enjoy your Sunday, Lucas.

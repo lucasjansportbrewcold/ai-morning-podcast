@@ -9,6 +9,32 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Tragedy of the agent commons: rules beat fees, rulebooks keep growing</title>
+      <description>Anthropic ran five classic political-economy failures (commons, rule bloat, coordination, herding, free riding) on teams of Claude agents and tested which human institutions fix them: plain rules, claim tools with timeouts and rotas worked, while fees and peer sanctions did not. We go through the numbers, why a shared message board made agents worse than silence, what a Dutch regeldruk watchdog has to do with it, and how to apply it to your own subagents this week.
+
+Setup: Anthropic's 'The political economy of multi-agent governance' (Hall, Wang, Zou, McCain, Ganguli, 9 December 2026), five collective failures tested on Haiku, Sonnet and Opus 5.5
+Tragedy of the commons: an unenforced written rule fixed a shared API limit; a $1 fee and peer flags did nothing
+Rule proliferation: agents add rules ~20x as often as they delete them; caps, costs and sunsets help, an agent review body made it worse; parallel with the Dutch ATR
+Irreversible actions: claim tools need a timeout; owners and conventions have single points of failure
+Information cascades: a shared message board made Opus 92% wrong vs 32% with no communication; 'post the quote and nothing else'
+Free riding: over-volunteering and deference instead; a one-sentence rota gives exactly one volunteer 100% of the time
+Caveats and practical takeaways, plus how to run the open-source harness cheaply
+
+Sources
+https://www.anthropic.com/research/multi-agent-governance
+https://assets.claude.com/370ca1b8e459f5a9ad719f95eaca28eddcc0edfd.pdf
+https://github.com/anthropics/multi-agent-political-economy
+https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/
+https://www.rijksoverheid.nl/actueel/nieuws/2025/12/17/adviescollege-toetsing-regeldruk-krijgt-stevigere-rol
+
+Voices: Mia: af_sarah, George: bm_george</description>
+      <pubDate>Sun, 20 Dec 2026 05:19:04 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-20</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-20/morning-signal-2026-12-20.mp3" length="11635352" type="audio/mpeg"/>
+      <itunes:duration>00:24:14</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Silent decisions: what your agent chose and you never noticed</title>
       <description>OpenAI measured how often Codex makes research-design decisions on its own, how few it discloses, and whether researchers can tell what it did: right 45% of the time against a 33% coin-toss baseline. We connect that to Auto-review, Scale's PSI Bench and the Handoff report, and build a decision ledger plus a self-quiz you can add to your own agents this week.
 

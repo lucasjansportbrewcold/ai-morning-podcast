@@ -1,0 +1,13 @@
+{
+  "title": "Tragedy of the agent commons: rules beat fees, rulebooks keep growing",
+  "summary": "Anthropic ran five classic political-economy failures (commons, rule bloat, coordination, herding, free riding) on teams of Claude agents and tested which human institutions fix them: plain rules, claim tools with timeouts and rotas worked, while fees and peer sanctions did not. We go through the numbers, why a shared message board made agents worse than silence, what a Dutch regeldruk watchdog has to do with it, and how to apply it to your own subagents this week.",
+  "shownotes": "Setup: Anthropic's 'The political economy of multi-agent governance' (Hall, Wang, Zou, McCain, Ganguli, 9 December 2026), five collective failures tested on Haiku, Sonnet and Opus 5.5\nTragedy of the commons: an unenforced written rule fixed a shared API limit; a $1 fee and peer flags did nothing\nRule proliferation: agents add rules ~20x as often as they delete them; caps, costs and sunsets help, an agent review body made it worse; parallel with the Dutch ATR\nIrreversible actions: claim tools need a timeout; owners and conventions have single points of failure\nInformation cascades: a shared message board made Opus 92% wrong vs 32% with no communication; 'post the quote and nothing else'\nFree riding: over-volunteering and deference instead; a one-sentence rota gives exactly one volunteer 100% of the time\nCaveats and practical takeaways, plus how to run the open-source harness cheaply\n\nSources\nhttps://www.anthropic.com/research/multi-agent-governance\nhttps://assets.claude.com/370ca1b8e459f5a9ad719f95eaca28eddcc0edfd.pdf\nhttps://github.com/anthropics/multi-agent-political-economy\nhttps://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/\nhttps://www.rijksoverheid.nl/actueel/nieuws/2025/12/17/adviescollege-toetsing-regeldruk-krijgt-stevigere-rol\n\nVoices: Mia: af_sarah, George: bm_george",
+  "date": "2026-12-20",
+  "guid": "morning-signal-2026-12-20",
+  "published": "2026-12-20T05:19:04+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-20/morning-signal-2026-12-20.mp3",
+  "audio_bytes": 11635352,
+  "duration_seconds": 1454.328,
+  "deep_dive": "The political economy of agent teams. Anthropic tests whether commons rules, fees, rotas and rulebooks from human institutions work on groups of Claude agents",
+  "voices": "Mia: af_sarah, George: bm_george"
+}
