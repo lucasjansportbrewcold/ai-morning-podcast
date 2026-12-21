@@ -1,0 +1,131 @@
+MIA: Morning, George. Four days to Christmas, and Anthropic has managed to start a developer revolt right before the holidays.
+GEORGE: Morning, Mia. They have picked their moment. Shall we start there?
+MIA: Let's. On the eighteenth of December, Sam McCandlish, co-founder and Responsible Scaling Officer, published a post called "Expanding our safeguards on AI research". Gizmodo dates the announcement on X to the nineteenth. The headline: starting with the next Opus model, research on LLM pretraining will be blocked.
+GEORGE: And they're specific about what that covers. Pretraining data, tokenizers, model architectures, optimizers and scaling. At all model sizes, which is the bit that surprised me. It isn't only about frontier-scale runs.
+MIA: So a toy transformer counts too. What stays open?
+GEORGE: Most reinforcement-learning work and most kernel work, for now, though they expect to add more blocks later, possibly including RL. And ordinary coding and machine learning on non-LLM models is explicitly not targeted. They name financial models, recommendation systems and fraud prevention.
+MIA: The mechanics matter a lot for people like me. What actually happens when you hit the block?
+GEORGE: It's visible. In Anthropic's own apps, blocked work automatically falls back to an earlier Claude model. On the API, developers can opt in to that fallback. And it applies to every user by default, because they often can't tell who's behind a request.
+MIA: That's where I get nervous. I had an agent halfway through a refactor of a training-data cleaning script. If the model swaps to an older one mid-run, does my eval still mean anything? Are you logging which model actually answered each turn?
+GEORGE: That's the practical point. You should be recording the model identifier per call anyway, and now it's non-optional. Otherwise you get a quality dip and spend a day blaming your prompt.
+MIA: And the line that has everyone furious: "Our internal research models do not have these limits."
+GEORGE: Let me give their rationale fairly before we pile on. It's about what they call compute multipliers: algorithmic improvements that cut the compute needed to reach a given capability. A medium multiplier might halve the chips you need. Three that each halve compute divide demand by eight.
+MIA: So, export controls, but on ideas.
+GEORGE: Roughly. Their worry is that a multiplier that took humans over a year to find might now be found by a frontier model in hours, and once it's shared you can't recall it. And they say US labs are "rarely more than six to twelve months ahead" of the best Chinese models.
+MIA: My pushback: multipliers also spread through papers and people changing jobs, and the post basically admits that. You're closing one channel while the others stay wide open.
+GEORGE: Fair. And they're candid that it won't be precise. The post says the blocks will sometimes catch unintended work, especially LLM training work. Gizmodo quotes McCandlish: "Some legitimate research will be blocked, and sometimes unrelated work, too."
+MIA: That's what I actually care about. Not lab politics, false positives. Fine-tuning a small embedding model. Writing a tokenizer for a RAG pipeline. An economics paper on scaling laws. Nobody knows yet what rate an "imperfect" classifier will have.
+GEORGE: A few other things in the post. The next major pretraining run is delayed by at least six weeks, mainly for weight security and alignment. They're testing a fourteen-day wait before using new frontier models internally on capabilities research. And training changes since Claude Fable five point two already limit how fast each new model improves at pretraining, architecture and kernel work. On their internal evaluation, coding and traditional machine-learning scores with and without those changes were within noise.
+MIA: And there's a backstory. In June, a safeguard silently weakened Claude's answers without telling users.
+GEORGE: Which Anthropic now calls "the wrong choice". So the visible fallback is partly a correction. For builders, silent degradation is far worse than an explicit switch, because at least now you can detect it.
+MIA: The reaction, then. Gizmodo reports people cancelling subscriptions under the hashtag DeClaude, and quotes Nathan Lambert: "Anthropic believes that they can be trusted with these ideas and others cannot." Digital Today reports that Nvidia, the Hugging Face CEO and Elon Musk have criticised it too. And one developer's "Goodbye, Anthropic" post says they've spent five thousand nine hundred forty-five dollars and ninety cents with Anthropic since March twenty twenty-four, and are cancelling their Claude Ultra subscriptions.
+GEORGE: And you want to do the economics.
+MIA: I can't help it. A supplier that also competes downstream holds back an input from the downstream market, on safety grounds, while keeping it in-house. Sincere or not, that's the structure that makes competition economists sit up. What I'll watch is whether OpenAI or Google follow, or compete on openness.
+GEORGE: And for builders: whether RL really gets added, and whether the API exposes a machine-readable "blocked" signal rather than quietly routing you to the older model.
+MIA: So concretely: log the model per call, decide now whether you opt in to the fallback or would rather fail loudly, and if your work touches tokenizers or training data, have a plan B ready.
+GEORGE: Agreed. And staying with agents, there's a paper that lands right on our deep dive from the twelfth.
+MIA: Google and Cambridge. "What Do Additional Agents Buy?"
+GEORGE: That's it. Max Ruiz Luyten, Rahul Duggal, Tomas Pfister, Jinsung Yoon and Mihaela van der Schaar, on arXiv from the seventeenth. What I like is the design. Most single-versus-team comparisons pit a lovingly tuned team against a lazy baseline. Here both sides get optimised. Single agents with GEPA, which rewrites instructions, and AutoSaddler, which rewrites code and prompts. Teams with AFlow and FlowBank. Same development tasks, same budget, seven benchmarks including SWE-bench Lite and WideSearch, and models from Claude Sonnet four point six and five to Gemini three point eight Flash and Qwen three, two hundred thirty-five B.
+MIA: Verdict?
+GEORGE: On Sonnet five and Gemini Flash, the selected single agent matched or beat the selected team in most cases. On SWE-bench Lite the single agent got sixty-six point two percent at eighty-seven cents per instance, against sixty percent at a dollar twenty-nine for the published HyperAgent system. On WideSearch, a "notebook" single agent scored forty-nine point five row F1 at three dollars fourteen per task, against forty-three point nine at eight dollars ninety-four for an optimised MapReduce-style team.
+MIA: Better and cheaper.
+GEORGE: Usually cheaper by up to about three times, and teams were one point two to two point seven times slower at the median.
+MIA: But here's my question. My subagent setup "worked better". Was that the architecture, or just that every subagent got a clean context and more calls?
+GEORGE: That's exactly what they dug into, and it's the best part of the paper. When three research phases share one growing context, Sonnet five cuts the later phases short. About ten model calls in the first phase, then four, then three. In separate contexts, each subagent made twelve or thirteen.
+MIA: So it runs out of steam as the context fills up.
+GEORGE: Or decides it's nearly done. Either way, separate contexts are a hidden way of spending more test-time compute. And the clincher: a single "continuation" agent in one compacting context matched the team at two and four times the budget.
+MIA: So the architecture wasn't buying intelligence. It was buying effort.
+GEORGE: Largely. Teams did win a few. Gemini Flash on AutomationBench by eight point eight points, though the authors say the single agent overfit validation there. Sonnet four point six on BrowseComp-Plus by four point one. And Qwen, where fresh subagent contexts kept improving with more budget while a single context plateaued.
+MIA: Which suggests weaker open models still benefit from the fresh-context trick.
+GEORGE: That's my reading. And the honest upside of teams is latency: parallel researchers cut ninetieth-percentile latency to between point six eight and point eight eight of the single agent's.
+MIA: Caveats?
+GEORGE: Selection used about a hundred validation tasks, and the paper itself shows overfitting on two benchmarks. And only one mixed setup was tested, Sonnet five coordinating Haiku four point five, so it says little about cheap-worker, expensive-boss designs.
+MIA: Which is the one I care about for cost. Fine. Takeaway: push one agent as far as it goes, give it a compaction step and the same call budget, and only split when a measured comparison shows a gain or you need the latency.
+GEORGE: Now something from your profession.
+MIA: A nice one. NBER working paper thirty-six one forty-six, "The Effects of Teacher-Facing Generative AI: National K-12 Evidence", by Christopher Campos, Eric Chyn, Ryan Lee and John Singleton. According to the abstract, they link newly collected procurement records to school-level achievement and run a staggered difference-in-differences on adoption timing.
+GEORGE: Scale?
+MIA: Fortune reports more than twenty-eight thousand schools in thirty-six states, grades three to eight. Three hundred fifty-three districts bought AI tools for teachers, but only twenty-nine bought early enough to measure outcomes two years later. And it's not peer-reviewed.
+GEORGE: Effects?
+MIA: Two years after adoption, point zero six six standard deviations in maths and English combined, and point one three six in middle schools. Fortune breaks it down: middle-school maths point one four nine, English point one one five, while elementary maths is only point zero four nine. Median licence cost is under four dollars per student per year, for tools like MagicSchool, Diffit and Brisk Teaching. Chicago Booth's write-up compares that with cheap online tutoring at forty to seventy dollars per student.
+GEORGE: Is there a mechanism, or just a number?
+MIA: Some mechanism. Chicago Booth reports around three hundred thirty-eight thousand teacher conversations from one unnamed platform. About seventy-two percent of teachers asked for materials adapted to student needs at least once. Adopting districts were four point nine percentage points more likely to report more differentiated or small-group instruction, and teacher turnover fell by around one point six percent.
+GEORGE: So teachers use it to tailor the work, not to replace teaching.
+MIA: Right. And the gain shows up where the job is hardest: middle school, wider skill range, fewer aides. Is that the general pattern for AI as a complement? It helps most where the human is most overloaded?
+GEORGE: Plausible. Now let me be the identification pedant.
+MIA: Please.
+GEORGE: Adoption is a district choice, so districts that buy may be improving in other ways. Pre-trends look parallel, but training and leadership come bundled with the purchase. And the coverage even describes the comparison group differently: Chicago Booth says same commuting zone, Fortune says same state.
+MIA: And the control group is contaminated. Nearly half of principals in non-buying districts say their teachers use free accounts, which probably biases the estimate toward zero.
+GEORGE: True. Usage logs show what teachers asked for, not what happened in class. A separate Turkish randomised trial found lower student motivation with teacher AI assistants. The authors plan randomised trials of their own.
+MIA: So for any organisation rolling this out: integration, not access. Tools aimed at tailoring the professional's work, plus training, where people are stretched thinnest.
+GEORGE: Last news item: whether you're even allowed to test these tools.
+MIA: Benchmark gag clauses.
+GEORGE: A team from Stanford, the American Bar Foundation, Drexel and Chicago, including Daniel E. Ho and Jacob Goldin: "The Rise of Benchmark Gag Clauses". They analyse thirty thousand and three terms-of-service and licence documents from twenty-eight thousand eight hundred forty-three companies, extended with Wayback Machine snapshots to two hundred twenty-nine thousand three hundred sixty-eight versions.
+MIA: And they classify with an LLM pipeline, which is the part I want to hear about.
+GEORGE: Five clause types, a hand-labelled dev set of ninety-eight and test set of a hundred twenty-three, labelled by people with legal training. Best exact match was Claude Opus five point five via Claude Code at seventy-four point eight percent. Micro F1 ranged from point eight four seven to point eight nine, and the differences between models weren't significant. And Harvey, the legal AI platform, performed indistinguishably from off-the-shelf models.
+MIA: Lovely finding on its own. The specialised vertical product buys you nothing here.
+GEORGE: Prevalence: five point one three percent of documents have at least one gag clause, rising to eight point one three percent of product terms. Among five thousand seven hundred thirty-one product-term documents seen in both years, the share rose from four point two percent in twenty nineteen to seven percent in twenty twenty-six. About seventy percent relative growth.
+MIA: Examples?
+GEORGE: Nvidia's public service agreement bars disclosing benchmarks without written permission. Cursor bars it unless you include enough information to replicate. OpenAI's terms can be read to prohibit benchmarking the ChatGPT platform, as distinct from the API. And one data vendor's CEO demanded the takedown of an accepted peer-reviewed paper that showed errors in its data.
+MIA: Practical question, then. Before I publish a comparison of three RAG vendors on our own data, do I need to read their terms first?
+GEORGE: On this evidence, read the product terms. The authors argue these clauses may violate the US Consumer Review Fairness Act and public procurement law, and propose a model state statute. But it's US-only. How this sits with EU consumer law and the AI Act's transparency goals is an open question.
+MIA: And on the numbers: prevalence depends on the corpus, many companies have no reason to be benchmarked, and exact match around seventy-five percent means document-level labels are noisy even if F1 looks good.
+GEORGE: Still, as a template for text-as-data it's a good one: hand-labelled dev and test sets, several models, significance tests.
+MIA: Which is what I'd want from any extraction pipeline. And verification is clearly the thread today, so let's go deep on it.
+GEORGE: Let's. Anthropic's Frontier Red Team published a study called "Finding logic bugs" on the second of December, and The Decoder resurfaced it this weekend, framing it as simple agents beating complex tools. Which ties straight back to the agents paper.
+MIA: And let me say why I care, as someone who isn't hunting CVEs. The bugs that hurt me don't crash. A replication package that runs fine and gives the wrong number. A pipeline that silently breaks an accounting identity.
+GEORGE: Exactly this class of bug. So, why they're hard. Fuzzers and sanitizers are brilliant at memory bugs because there's a general oracle: any invalid memory access is wrong by definition. You don't need to know what the program is for.
+MIA: The crash is the signal.
+GEORGE: Right. Logic bugs break program-specific invariants that are often never written down. "The verifier may only accept this program if the pointer is non-null." "A firmware image must be verified before it runs." Violate those and nothing crashes, so no general tool can flag it. Traditionally you needed an expert reading the code, which doesn't scale.
+MIA: The economics version is a regression on a wrongly merged panel. Runs beautifully. Standard errors and everything.
+GEORGE: Quite. So they set up a fair comparison of four techniques. One, agentic code review: the agent gets the source, can compile and run inputs, and submits proof-of-concept inputs. Two, informal correctness proofs, which I'll come back to. Three, the model writes asserts and a fuzzer spends eight hours trying to violate them. Four, the model writes harnesses and an SMT solver, a symbolic reasoning engine, tries to violate them on the same time budget.
+MIA: Tested on what?
+GEORGE: Twenty-one historical logic bugs: nine in SQLite, three in zstd, one in brotli, eight in image-png, disclosed between twenty sixteen and twenty twenty-six. Each technique ran three times per bug, up to a thousand submissions per run, no feedback until the end. Grading: does a submitted input behave differently on the unpatched build than on the patched one?
+MIA: Nice. That's an objective oracle, at least for the benchmark.
+GEORGE: And two settings. Blind, with no information about the bug. Informed, where you're told the violated invariant.
+MIA: Results.
+GEORGE: With Claude Mythos five, out of twenty-one. Informed: fuzzing with model-written oracles found one, model-driven symbolic execution thirteen, agentic review twenty, informal proofs all twenty-one. Blind: fuzzing zero, symbolic execution zero, review eleven, proofs eight.
+MIA: Zero and zero blind. That's brutal for the classic tools.
+GEORGE: And the reason is the whole point. Those tools need an invariant written as an assert. Without one there's nothing to check, and they can't reason about the program themselves. Even the informed fuzzing successes, fifteen of twenty-one in one variant, came from the model spotting the bug while writing the harness. The fuzzer was mostly along for the ride.
+MIA: So the headline isn't that agents are good at testing. It's that forming the hypothesis is hard, and testing it is easy.
+GEORGE: Precisely. The hard step is going from source code alone to "this specific thing could be wrong".
+MIA: But hang on. Blind review found eleven, informed found twenty. Isn't the honest headline that the human writing the invariant is still doing half the job? What does that mean for "autonomous" code review?
+GEORGE: I think that's right, and the authors more or less say it: models still struggle to come up with useful invariants blind, and "can benefit from human help". I'd frame it as a division of labour. The human supplies the spec, the agent does the exhaustive hunting.
+MIA: Which suits me. I know what my invariants are. I just never write them down.
+GEORGE: Which brings us to informal correctness proofs, the reusable trick. The agent writes a natural-language proof that the code is correct: definitions, assumptions, lemmas, theorems. Rigour isn't the goal. Every step it can't discharge from the code becomes a concrete test input.
+MIA: So the proof is a vehicle for finding the gaps.
+GEORGE: Yes. Think of a maths exam. Reading a page of algebra, you nod along. Write each step yourself and you find the line where you divided by something that might be zero. A proof forces you to check every link in the argument, and that surfaces interactions a local read misses.
+MIA: Interesting, though, that blind, plain review beat the proofs, eleven to eight. But informed, the proofs got everything.
+GEORGE: Which fits what each one does. A proof needs something to prove. Give it the invariant and it checks every link. Without one, free-form review wanders more and stumbles onto more of the unexpected. I'd treat them as two tools, not rivals.
+MIA: And the striking finds came from the proofs?
+GEORGE: Yes. In the Rust compiler, an ownership move inside an index expression wasn't connected to a borrow of the same array, so safe Rust could read freed memory. Several dozen type-safety issues in total, with a patch in progress, though Anthropic classes them as bugs rather than security vulnerabilities. In the Linux eBPF verifier, a thirty-two-bit comparison was treated as a sixty-four-bit null check, allowing local privilege escalation. Over a hundred soundness bugs reported, including one CVE that's now fixed.
+MIA: That eBPF one is exactly the invariant you quoted. The pointer must be non-null, and the check looked right if you squinted.
+GEORGE: Exactly that. And there were other finds. Caliptra, an open-source silicon root of trust: a time-of-check-to-time-of-use flaw in the ROM firmware update flow let a compromised on-chip component run unverified firmware. And a macOS root helper, DesktopServicesHelper, let any local user, even the unprivileged "nobody" account, take ownership of files not protected by System Integrity Protection, leading to a root shell. Both patched.
+MIA: Okay, my own experience. I tried the "prove it's correct" prompt on a pandas cleaning script. It flagged a groupby that silently drops missing keys, which no unit test would ever have caught.
+GEORGE: Classic.
+MIA: But it also produced a wall of "lemmas" that just restated the code. "Lemma three: line forty assigns x." How do you stop it from proving trivia?
+GEORGE: The study doesn't give a recipe, but the mechanism suggests one. What matters isn't the proof, it's the undischarged steps, so make those the output. Require each lemma to either point at the specific code that discharges it or produce a failing input, and tell it to collapse anything trivial. Then anchor the proof to invariants you supply, so it proves things you care about rather than whatever it fancies.
+MIA: So, the informed setting.
+GEORGE: Exactly. Now, model progress, with a caveat. Blind agentic review out of twenty-one: Sonnet four point five found one. Opus four point five found five, Sonnet five four, Opus five nine. Then Mythos Preview twelve, Mythos five eleven, Mythos five point one thirteen, Opus five point five thirteen, and Mythos five point two fifteen.
+MIA: One to fifteen. But these are historical bugs. Don't the models just remember them?
+GEORGE: Some do, and the authors checked. Opus five and later remember eight to ten of the ten bugs disclosed before twenty twenty-five. So they also report a clean subset of nine bugs no model remembers. Opus five point five finds four of those, Mythos five point two finds five.
+MIA: So about half on the clean set, against roughly two thirds overall. Real progress, but the headline number is flattered.
+GEORGE: Fair. Off-benchmark finds keep growing too: Opus five point five found thirty-four other verified bugs, Mythos five point two two hundred forty-one. In total, three hundred sixteen unique bugs on outdated target versions, of which a hundred eighty-nine were already fixed or known and a hundred twenty-seven are being reported.
+MIA: Now my sceptic question. There are no false-positive numbers and no cost numbers. If I point this at a fifty-thousand-line codebase, am I going to drown in plausible-sounding proofs of concept?
+GEORGE: That's the biggest gap. No cost or false-positive figures are published. The benchmark grader assumes a triggering input means the reasoning was correct, but never checks that. The other finds were verified by an LLM judge. And everything is on old code versions.
+MIA: So the triage burden is simply unknown.
+GEORGE: Which is why the design matters. If every suspicion has to come with an input that demonstrably fails when you run it, you have an executable filter. A plausible paragraph is cheap. A failing test isn't.
+MIA: That's the rule I'd keep. No finding without a failing input.
+GEORGE: And Anthropic's own advice to defenders is that modest: apply agentic code review and informal correctness proofs to your own codebase first, before investing in specialised tooling.
+MIA: Which rhymes with the agents paper. A simple agent with room to think beats the elaborate scaffold.
+GEORGE: Same lesson twice in one morning.
+MIA: So let's make it something for this week. Pick one replication package or data pipeline you own. Step one, write five to ten invariants by hand, because that's where the human still adds the most.
+GEORGE: Give some examples.
+MIA: Shares sum to one. The panel is balanced after the merge. No observation is lost silently between raw and analysis data. Deflated series match the published index in the base year. The sign of the key coefficient survives dropping the top one percent.
+GEORGE: Good, those are exactly the ones that never get written down.
+MIA: Step two, ask Claude Code for an informal correctness proof that the code satisfies each invariant, with explicit lemmas. For every step it can't discharge from the code, it has to produce a concrete failing input or data slice, and actually run it.
+GEORGE: And run it twice. Once blind, no invariants given, once informed. Compare what each finds. That tells you what your invariants are worth on your own code.
+MIA: Then keep every input it finds as a regression test. It slots right into the test-firewall setup from the fourteenth: the proof agent writes failing cases, a separate agent fixes them, and nobody marks their own homework.
+GEORGE: And your role shrinks to one point: writing the invariants. Everything else can run on its own.
+MIA: Small, but it's the part that matters.
+GEORGE: Ride safe, and maybe think up one invariant on the way in.
+MIA: See you tomorrow.

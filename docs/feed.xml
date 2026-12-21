@@ -9,6 +9,39 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Blocked research, solo agents, and bugs that never crash</title>
+      <description>Anthropic will block LLM-pretraining research on its next Opus while its own internal models stay unrestricted, a single-agent study from Google and Cambridge undercuts the case for agent teams, and new evidence covers $4-per-student teacher AI and the spread of benchmark gag clauses. The deep dive explains how Anthropic's red team found logic bugs with plain agentic review and "informal correctness proofs", and how to turn that into a proof audit of your own research code.
+
+Anthropic blocks LLM-pretraining research on its next Opus, with a visible fallback to older models and an exemption for its internal models; the #DeClaude backlash.
+Google and Cambridge, "What Do Additional Agents Buy?": optimised single agents match or beat agent teams at lower cost; separate contexts act as hidden test-time compute.
+NBER WP 36146: teacher-facing generative AI at under $4 per student raises test scores, especially in middle school.
+Benchmark gag clauses: about 70% more product terms now restrict benchmarking, measured with an LLM classification pipeline.
+Deep dive: Anthropic's Frontier Red Team on finding logic bugs with agentic code review and informal correctness proofs, and a two-step proof audit for your own research code.
+
+Sources
+https://www.anthropic.com/news/expanding-safeguards-ai-research
+https://gizmodo.com/some-legitimate-research-will-be-blocked-anthropic-adds-unpopular-new-safegaurd-2000854556
+https://www.digitaltoday.co.kr/en/view/141702/anthropic-blocks-pretraining-other-ai-models-using-claude-draws-backlash-from-elon-musk-and-nvidia
+https://github.com/LEXUGE/robotic
+https://verne.sh/goodbye-anthropic/
+https://arxiv.org/html/2612.28759
+https://www.nber.org/papers/w36146
+https://marginalrevolution.com/marginalrevolution/2026/12/the-effects-of-teacher-facing-generative-ai.html
+https://fortune.com/2026/12/17/ai-tools-teachers-test-scores-middle-school-math-study
+https://www.chicagobooth.edu/research/center-for-applied-artificial-intelligence/stories/2026/what-$4-per-student-can-do
+https://dho.stanford.edu/wp-content/uploads/Benchmark_Gags.pdf
+https://the-decoder.com/tech-companies-are-using-terms-of-service-to-block-independent-ai-tests/
+https://www.anthropic.com/research/finding-logic-bugs
+https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/
+
+Voices: Mia: af_heart, George: bm_george</description>
+      <pubDate>Mon, 21 Dec 2026 04:15:48 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-21</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-21/morning-signal-2026-12-21.mp3" length="12278539" type="audio/mpeg"/>
+      <itunes:duration>00:25:35</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Tragedy of the agent commons: rules beat fees, rulebooks keep growing</title>
       <description>Anthropic ran five classic political-economy failures (commons, rule bloat, coordination, herding, free riding) on teams of Claude agents and tested which human institutions fix them: plain rules, claim tools with timeouts and rotas worked, while fees and peer sanctions did not. We go through the numbers, why a shared message board made agents worse than silence, what a Dutch regeldruk watchdog has to do with it, and how to apply it to your own subagents this week.
 
