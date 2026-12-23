@@ -9,6 +9,37 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Ten thousand poisoned skills, Opus 5.6, and 78-cent regulation data</title>
+      <description>Anthropic's Opus 5.6 and Sonnet 5.6 bring a big efficiency jump at unchanged prices, OpenRouter backs zero data retention with audits, and Czech government analysts build a 48-country dataset on professional regulation with AI agents for under two thousand dollars. The deep dive dissects the LeaderboardCoup campaign on skills.sh: why scanners can't vet skills, and which provenance and Claude Code controls actually protect an agent that installs other people's skills.
+
+Claude Opus 5.6 and Sonnet 5.6: same prices, low effort beats old max, and Anthropic's guide on limiting autonomy (test budgets, time targets, scope rules)
+OpenRouter Verified ZDR: zero data retention backed by quarterly audits or vendor assessments, canary tests and an org-wide switch
+Czech Government Analytical Unit: AI agents build an occupational-regulation dataset for 48 jurisdictions in 16 hours at 78 cents per pair, with 90% recall on a hand-verified set
+Deep dive: LeaderboardCoup and the skill supply chain - what a skill is mechanically, the attack chain, rug pulls, why scanners disagree, and provenance, Claude Code settings and containment as defences
+
+Sources
+https://www.anthropic.com/news/claude-opus-5-6
+https://simonwillison.net/2026/Dec/21/artificial-analysis/
+https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
+https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas
+https://openrouter.ai/blog/announcements/verified-zdr/
+https://arxiv.org/html/2612.33717v1
+https://arxiv.org/abs/2612.33717
+https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/
+https://csoonline.com/article/4206851/trojanized-ai-skills-gain-1-7m-installs-in-agent-targeted-attack.html
+https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution/
+https://code.claude.com/docs/en/skills
+https://skills.sh/
+
+Voices: Mia: af_sarah, George: bm_george</description>
+      <pubDate>Wed, 23 Dec 2026 04:21:49 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-23</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-23/morning-signal-2026-12-23.mp3" length="13198998" type="audio/mpeg"/>
+      <itunes:duration>00:27:30</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Blocked research, solo agents, and bugs that never crash</title>
       <description>Anthropic will block LLM-pretraining research on its next Opus while its own internal models stay unrestricted, a single-agent study from Google and Cambridge undercuts the case for agent teams, and new evidence covers $4-per-student teacher AI and the spread of benchmark gag clauses. The deep dive explains how Anthropic's red team found logic bugs with plain agentic review and "informal correctness proofs", and how to turn that into a proof audit of your own research code.
 

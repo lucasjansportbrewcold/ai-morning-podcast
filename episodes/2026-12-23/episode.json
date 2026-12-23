@@ -1,0 +1,13 @@
+{
+  "title": "Ten thousand poisoned skills, Opus 5.6, and 78-cent regulation data",
+  "summary": "Anthropic's Opus 5.6 and Sonnet 5.6 bring a big efficiency jump at unchanged prices, OpenRouter backs zero data retention with audits, and Czech government analysts build a 48-country dataset on professional regulation with AI agents for under two thousand dollars. The deep dive dissects the LeaderboardCoup campaign on skills.sh: why scanners can't vet skills, and which provenance and Claude Code controls actually protect an agent that installs other people's skills.",
+  "shownotes": "Claude Opus 5.6 and Sonnet 5.6: same prices, low effort beats old max, and Anthropic's guide on limiting autonomy (test budgets, time targets, scope rules)\nOpenRouter Verified ZDR: zero data retention backed by quarterly audits or vendor assessments, canary tests and an org-wide switch\nCzech Government Analytical Unit: AI agents build an occupational-regulation dataset for 48 jurisdictions in 16 hours at 78 cents per pair, with 90% recall on a hand-verified set\nDeep dive: LeaderboardCoup and the skill supply chain - what a skill is mechanically, the attack chain, rug pulls, why scanners disagree, and provenance, Claude Code settings and containment as defences\n\nSources\nhttps://www.anthropic.com/news/claude-opus-5-6\nhttps://simonwillison.net/2026/Dec/21/artificial-analysis/\nhttps://claude.dev/blog/getting-the-most-out-of-opus-5-6/\nhttps://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas\nhttps://openrouter.ai/blog/announcements/verified-zdr/\nhttps://arxiv.org/html/2612.33717v1\nhttps://arxiv.org/abs/2612.33717\nhttps://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/\nhttps://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/\nhttps://csoonline.com/article/4206851/trojanized-ai-skills-gain-1-7m-installs-in-agent-targeted-attack.html\nhttps://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution/\nhttps://code.claude.com/docs/en/skills\nhttps://skills.sh/\n\nVoices: Mia: af_sarah, George: bm_george",
+  "date": "2026-12-23",
+  "guid": "morning-signal-2026-12-23",
+  "published": "2026-12-23T04:21:49+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-23/morning-signal-2026-12-23.mp3",
+  "audio_bytes": 13198998,
+  "duration_seconds": 1649.7766666666666,
+  "deep_dive": "Skills are code written in English. The skill supply chain after the LeaderboardCoup campaign",
+  "voices": "Mia: af_sarah, George: bm_george"
+}

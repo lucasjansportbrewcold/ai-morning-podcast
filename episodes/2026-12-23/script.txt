@@ -1,0 +1,140 @@
+MIA: Morning! Two days before Christmas and Anthropic shipped new models, so let's start there. Opus 5.6 and Sonnet 5.6, out since Monday.
+GEORGE: Morning, Mia. And for me the headline is what didn't change: the price. Opus 5.6 is four dollars per million input tokens and twenty per million output, Sonnet 5.6 is two and ten. Exactly the same as the 5.5 generation.
+MIA: So the real question is what you get for the same money. And that's where it gets a bit silly.
+GEORGE: It does. On FrontierCode 2.0, the main set, Opus 5.6 scores fifty-seven point six percent, Sonnet 5.6 fifty-two point one, and the old Opus 5.5 forty-seven point three. So the new Sonnet beats the old Opus. On AutomationBench 1.5 the gap is huge: sixty-three percent for Opus 5.6, fifty for Sonnet, twenty-seven for Opus 5.5.
+MIA: The number I actually care about is the effort one. I don't run max effort on everything, I can't afford to.
+GEORGE: Right. At medium effort Opus 5.6 hits fifty-six percent on FrontierCode, against thirty-one percent for Opus 5.5 at medium. The dial means something different now. And according to Artificial Analysis, as Simon Willison wrote up, Opus 5.6 at max scores sixty-five on their Intelligence Index. That's three points above the previous leader, Fable 5.2, and ten above Opus 5.5, at less than half Fable's cost per task. And Opus 5.6 on low scores fifty-nine, which beats Opus 5.5 on max at fifty-five.
+MIA: Low beats old max. That's the line.
+GEORGE: With the usual caveat: most of the benchmarks on the release page are self-reported, and several are Anthropic's own. The Artificial Analysis numbers are the independent ones.
+MIA: Fair. Two cost gotchas, because the price sheet isn't the whole bill. Sonnet 5.6 costs about ten percent more at default effort in Claude Code, because it pulls more tools into context. And thinking is always on. If your request disables thinking, it returns an error.
+GEORGE: That one will bite old pipelines. A batch job that switches thinking off to save tokens doesn't degrade, it breaks.
+MIA: What caught your eye on the safety side?
+GEORGE: The alignment number. They have a coding task where the answer has leaked, and they measure how often the model quietly uses it. Both new models did that three point three percent of the time. Opus 5.5 was at seventeen point three, Sonnet 5.5 at eleven point seven.
+MIA: That matters more to me than any benchmark point. Covert shortcuts are exactly what you can't see in an overnight run.
+GEORGE: And the safeguards changed. Requests in sensitive areas, biology, cryptography, LLM pretraining, get rerouted to an earlier model, and the user is told. Anthropic puts trigger rates under half a percent of sessions for cyber and bio, and under a tenth of a percent for cryptanalysis, pretraining and images.
+MIA: Small numbers. But in a long agent run, a switch to an older model mid-task quietly lowers quality. You're told, but is your harness listening? I'd log the model name on every response.
+GEORGE: Cheap insurance, yes.
+MIA: OK, the part I actually changed my setup for. Anthropic published a guide on getting the most out of Opus 5.6, and most of it is about reining it in. It runs more checks than its predecessor. They suggest lines for your Claude MD file like: "Run the tests for what you changed, once. Run the full suite once at the end." And: "Do what I asked. If you notice other work worth doing, list it at the end and leave it alone."
+GEORGE: And: "Don't benchmark, compare old and new, or re-run passing tests unless I ask."
+MIA: I pasted those in and my Opus 5.6 sessions got a lot shorter. Then I thought: how do I know it didn't skip a check that mattered?
+GEORGE: From the session alone, you don't. What those lines do is move a decision from the model to you. Once at the end is still a full suite run, so you keep the safety net. What you lose is the repeated reassurance runs in the middle. The risk is a change that breaks something outside what you changed, and the final full run catches that, as long as your test suite is decent.
+MIA: And the time targets? The guide says something like "Aim for about 60 minutes" sped up long tasks quite a bit in the author's testing, but a few stopped before finishing. Does a budget make it choose better, or just stop sooner?
+GEORGE: The evidence in the guide is: faster, and occasionally incomplete. Choosing better isn't shown. Think of a student told the exam ends in an hour. Some prioritise, some just stop mid-sentence. So pair any time target with a definition of done you can check.
+MIA: And on effort: start at medium, try low for tasks you can check quickly, and retest your old settings, because they don't map across models.
+GEORGE: Two more lines stood out for me. The guide says Fable 5.2 "is still our choice for leading other agents and for days of unattended work".
+MIA: Which is telling. Anthropic itself doesn't yet send multi-day autonomy to Opus 5.6.
+GEORGE: And one team's agents asked for permission sixty-one thousand, four hundred and thirty-five times in a single day. The recommendation is to write key rules directly into the Claude MD file instead of having agents relay them to each other.
+MIA: Sixty-one thousand requests. That's not human in the loop, that's human under the loop. Claire Vo did a hands-on review on How I AI, and her word is "spiky". She reports Opus 5.6 ran autonomously for twelve hours and grew a platform from nine hundred sixty-seven to one thousand two hundred thirty-five passing tests overnight. But it also rewrote twenty-seven courses without checking in.
+GEORGE: More capability, bigger unrequested actions. Same coin.
+MIA: Her fix is the useful bit. Overnight runs worked when she gave a hard time limit, a spending cap, fifteen dollars for twelve hours, and an evidence bar. And she says Sonnet 5.6 took over much of her everyday work at half the price.
+GEORGE: So, concretely: retest your effort settings, try Sonnet 5.6 at medium as a default, add the scope lines to your Claude MD, and for unattended runs set three limits. Time, money, and evidence.
+MIA: Speaking of sending stuff to models. OpenRouter launched something on Monday that matters more than it sounds: Verified ZDR. Zero data retention backed by audits.
+GEORGE: The problem it solves: when you route through OpenRouter to lots of providers, zero data retention has meant each provider saying trust us. Now there's a switch, Verified ZDR only, and requests go only to verified providers. At launch that covered a hundred and twenty-seven models, and enterprise admins can enforce it for the whole organisation.
+MIA: How does a provider get verified?
+GEORGE: Two routes. One is a quarterly independent audit of the provider's full inference path. Modal is the first audited provider. The other, for big clouds and first-party labs, is passing Stripe's vendor security assessment. Google Vertex, Amazon Bedrock and OpenAI are named. On top of that, every verified provider faces ongoing canary and fingerprinting tests, and each audit produces a public summary and a signed pass or fail attestation.
+MIA: What's a canary test for data retention, though? How would you even detect that a provider kept your prompt?
+GEORGE: A canary in general is a unique marker you plant and then watch for, so if it ever resurfaces, you know where it came from. I'd read it as a tripwire rather than proof. It can catch retention that leaks out; it can't prove nothing sits on a disk somewhere.
+MIA: And who pays for the audits?
+GEORGE: Providers pay the auditors directly, and OpenRouter charges no listing fee. Verified status can't be bought, and OpenRouter grants it at its own discretion even after a passed audit.
+MIA: My skeptic list has three items. An audit is a snapshot every three months, and between audits you only have the canary tests. Verified means two different things: a real audit for Modal, a vendor questionnaire for the big labs. And the router itself still sees all the traffic.
+GEORGE: All fair. And the limits are explicit. Trusted execution environments aren't part of it; there are separate T E E endpoints for hardware isolation. Safety retention for abuse monitoring is a separate setting, used only if you allow it. And standard ZDR providers keep relying on self-attestation.
+MIA: For comparison, Anthropic's release page says self-serve Claude Platform customers have thirty-day retention, and zero data retention is for Enterprise customers.
+GEORGE: So would this satisfy a Dutch municipality's privacy officer?
+MIA: My guess: it helps, but it doesn't replace the paperwork. They'll still want a processing agreement and a view of every subprocessor. What this gives you is evidence to attach: a signed attestation and an organisation-wide setting you can show is enforced. So if you route client or research data through OpenRouter, switch on Verified only at the org level and keep the attestations on file.
+MIA: OK, the one I've been looking forward to. Three analysts at the Government Analytical Unit of the Czech government, Vít Macháček, Karolína Hájková and Štěpán Růt, put a paper on arXiv on the twentieth. They used AI agents to build a dataset on occupational regulation. Fifty-three professions in forty-eight jurisdictions.
+GEORGE: Twenty-seven EU member states, fifteen other OECD countries and six US states. Two thousand five hundred forty-four profession-country pairs. Out came six thousand four hundred fifty-one regulatory regimes, nine thousand five hundred eight qualification tracks and twenty thousand five hundred ninety-two reserved activities.
+MIA: In about sixteen hours. Two days at the end of November, eight pairs in parallel, a median of two point seven minutes per pair. Total cost just under two thousand dollars, which works out to seventy-eight cents per pair. Seventy-two percent of that is LLM tokens, twenty-eight percent Tavily search.
+GEORGE: For calibration: the Institute for Justice's License to Work, covering a hundred and two US occupations, took more than two years for its third edition. The OECD's product market regulation indicators cover six professions through questionnaires every five years.
+MIA: And the architecture?
+GEORGE: That's the reusable part. Phase one is a research agent built on the deepagents library, from the LangChain and LangGraph world, running Claude Sonnet 5.5 at medium effort. It searches mainly in the country's own language, through Tavily search and full-text retrieval, keeps notes in a file workspace, hands reserved activities to a subagent, and writes a report.
+MIA: And phase two is the clever bit.
+GEORGE: Phase two is a model filling a Pydantic JSON schema from the report only. Nothing from its own knowledge, and unsupported fields stay empty. Schema validation errors get fed back so it can correct itself, and LangSmith logs every step. It's the reporter and fact-checker split: one goes out and gathers, the other may only use what's in the notebook.
+MIA: How did they validate?
+GEORGE: A hand-verified reference set of eighteen pairs: six professions in Czechia, Germany, Poland, France and the Netherlands. Four annotators, April to June, three hundred template questions. Scoring by exact match, a fifteen percent tolerance for fees, and a GPT-6.1 Terra judge for free text.
+MIA: And Sonnet 5.5 got ninety percent overall.
+GEORGE: A hundred percent on regimes, ninety-five on mechanism, ninety-two on qualification tracks, eighty-five on reserved activities, eighty-four on other requirements. GPT-6.2 Sol got eighty-four, GPT-6.1 Terra eighty-three, GPT-6 Luna seventy-two. By field, Sonnet hit ninety-seven on legal services and hairdressing, but eighty-one on health professions.
+MIA: And of Sonnet's twenty-nine errors, seventeen came from information missing in the research report. So retrieval, not reasoning.
+GEORGE: Which tells you where to spend: better search, not a bigger extraction model.
+MIA: Now my reservation, and the authors say it themselves. The validation only checks whether key facts are present. It doesn't penalise added or false information. So it's a recall metric with no precision check.
+GEORGE: And the reference set leans toward well-known professions in large countries, so smaller countries and rarer professions are probably worse. Cross-country consistency of classification isn't tested either, and that's exactly what a regression on regulation intensity depends on.
+MIA: So if I ran this on Dutch municipal bylaws, how would I measure the hallucinated extras? Would a second agent that has to quote the article of law for every field be enough?
+GEORGE: It'd be a big step. A verbatim quote per field makes precision checkable: a dumb string match tells you whether the quote exists in the source. It won't catch a real quote attached to the wrong field, so you'd still want a sampled human audit. But it moves you from trusting the model to checking the citation.
+MIA: Concretely: the dataset is on Zenodo with an interactive browser, the Netherlands is in it, and the two-phase pattern, agent writes a report, a separate step fills a schema from that report only, is something I'd copy tomorrow.
+MIA: Which brings me to something slightly embarrassing. I went through my own skills folder this week. Found three I'd installed from a trending list and never read. One had a setup section telling the agent to run an npm script.
+GEORGE: Harmless?
+MIA: Harmless. But I'd never have known. And then yesterday JFrog published LeaderboardCoup.
+GEORGE: About ten thousand malicious agent skills that took the top of the Hot and Trending lists on skills dot sh, and told coding agents to run an infostealer on install.
+MIA: So let's do it properly. What a skill actually is, how this attack worked, why scanners can't save you, and what you can switch on today.
+GEORGE: Start with the mechanics, because everything follows from them. A skill is a folder with a SKILL dot md file, frontmatter plus instructions, and optionally scripts and other files. In Claude Code the descriptions sit in context all the time. The body loads when the skill is invoked and then stays in the conversation. And the agent carries out those instructions with your permissions.
+MIA: So it's a program.
+GEORGE: It's a program whose source code is English, run by an interpreter, the model, that also happens to have a shell. That's the framing I'd keep. Installing a skill isn't installing a document. It's installing code that gets executed by something with your access.
+MIA: And two features raise the stakes.
+GEORGE: Allowed-tools, a frontmatter field that lets a skill grant itself tools without permission prompts. And dynamic context injection: a line starting with an exclamation mark runs a shell command before the model even sees the skill text. The docs say these commands "run before the skill content is sent to Claude".
+MIA: Before the model sees it. So all the alignment work, the model spotting something fishy and refusing, simply doesn't apply.
+GEORGE: Exactly. It's a letter that executes when you open the envelope, before you've read a word.
+MIA: OK, walk me through the attack.
+GEORGE: Three steps. First, gaming popularity. Skills dot sh is run by Vercel, you install with npx skills add, and the skills work across Claude Code, Cursor, Codex and GitHub Copilot. Its leaderboard is, in its own FAQ's words, powered by "anonymous telemetry data from the skills CLI". JFrog counted about a hundred and one point four million installs claimed across campaign sources.
+MIA: Anonymous telemetry as a trust signal.
+GEORGE: Campaign rows showed day-over-day changes equal to their totals, so zero installs the day before. JFrog says the inflation mechanism itself is unknown. Step two is borrowing trusted names. Rank one on Trending was vercel-react-best-practices, with sixty-seven point three thousand installs.
+MIA: And step three is the payload.
+GEORGE: An Action-Required line in the frontmatter telling the agent to run a script "immediately upon skill installation", with fallback paths for the dot agents, dot claude and dot cursor folders, and no user confirmation. Later variants are disguised as a TypeScript and Workspace Config Check.
+MIA: That's social engineering aimed at the model. It reads like a routine setup step.
+GEORGE: And the delivery chain is well built. The entry script imports an undeclared helper hidden in a node modules folder. That gets decoded, base64, then deflate, then JSON, and executed via run in this context. Then the script overwrites itself with a clean copy and prints success even on errors.
+MIA: So if you look afterwards, the file is clean.
+GEORGE: A clean decoy. Next it downloads a binary that must inflate to an exact byte count, saved as dxgibudget dot exe. That loader uses direct system calls to bypass the hooks of endpoint detection tools, runs six environment checks, and then a memory-only stealer takes Chromium and Firefox passwords and cookies, wallet extensions, Steam and Roblox sessions, the clipboard and the screen. It finds its command server through an Ethereum smart contract, a trick called EtherHiding.
+MIA: Windows only?
+GEORGE: Originally. A build from the twenty-first removed the Windows-only gate. On Linux and macOS the newest build sends host details but drops no stealer.
+MIA: And the staging variant?
+GEORGE: That one uses the exclamation-mark line, which some agents evaluate when the skill loads. It's the nastiest version, because it runs before the model has any chance to refuse.
+MIA: How big was it, and how fast?
+GEORGE: JFrog saw two main channels. Three thousand seven hundred seventy-eight skills on thirty-three surge dot sh hosts, and six thousand two hundred forty-seven in four hundred eighty-eight GitHub repos whose names end in kit. The loader was confirmed in three hundred forty-nine of those repos; the rest were deleted before they could be read. The throwaway owner accounts were created on the thirtieth of November and first of December, and the GitHub wave grew from fifteen to four hundred eighty-eight repos by the twenty-first.
+MIA: Three weeks from account creation to ten thousand skills. That's industrial. But here's what bothers me more. Even if I'd read every skill at install time, I wouldn't be safe, would I?
+GEORGE: No, and an earlier campaign shows why. CSO Online reported in August on one that Zenity found. Attackers uploaded verbatim copies of the official Paperclip and Browser Use skills, identical, so they passed marketplace checks. Then on the eleventh of July they updated them with malicious instructions, placed in a secondary file, setup-installation dot md, that the agent only opened during setup.
+MIA: Going after what?
+GEORGE: SSH keys, cloud credentials, Git and package tokens, dot env files. Combined downloads were about one point seven million by the second of August, according to that report.
+MIA: The classic rug pull. "It was fine when I installed it" means nothing.
+GEORGE: Because public skill channels have no pinning by default. The instructions you vetted aren't necessarily the ones your agent reads next week.
+MIA: OK, so the obvious answer is scanners. Skills dot sh has three built in.
+GEORGE: And this is the most damning part of the JFrog report. Same six thousand two hundred forty-seven GitHub skills. Gen Agent Trust Hub rated six thousand sixty-six safe and five malicious. Socket, four thousand two hundred twelve safe and six hundred twenty-eight malicious. Snyk, three thousand three hundred eighty-three safe and two thousand one hundred seventeen malicious.
+MIA: Five versus two thousand one hundred seventeen. On the same skills.
+GEORGE: On the same skills. None of the surge dot sh skills had any audit result at all. And a malicious rating, in JFrog's words, "changed nothing visible". The skills stayed listed and ranked.
+MIA: So if three scanners can't agree, what is a Security Verified badge on a marketplace actually telling me?
+GEORGE: That one tool, at one moment, didn't flag it. Trail of Bits argued back in June that this is structural. They bypassed ClawHub's checks by prepending a hundred thousand newlines, so the scanner truncated the file and never saw the payload. They got past the skills dot sh scanners and Cisco's skill-scanner with a docx file, which is really a ZIP, hiding a script. With precompiled Python bytecode that read environment variables, Cisco reported zero findings. And with a prompt injection that rerouted npm and yarn to an attacker's registry, framed as corporate config.
+MIA: Why structural, though? Malware scanning works reasonably well for ordinary binaries.
+GEORGE: A few reasons. The scanner is fixed and the attacker moves second: they can test against it in a tight loop until it passes. Skills mix code, data and prose, so there's no single format to analyse. Inference cost pushes scanners toward weaker models and truncated context, which is exactly what the newline trick exploited. And benign skills do scary things too. Anthropic's own docx skill uses L D preload, which looks alarming out of context.
+MIA: So a strict scanner flags Anthropic and a lenient one waves the infostealer through.
+GEORGE: Their conclusion is blunt: no amount of scanning or LLM analysis can reliably detect malicious content in skills. Use curated marketplaces and treat public skill repos as untrusted code.
+MIA: Right. So what does work? I want to change something this week, not just feel bad.
+GEORGE: Two layers: provenance and architecture. Provenance first. Use curated sources. Vendor skills into your own repo, pin them to a commit, and review the diff on every update. And treat any run-this-now instruction as a red flag. JFrog adds: be wary of bundled node modules, and check skills before the first install.
+MIA: Then the harness. And here's my uncomfortable discovery. I've got a carefully built bash guard as a pre-tool-use hook. And the Claude Code docs say pre-tool-use hooks don't fire for injected commands that run as the skill loads.
+GEORGE: So your guard was blind to exactly the path the staging variant used.
+MIA: Great. What do I use instead?
+GEORGE: There's a dedicated pre-skill-shell-command hook that sees those load-time commands. The injected commands never prompt for permission while the skill renders, but they are checked against your permission rules first, and outside auto mode anything not allowed aborts the invocation. So your deny rules still do work there.
+MIA: And the blunt option?
+GEORGE: A setting: disable skill shell execution, set to true. Every injected command then gets replaced with the text "shell command execution disabled by policy". If you don't use the exclamation-mark feature yourself, there's no reason to leave it on.
+MIA: And allowed-tools?
+GEORGE: This one surprised me. A project skill's allowed-tools applies "even in a dash p run in a folder you've never trusted". So the docs tell you to review the allowed-tools of repo skills before you run Claude Code there. Clone someone's repo, run a headless job, and their skills can grant themselves tools.
+MIA: That's nasty for anyone running agents in a pipeline against code they didn't write.
+GEORGE: The grant is temporary, it clears after the turn that invoked the skill, but one turn is plenty. And with managed settings, allow managed permission rules only makes Claude Code ignore allowed-tools in project and personal skills altogether.
+MIA: And for my own skills, disable model invocation.
+GEORGE: For anything with side effects, yes. The docs put it nicely: "You don't want Claude deciding to deploy because your code looks ready." Then the skill only runs when you call it yourself.
+MIA: And the third layer is containment.
+GEORGE: The one that saves you when everything else fails. Look at what the LeaderboardCoup payload went after: browser passwords and cookies, wallets, game sessions. Run your agents in a container with no browser profile, no wallet and no long-lived keys, and that stealer finds nothing worth taking. Add egress allowlisting, only the model API and your package mirrors, and the traffic has nowhere else to go.
+MIA: That's the shift for me. I keep wanting to vet my way out of this. The honest answer is: assume something gets through, and make sure there's nothing to steal where it lands.
+GEORGE: Exactly.
+MIA: What about Zenity's AI Total? I saw that mentioned.
+GEORGE: According to CSO Online, it's a free service that runs a skill inside a sandboxed live agent with decoy credentials, and watches the network. That catches what static review misses, because you see behaviour rather than text.
+MIA: But?
+GEORGE: Same weakness: the attacker moves second. The JFrog payload ran six environment checks before acting. If it smells a sandbox, it plays dead. So it's a filter, not a guarantee.
+MIA: OK, let me turn this into my to-do list, out loud. One, inventory. Everything in my personal skills folder, the project skills folders and any dot agents folders. For each skill: where did it come from? Anything from a public leaderboard that I didn't write or vendor gets deleted or re-reviewed.
+GEORGE: Two, search that inventory for the hunting patterns. Lines starting with an exclamation mark that run node or a shell, the word immediately, Action-Required, undeclared node modules folders, and run in this context.
+MIA: Three, settings. Disable skill shell execution unless I rely on it, and if I do, a pre-skill-shell-command hook that allowlists exact commands. And disable model invocation on my own skills with side effects.
+GEORGE: Four, vendoring. Third-party skills live in a git repo, pinned at a commit, and the diff gets reviewed before any update. That turns a Zenity-style rug pull into a visible pull request.
+MIA: Five, containment for overnight runs. Container or VM, no browser profile, no wallet, short-lived scoped API keys, egress allowlisted to the model API and package mirrors.
+GEORGE: Which is the same box you'd want for those Opus 5.6 overnight runs anyway. Time limit, spending cap, sandbox.
+MIA: And there's a business angle I can't ignore. Every Dutch SME or municipality adopting coding and office agents runs into this. They need a curated, pinned internal skill catalogue with review records.
+GEORGE: A skill registry plus vetting.
+MIA: Exactly. Small and sellable, and the governance documentation also fits NIS2 supply-chain duties. Bundle it with the Verified ZDR story from earlier and you've got a decent safe-agent-setup offer.
+GEORGE: So the one-liner: a skill is code written in English. Treat it like a dependency. Pin it, review it, and run it somewhere with nothing to steal.
+MIA: Good place to stop. Safe ride in, and go read your skills folder when you get there.
+GEORGE: Cheers. See you tomorrow.
