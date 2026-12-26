@@ -1,0 +1,13 @@
+{
+  "title": "The validator is the gate: AI code review you can let merge",
+  "summary": "As agents write most of the code, the reviewer becomes the gate that decides what merges, so it has to be measured, independent and limited by risk tier. We look at how Anthropic tiers approvals and tames review loops, what Greptile's open Validation Bench shows about reviewers grading their own bugs, and why LLM judges from different labs still share blind spots, then turn it into a review setup Lucas can build this week.",
+  "shownotes": "From reviewer to gate: what makes a code change valid (user contract, future risk, stated intent)\nWhy precision matters more when an agent acts on every review comment, and generate-then-verify review design\nAnthropic's Code Review for Claude Code: cost, findings rates and what it does and doesn't approve\nGreptile v6 and Validation Bench v0.1: how to build an honest answer key from fixes and reverts\nSelf-bias: reviewers score higher on bugs they found themselves\nCorrelated errors in LLM judges: why a different vendor isn't enough, and what open-weight voters add\nSelf-Correction Bench: why the reviewer needs a fresh context\nRisk tiers and approvals at the Claude Code team: path-based tiers, commit-bound human approval, reversibility\nTaming review-fix loops: three-round cap, diff-only re-review, bug classes, daily calibration evals\nApplying it to research code: the user contract for a replication script and which paths always need a human\n\nSources\nhttps://claude.dev/blog/solving-code-review-at-anthropic/\nhttps://claude.com/blog/code-review\nhttps://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/\nhttps://www.greptile.com/blog/greptile-v6\nhttps://validationbench.com\nhttps://github.com/greptileai/validation-bench\nhttps://deepsource.com/blog/ai-code-review-benchmarks\nhttps://www.youtube.com/watch?v=-qR0XiuQCDo\nhttps://latent.space/p/greptile/\nhttps://arxiv.org/html/2506.07962v1\nhttps://arxiv.org/pdf/2609.22512\nhttps://arxiv.org/html/2507.02778v2\n\nVoices: Mia: af_sarah, George: bm_george",
+  "date": "2026-12-26",
+  "guid": "morning-signal-2026-12-26",
+  "published": "2026-12-26T04:19:34+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-26/morning-signal-2026-12-26.mp3",
+  "audio_bytes": 12602062,
+  "duration_seconds": 1575.152,
+  "deep_dive": "The validator is the gate. How to build AI code review you can let decide, and why the reviewer must not share the author's blind spots",
+  "voices": "Mia: af_sarah, George: bm_george"
+}

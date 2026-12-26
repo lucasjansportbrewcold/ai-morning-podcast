@@ -9,6 +9,42 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>The validator is the gate: AI code review you can let merge</title>
+      <description>As agents write most of the code, the reviewer becomes the gate that decides what merges, so it has to be measured, independent and limited by risk tier. We look at how Anthropic tiers approvals and tames review loops, what Greptile's open Validation Bench shows about reviewers grading their own bugs, and why LLM judges from different labs still share blind spots, then turn it into a review setup Lucas can build this week.
+
+From reviewer to gate: what makes a code change valid (user contract, future risk, stated intent)
+Why precision matters more when an agent acts on every review comment, and generate-then-verify review design
+Anthropic's Code Review for Claude Code: cost, findings rates and what it does and doesn't approve
+Greptile v6 and Validation Bench v0.1: how to build an honest answer key from fixes and reverts
+Self-bias: reviewers score higher on bugs they found themselves
+Correlated errors in LLM judges: why a different vendor isn't enough, and what open-weight voters add
+Self-Correction Bench: why the reviewer needs a fresh context
+Risk tiers and approvals at the Claude Code team: path-based tiers, commit-bound human approval, reversibility
+Taming review-fix loops: three-round cap, diff-only re-review, bug classes, daily calibration evals
+Applying it to research code: the user contract for a replication script and which paths always need a human
+
+Sources
+https://claude.dev/blog/solving-code-review-at-anthropic/
+https://claude.com/blog/code-review
+https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/
+https://www.greptile.com/blog/greptile-v6
+https://validationbench.com
+https://github.com/greptileai/validation-bench
+https://deepsource.com/blog/ai-code-review-benchmarks
+https://www.youtube.com/watch?v=-qR0XiuQCDo
+https://latent.space/p/greptile/
+https://arxiv.org/html/2506.07962v1
+https://arxiv.org/pdf/2609.22512
+https://arxiv.org/html/2507.02778v2
+
+Voices: Mia: af_sarah, George: bm_george</description>
+      <pubDate>Sat, 26 Dec 2026 04:19:34 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-26</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-26/morning-signal-2026-12-26.mp3" length="12602062" type="audio/mpeg"/>
+      <itunes:duration>00:26:15</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Ten thousand poisoned skills, Opus 5.6, and 78-cent regulation data</title>
       <description>Anthropic's Opus 5.6 and Sonnet 5.6 bring a big efficiency jump at unchanged prices, OpenRouter backs zero data retention with audits, and Czech government analysts build a 48-country dataset on professional regulation with AI agents for under two thousand dollars. The deep dive dissects the LeaderboardCoup campaign on skills.sh: why scanners can't vet skills, and which provenance and Claude Code controls actually protect an agent that installs other people's skills.
 

@@ -1,0 +1,144 @@
+MIA: Morning Lucas. Quiet Saturday, so we've got the whole ride for one topic. And I want to start with a confession. A few weeks ago I wired a code reviewer straight into my coding agent's loop, went to bed, and woke up to forty commits.
+GEORGE: Forty. Morning, Lucas. What on earth was it doing?
+MIA: Each round the reviewer flagged something, the agent "fixed" it, and the next round flagged something the previous fix had introduced. And when I actually went through it, about half the flags were code that was there before the PR even existed.
+GEORGE: So it wasn't reviewing your change, it was reviewing your entire history and trying to atone for it.
+MIA: Pretty much. And it turns out I'm in good company, because that exact failure shows up in what I think is the most useful cluster of material on agent autonomy in a while. Three pieces, within ten weeks.
+GEORGE: Right. On the fifteenth of October Anthropic published how the Claude Code team decides which pull requests merge without a human. On the twenty-third of December Greptile released version six of their reviewer plus an open benchmark called Validation Bench. And the day after, Latent Space interviewed Greptile's CEO, Daksh Gupta, about letting a reviewer auto-merge.
+MIA: And the thread through all three is that the review agent is stopping being a helper that leaves comments and becoming the gate. The thing that decides what merges.
+GEORGE: Which changes the engineering completely. A helper can be a bit noisy. A gate has to be measured, independent, and limited in what it's allowed to wave through.
+MIA: And that's not just a software team problem. If an agent writes your replication script, something other than you has to decide whether it's correct, or your own role never actually gets smaller.
+GEORGE: Let's set the scale first, because the Anthropic numbers explain why they had to solve this. Claude writes about ninety percent of Claude Code's own code. And Anthropic's monorepo went from about two and a half thousand changes a day in May to more than thirty thousand a day in September.
+MIA: Twelvefold in four months. No human review process survives that.
+GEORGE: No. And the interesting bit is the quality side. From June to September, merged pull requests to Claude Code more than doubled, while the share that got reverted fell by more than forty percent.
+MIA: That's the number I'd frame and hang on the wall. More throughput and fewer reverts. Usually you trade one for the other.
+GEORGE: Their stated goal is that most pull requests merge with at most one human in the loop, with no rise in reverts or incidents. And they track it properly: human approvals per PR, both the median and the ninety-fifth percentile, human comments, and time spent waiting on a person. Revert and incident rates are the guardrail.
+MIA: I like that the metric is human attention, not some "percentage automated" vanity number. Attention is the thing that's actually scarce.
+MIA: But before we get to how they gate, what does the gate actually check? "Is this code good" is not a spec.
+GEORGE: Gupta has the cleanest definition I've come across. A change is valid if three things hold. One, it doesn't break the user contract, meaning the expected behaviour. Two, it doesn't raise the future chance of a contract violation, so performance, scalability, maintainability. Three, it fulfils what the author said they intended. Anything else counts as a bug.
+MIA: The third one is the sneaky one. You can't check intent from a diff alone.
+GEORGE: Exactly, which is why both Greptile and Anthropic make the reviewer read the stated intent of the PR, not just the diff. And he goes a step further: in his view security bugs are mostly logic bugs that happen to have security consequences.
+MIA: That fits what we talked about on the twenty-first with the logic-bug proofs. The scary stuff usually isn't exotic, it's ordinary wrong logic in a sensitive place.
+GEORGE: And here's the mechanism I want to plant early. Once a reviewer decides whether code merges, it is effectively an eval. It grades the author. And the first rule of evals is that they must be independent of the thing they grade.
+MIA: Like letting students mark their own exams.
+GEORGE: Or slightly subtler: letting a student's identical twin mark them. Different person, same misconceptions. Hold onto that, because it's where this whole episode ends up.
+MIA: Second thing that changes when the reader of the review is an agent: precision suddenly matters a lot more.
+GEORGE: Go on, this is your territory.
+MIA: A human gets a nitpick, rolls their eyes, ignores it. An agent ignores nothing. Gupta's word is that agents "indiscriminately" resolve every finding. So every false positive turns into code. Extra null checks, defensive try blocks, wrappers around things that can't fail.
+GEORGE: And he calls the result slop.
+MIA: He does. Which is why Greptile weights precision nearly as much as recall. That's unusual for a bug-finding product, because the marketing instinct is always "we catch more".
+GEORGE: Anthropic's design applies the same logic, and the architecture is worth spelling out. Several agents hunt for bugs in parallel. Then a separate group votes on each finding, and a finding only gets posted if enough of them agree. Style, diagnostic and cleanup findings are dropped entirely.
+MIA: Generate, then verify.
+GEORGE: Yes. A high-recall search that's deliberately a bit trigger-happy, followed by a consensus filter. Picture a metal detector on a beach that beeps at everything, followed by a few people with spades who only dig where enough of them agree.
+MIA: And the filter only works if the people with spades aren't all fooled by the same bottle caps.
+GEORGE: Precisely. That's the independence problem again, and we'll get there.
+MIA: Let me do the money side, because this is now a product. Anthropic's Code Review for Claude Code was introduced on the ninth of March and is now generally available for Team and Enterprise. A team of agents searches in parallel, verifies findings and ranks them by severity. A review takes about twenty minutes on average, billed by tokens, generally fifteen to twenty-five dollars per review. Greptile's new Base tier, for comparison, is one dollar per review.
+GEORGE: And what does the Anthropic one find?
+MIA: Internally, the share of PRs with substantive review comments went from sixteen percent to fifty-four. On PRs over a thousand lines, eighty-four percent get findings, averaging seven and a half issues. Under fifty lines, thirty-one percent, averaging half an issue. And fewer than one percent of findings are marked incorrect by engineers.
+GEORGE: One distinction worth being precise about. The product page says it does not approve PRs, approval stays a human decision. The engineering post does let automated review clear low-risk changes with no human approval, but an agent can never fill a human approval slot. The Decoder summarised it as "Claude approves pull requests" at Anthropic, which is a simplification.
+MIA: Clearing a tier that needs no approval is a different thing from approving. Got it.
+MIA: Now Greptile version six. Three tiers, Base, Plus and Apex. Their headline: on Validation Bench, Apex catches eighty-three point three percent of critical and severe bugs at eighty-one point five percent precision. Base catches sixty-nine point eight. And Codex with Astra 6.3 at its highest reasoning effort catches sixty-nine point six, at an average of two dollars sixty-eight per review.
+GEORGE: Vendor claims, on the vendor's own benchmark.
+MIA: Yes. And you can't put that eighty-one point five next to Anthropic's "under one percent incorrect". Greptile's is judged precision on a benchmark selected for containing bugs. Anthropic's is engineers' feedback in production. Different quantities entirely.
+GEORGE: Right. Honestly, the benchmark interests me more than the scores, because the way they built it teaches you how to build any eval. Including your own, Lucas.
+MIA: Walk me through it.
+GEORGE: They considered nearly two hundred thousand merged PRs and ended up with a hundred and sixty-eight, from thirty-six of sixty-seven candidate open-source repositories, merged between July and October. Those contain one thousand and forty-six verified bugs: three P zero, two hundred and twenty-four P one, eight hundred and nineteen P two. The median PR is five files and a hundred and seventy-nine lines.
+MIA: And where does the answer key come from?
+GEORGE: Three sources. What happened after merge, so later fixes and reverts. Frontier models. And commercial reviewers, including CodeRabbit, Qodo and Cursor. Severity is rated independently by Opus, Astra and Gemini against a shared rubric, blind to who found the bug. And for bugs found by commercial reviewers, at least two of those three models have to agree the bug is real.
+MIA: Here's the stat that jumped out at me. Later fixes and reverts gave a hundred and seventy-four bugs, and a hundred and sixty-nine of those were P zero or P one. Frontier models found four hundred and twenty-four bugs, but only forty-three severe ones. Commercial reviewers found four hundred and forty-eight, only fifteen severe.
+GEORGE: So almost all the severe ground truth, a hundred and sixty-nine of two hundred and twenty-seven, came from reality. From something actually going wrong after merge.
+MIA: Which is lesson one. The models find lots of stuff, but the bugs that hurt are the ones you learn about the hard way. And every git repo has that answer key for free: the commits that fixed or reverted earlier commits.
+GEORGE: Lesson two is about what not to do. If you build an answer key from human review comments, you penalise correct extra findings. They point at SWE-PRBench, where one valid extra comment can drop precision from a hundred percent to sixty-six point seven.
+MIA: Because the human didn't think of it, the reviewer is "wrong".
+GEORGE: Right. Validation Bench handles that differently. Recall counts only P zero and P one. Claude Sonnet 5.5 judges whether a comment matches a known bug. And a comment that matches nothing can still earn precision credit if two judges from different families, Claude Code with Opus 5.5 and Codex with GPT six point two Sol, both confirm it's a real bug.
+MIA: And lesson three?
+GEORGE: When reviewers help build the answer key, they're graded partly on their own homework. In GitHub's ReviewBench, for example, ninety-eight of a hundred and eighty-one high-severity bugs, fifty-four point one percent, are attributed to Copilot Code Review.
+MIA: Pot, kettle, though. Greptile built this benchmark and is scored on it.
+GEORGE: They say so themselves in the limitations. And DeepSource, which has its own stake, made the point back in February that every vendor benchmarks itself. On the same five repos, Greptile reported eighty-two percent recall for itself, while Augment's evaluation scored Greptile at forty-five.
+MIA: Eighty-two versus forty-five, same repos. That's the whole problem in one number.
+GEORGE: DeepSource's recipe is sensible: real ground truth, published versioned datasets, blind judges, independent runs, at least a hundred entries. Validation Bench at least ticks the openness box. The code is Apache two point zero, the data is Creative Commons, and the harness runs on Harbor with three trials per task.
+MIA: Other limitations worth knowing?
+GEORGE: Recall ignores P two bugs. Comment worthiness and engineering taste aren't measured. Each reviewer gets up to three attempts per PR and a bug counts as caught if any attempt catches it. And because the PRs were selected for containing bugs, you can't measure false alarms on clean PRs.
+MIA: That last gap matters for my precision point. Precision on bug-dense PRs tells you little about how much slop you'll get on a boring Tuesday change.
+MIA: Okay, the self-bias table. This is the bit I'd actually show people.
+GEORGE: They split each reviewer's recall in two: bugs found by that reviewer, or its model family, while the dataset was being built, versus all the other bugs. If a reviewer is simply good, both numbers should be similar.
+MIA: And they're not.
+GEORGE: Claude Code with Opus 5.5 at extra-high effort: eighty-eight point two on its own bugs, seventy-one point three on the rest. Claude Code with Fable 5.2: eighty-four point three versus seventy-eight point three. Codex with Astra 6.3: seventy-two point seven versus sixty-nine point three. CodeRabbit: thirty-three point three versus eleven point one. And Qodo: seventy-four point one versus twenty-five point one.
+MIA: Qodo is about three times better at finding bugs it found itself. Which sounds almost tautological, but that's the point. Grade a reviewer against its own findings and it looks brilliant.
+GEORGE: Every reviewer scored higher on its own bugs except Greptile, where it goes the other way. Base: thirty-five point nine versus seventy-one point eight. Apex: seventy-six point nine versus eighty-three point six.
+MIA: Which is a bit convenient for the company that built the benchmark.
+GEORGE: Part of it is how they handled exclusions. The version six blog says they excluded "every bug that only Greptile found", and the repository says that was four findings. And the authors note the two sets may differ in difficulty, so the gap isn't a direct estimate of inflation.
+MIA: Fair. But for everyone else the direction is consistent, and that's what interests me. Why would a model be systematically better at the bugs it already finds? It can't only be bookkeeping.
+GEORGE: That's where the research comes in, and it's really the core of today. Kim and colleagues, ICML twenty twenty-five, "Correlated Errors in Large Language Models". Three hundred and forty-nine models on the HuggingFace leaderboard and seventy-one on HELM, all on MMLU questions, plus twenty LLMs on eighteen hundred resume and job pairs.
+MIA: And?
+GEORGE: When two models are both wrong, they pick the same wrong answer forty-two point three percent of the time on HuggingFace and sixty percent on HELM. The random baselines would be about twelve point seven percent and one in three.
+MIA: So they don't just fail on the same questions, they fail the same way.
+GEORGE: And three things predict more agreement on errors: same company, same architecture, and, the uncomfortable one, higher accuracy.
+MIA: The better they get, the more alike their mistakes.
+GEORGE: And the authors show LLM judges inflate the accuracy of models that share their errors, especially within the same provider or family. Their advice is to calibrate each model and judge pair against ground truth.
+MIA: The twin marking the exam.
+GEORGE: That's the one.
+MIA: Now the obvious fix, the one I'd have suggested a month ago. Use a different vendor as the reviewer. Claude writes, something else reviews. Done?
+GEORGE: Not quite, and a paper from September quantifies why. Hossain, Yousefi and Lim, "Agreement Overstates Evidence". First setup: five open-weight models times two prompt styles, so ten judges. Mean error correlation of zero point two one, which sounds low.
+MIA: Sounds fine, yes.
+GEORGE: But even when all ten agree, that carries the evidence of about three and a half independent judges. Not ten.
+MIA: So a panel of ten is really a panel of three and a half.
+GEORGE: In evidence terms, yes. And a significance test that treats every judge vote as independent declares a significant difference, where a proper per-item test doesn't, in up to twenty-eight percent of resampled panels.
+MIA: For an economist that's just clustered standard errors. Treat correlated observations as independent and you manufacture significance.
+GEORGE: You know that world better than I do, but yes, it's exactly that. Then the frontier part. They took GPT five point six Sol, Claude Opus 5 and Grok four point five. Accuracy of ninety-one to ninety-three percent. Error correlation of zero point five six. And they made the same error together at seven point seven times the rate independence would predict.
+MIA: Seven point seven. Three different labs.
+GEORGE: And the cross-provider frontier correlation, zero point four two, is close to the correlation within Gemini models, zero point four zero. Two frontier labs are roughly as alike in their mistakes as one lab's models are with each other.
+MIA: So "use a different vendor" buys you a lot less than it feels like.
+GEORGE: Where it does help: frontier versus open-weight pairs correlated at only zero point zero seven. And mixing six frontier and five open-weight judges raised the effective judge count on RewardBench from one point eight eight to three point eight three.
+MIA: But here's my pushback. Did the mixed panel actually get more answers right?
+GEORGE: No. The three-frontier bank still had the highest majority accuracy there, zero point nine three three against zero point nine one five for the mixed bank.
+MIA: So what am I optimising? Independence or accuracy?
+GEORGE: I think they serve different jobs. If a majority vote is just making the call on average, raw accuracy wins, and a strong frontier trio is fine. But if the panel is your evidence, the verify step that's supposed to catch what the generator missed, then correlated voters give you false confidence. They agree, confidently, on the wrong thing.
+MIA: And for a gate, where agreement means "merge", false confidence is exactly the expensive failure. I'd rather have a dissenting open-weight voter that forces a human look than a unanimous trio that's wrong together.
+GEORGE: One more warning from the paper: a hidden subgroup of judges that fail together can lower the measured correlation while majority decisions actually get worse. So their recommendation is boring and correct: estimate judge accuracy and shared errors on a small trusted set before choosing how to aggregate. And to be fair, this paper measures preference judging, not code review. The transfer is plausible, not proven.
+MIA: And the self side? Same model checking its own output?
+GEORGE: Self-Correction Bench, by Tsui. Fourteen open-source non-reasoning models. The average self-correction blind spot is sixty-four point five percent. Hand the model an error in user-supplied text and it fixes it. Put the same error in its own output and it sails straight past.
+MIA: Which is why reviewing in the same session is close to useless.
+GEORGE: With two encouraging caveats. Appending the word "Wait" reduced the blind spot by eighty-nine point three percent on average. And reasoning models show a small or even negative blind spot.
+MIA: So the reasoning models are basically saying "wait" to themselves already.
+GEORGE: That's a plausible reading. But it's still the case for what Anthropic builds in: before the PR, a subagent reviews the diff in a fresh context. A fresh context removes the "this is mine" framing. A different model removes some of the shared tails. Ideally you get both.
+MIA: Right, so we have an imperfect, measurable, partly independent reviewer. Where does the human go?
+GEORGE: Anthropic's answer is risk tiers. Before the PR, Claude runs tests, build and linter, plus that fresh-context review. Repos are set to Quick, Standard or Deep. Findings are tagged Important, Nit or Pre-existing, and each must be fixed or resolved with a reason. A separate security review runs, and open findings from either one block the merge.
+MIA: And then the tier.
+GEORGE: Low risk is docs, copy, internal-only changes, and additive changes behind a feature flag. Those need no human approval once automated review and security checks are green. Medium needs one person. High needs two.
+MIA: Who decides the tier? Because if the authoring agent decides, that's your hole.
+GEORGE: A classifier sets it from the change, not the author. A second classifier checks whether a person is needed regardless of tier. Only trusted authors get the lighter paths. And CI workflow files and owner-listed sensitive paths always need a person.
+MIA: The CI files make total sense. That's exactly where an agent could quietly loosen its own checks.
+GEORGE: The gate can't be allowed to edit the gate. Then a few rules I find rather elegant. An agent's approval never counts as a person's. The person who prompted an agent-written PR is a required reviewer. And approval covers one specific commit, so new commits need re-approval.
+MIA: The commit binding is underrated. Otherwise you approve version one, the agent pushes three "small fixes", and your approval silently covers code you never saw.
+GEORGE: After that, the merge queue re-runs checks, and feature flags plus release channels limit the damage. So the mechanism is autonomy granted per change, based on blast radius, with reversibility counted as part of the gate.
+MIA: Gupta said basically the same thing in the interview: his answer to "would you auto-merge it" depends a lot on whether the diff touches billing.
+GEORGE: And Anthropic lists where humans stay essential: deciding what to build, risky code like billing, the auto-updater and CI workflows, architecture others will copy, reading evidence, and owning outcomes.
+MIA: What's missing?
+GEORGE: They say it themselves. There are no circuit breakers yet that tighten approval when revert or incident numbers rise.
+MIA: That's the obvious next step. The guardrail metric exists, it just isn't wired back into the gate. And users are running ahead anyway: Gupta says customers wired the reviewer into their coding agents, flag, fix, re-check, before Greptile shipped that as Grep Loop, and gave the bot merge permission before Greptile offered it.
+MIA: Which brings me back to my forty commits. Anthropic had the extreme version.
+GEORGE: One Claude Code PR went through more than fifty rounds overnight. And git blame showed about fifty-nine percent of what the reviewer kept flagging predated the PR.
+MIA: Same as mine. It was reviewing the neighbourhood, not the house.
+GEORGE: Their fixes: cap the loop at three rounds, then ask the author to reconsider the approach. After the first few passes, re-review only the diff. Flag the bug class rather than single lines. And never repeat a finding.
+MIA: The bug class one is clever. Otherwise you fix line forty, it flags line forty-two, same mistake, another round.
+GEORGE: And the results. Passing after one review-and-fix round went from sixty-five to seventy-eight percent. Needing five or more rounds dropped from eight point nine percent to one point five. Mean reviews to pass fell from two point zero eight to one point three two.
+MIA: So would a three-round cap plus diff-only re-review have stopped my night? Clearly. But what do you lose by capping?
+GEORGE: Less than you'd think. Pre-existing issues aren't lost, they're tagged as such and simply don't block. And the cap doesn't say "merge anyway", it says "rethink the approach". If you're on round four, the problem usually isn't the line, it's the design.
+MIA: So the cap is really an escalation trigger, not a give-up.
+GEORGE: Exactly. Then calibration, which I think is the most transferable part. Past bug-causing PRs, confirmed by experts, become an eval set that's scored daily. Any prompt, tool or model change to the reviewer is kept only if the score improves. And they run it on known-clean PRs to count false alarms, which fills precisely the gap Validation Bench has.
+MIA: And Greptile tracks reverts as a signal that "something went wrong here", feeding a codebase knowledge base they expose to coding agents over MCP. Same idea: reality is the label.
+MIA: Let me bring it into your world, Lucas. In research code, the bug that matters doesn't crash. It silently changes a coefficient. So what's the user contract for a replication script?
+GEORGE: Run it through Gupta's three tests. The contract is that the tables and numbers are what the stated method produces from the stated data. The future-risk test is reproducibility and maintainability. And intent is whatever the commit or the analysis plan says should change.
+MIA: Which means intent has to be written down. If the agent's commit says "refactor the merge step" and a coefficient moves, that violates stated intent. A reviewer can only catch that if the intent is actually there to read.
+GEORGE: And it's the same lesson as the logic-bug episode on the twenty-first. A wrong join, a dropped filter, ordinary logic with real consequences.
+MIA: So my tiers, by path, not by author. Docs, notebooks and new feature-flagged code can merge once checks are green. Anything touching data-cleaning code that feeds reported numbers, credentials, CI workflows, or the dot claude settings file needs a human.
+GEORGE: The settings file being the agent's own permissions. Same logic as the CI files.
+MIA: An agent that can edit its own permissions has no permissions.
+GEORGE: So, concretely, what would you do this week?
+MIA: One. Make the reviewer independent and measure it. Fresh context, so a subagent or a separate session. A different model family from the author where you can, or an open-weight model as a second voter. Then take ten to twenty of your own past commits that were later fixed or reverted. Git log is your free answer key. See what it catches.
+GEORGE: Two. Track precision, not just recall, because your agent will act on every comment. Log each finding as fixed, disputed, intentional or irrelevant, the way Anthropic does. And run it on a few known-clean changes to count false alarms.
+MIA: Three. Convergence rules in any review-fix loop, whether it's a Claude Code hook or CI. Three rounds maximum, then escalate to you. Diff-only re-review after the first pass. Pre-existing issues flagged separately and never blocking.
+GEORGE: Four. Write the risk-tier rule by path. An agent's approval never replaces yours, and your approval is tied to the commit hash.
+MIA: And if you fancy going further, the Validation Bench harness is open, Harbor plus containers, and you can add your own reviewer if you whitelist its API host.
+GEORGE: The short version: the reviewer is an eval, so treat it like one. Independent, measured, and never allowed to grade its own homework.
+MIA: That's it for today. Enjoy the ride, Lucas, and the rest of the holidays.
