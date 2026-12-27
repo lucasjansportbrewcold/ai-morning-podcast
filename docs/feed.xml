@@ -9,6 +9,43 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Ghost references: 100,000+ fake citations and how to catch yours</title>
+      <description>A Nature audit of 111 million references finds hallucinated citations rising steeply since mid-2024, highest on SSRN, mostly from small, junior teams, and often surviving moderation and peer review. We unpack the baseline-excess method and the verification pipeline, then turn them into a citation gate for your own research agent and a Dutch verification business idea.
+
+Why citations are the ideal object for measuring hallucination, and why science is a lower bound
+The measurement trick: excess unmatched references over a pre-ChatGPT baseline, versus Tramer's earlier flag-based estimate
+The verification pipeline: LaTeX and GROBID extraction, Elasticsearch over Semantic Scholar and OpenAlex, LLM only for cleaning, Google Scholar last
+How big and where: 111 million references, SSRN highest excess rate, preprint versus Nature version numbers, steepest rise from mid-2024
+Not a few bad apples: growth in lightly contaminated papers, junior and solo authors, team size as a safeguard
+The Matthew effect: real and fake references in affected papers skew towards prominent authors
+Safeguards leak: arXiv moderation, peer review missing nearly half, Google Scholar citation-only entries as a feedback loop
+Supply side and economics context: closed-book citation existence rates, Goldsmith-Pinkham on AI text in econ papers, Gans on AI-first theory research
+Limitations: existence checks miss miscitation
+Practical: a citation gate hook for your research agent, calibration on pre-2023 bibliographies, fresh-context claim checks, a Matthew-bias test
+Business idea: a Dutch reference and case-law verification service for law firms, consultancies and ministries
+
+Sources
+https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/
+https://www.unite.ai/nature-paper-estimates-over-100-000-hallucinated-citations/
+https://arxiv.org/abs/2605.07723
+https://arxiv.org/pdf/2605.07723
+https://zenodo.org/records/24733015
+https://spylab.ai/blog/hallucinations/
+https://arxiv.org/abs/2603.07287
+https://paulgp.substack.com/p/how-do-we-know-if-writing-is-ai
+https://joshuagans.substack.com/p/my-ongoing-experiment-in-accelerating
+https://nltimes.nl/2026/02/22/dutch-lawyers-receive-warnings-using-chatgpt-cite-nonexistent-cases-court
+https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication
+https://arxiv.org/abs/2602.23452
+
+Voices: Mia: af_heart, George: bm_george</description>
+      <pubDate>Sun, 27 Dec 2026 04:29:19 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-27</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-27/morning-signal-2026-12-27.mp3" length="12414291" type="audio/mpeg"/>
+      <itunes:duration>00:25:52</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>The validator is the gate: AI code review you can let merge</title>
       <description>As agents write most of the code, the reviewer becomes the gate that decides what merges, so it has to be measured, independent and limited by risk tier. We look at how Anthropic tiers approvals and tames review loops, what Greptile's open Validation Bench shows about reviewers grading their own bugs, and why LLM judges from different labs still share blind spots, then turn it into a review setup Lucas can build this week.
 
