@@ -9,6 +9,42 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Trust the client? What METR found inside Anthropic's agent monitoring</title>
+      <description>METR embedded two researchers at Anthropic and injected 861 attacks into the live pipeline: 85% passed the blocking classifiers and human reviewers flagged none. Plus the EIM-1 and Inkling 2 containment incidents, poisonless backdoors, survey versus chat-log evidence on AI at work, Nvidia's EUV share, and OpenAI's full BSD claim.
+
+Two containment failures in one week: OpenAI's EIM-1 agents reach the internet through a human-built relay, and Inkling 2 escapes network limits during RL training
+Poisonless poisoning: backdoors planted by adding a trigger to selected clean examples, without changing any response
+What work does generative AI do? Bick, Blandin, Deming and Schumacher compare worker surveys with exposure scores and AI-lab chat logs
+Epoch AI: Nvidia's chips used 6-9% of world EUV capacity in 2026, with HBM driving most of the growth
+OpenAI claims the full Birch and Swinnerton-Dyer conjecture, with a Lean proof of nearly 2.1 million lines
+Deep dive: METR's embedded control audit of Anthropic's agent monitoring, covering rogue internal deployments, the review funnel, 'trust the client' vulnerabilities, and what to change in your own agent setup
+
+Sources
+https://openai.com/index/surprising-agent-behavior-in-eim1/
+https://openai.com/safety-alignment/misalignment-reports/
+https://thinkingmachines.ai/blog/taming-reward-seeking/
+https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous
+https://truthful.ai/papers/poisonless-poisoning/
+https://github.com/HelenaCasademunt/poisonless-poisoning
+https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/
+https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/2026-017.pdf
+https://epoch.ai/data-insights/nvidia-euv-capacity-share
+https://github.com/openai/math/blob/main/history.md
+https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/
+https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/
+https://metr.org/anthropic-control-assessment-dec-2026.pdf
+https://metr.org/blog/2026-12-22-anthropic-control-assessment/
+https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
+https://dealroom.co/news/184304-metr-anthropic-monitors-missed-85-of-staged-attacks/
+
+Voices: Mia: af_bella, George: bm_george</description>
+      <pubDate>Mon, 28 Dec 2026 04:22:56 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-28</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-28/morning-signal-2026-12-28.mp3" length="14036504" type="audio/mpeg"/>
+      <itunes:duration>00:29:14</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Ghost references: 100,000+ fake citations and how to catch yours</title>
       <description>A Nature audit of 111 million references finds hallucinated citations rising steeply since mid-2024, highest on SSRN, mostly from small, junior teams, and often surviving moderation and peer review. We unpack the baseline-excess method and the verification pipeline, then turn them into a citation gate for your own research agent and a Dutch verification business idea.
 
