@@ -1,0 +1,13 @@
+{
+  "title": "Holm everywhere: how AI agents are rewriting research methods",
+  "summary": "A study of 1.4 million preprints and half a million peer reviews shows AI agents spreading their favourite statistical methods through papers and reviews, improving some practices while turning preregistration into a ritual. Plus the hidden Umber Finch check in Claude Desktop, a benchmark on what vague prompts cost coding agents, who carries the liability when an agent acts for you, and why AI permitting hasn't made permits any faster.",
+  "shownotes": "Umber Finch: a hidden, remotely unlockable device check in Claude Desktop, now removed, and why you should sandbox the client as well as the agent.\nSenior SWE-bench: terse briefs expose a correctness and taste gap in coding agents; design hints beat extra reasoning effort.\nAI Agents Are Not Agents: who carries liability when the provider steers the agent that acts for you.\nTabarrok: AI permitting software has not made permits faster, a weak-link problem.\nDeep dive: machine culture in science. How coding agents standardise statistical methods, amplify them through peer review, and hollow out preregistration, plus what to do about it.\n\nSources\nhttps://github.com/LayoutXML/Umber-Finch-check\nhttps://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/\nhttps://news.ycombinator.com/item?id=51093851\nhttps://arxiv.org/abs/2612.35119\nhttps://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/\nhttps://arxiv.org/html/2612.11930\nhttps://marginalrevolution.com/marginalrevolution/2026/12/why-ai-permitting-isnt-speeding-up-construction-yet.html\nhttps://arxiv.org/pdf/2612.31175\nhttps://arxiv.org/abs/2606.11456\nhttps://arxiv.org/abs/2612.13140\nhttps://arxiv.org/abs/2611.23174\nhttps://www.anthropic.com/research/how-researchers-use-claude\n\nVoices: Mia: af_sarah, George: bm_george",
+  "date": "2026-12-29",
+  "guid": "morning-signal-2026-12-29",
+  "published": "2026-12-29T04:17:44+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-29/morning-signal-2026-12-29.mp3",
+  "audio_bytes": 12128400,
+  "duration_seconds": 1515.938,
+  "deep_dive": "Machine culture in science. How AI agents are quietly standardising statistical methods, and hollowing out preregistration",
+  "voices": "Mia: af_sarah, George: bm_george"
+}

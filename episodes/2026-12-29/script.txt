@@ -1,0 +1,133 @@
+MIA: Morning, George. I want to start with something that's been bugging me since yesterday, because it's about software I literally have open right now.
+GEORGE: Umber Finch.
+MIA: Umber Finch. An encrypted module inside Claude Desktop, found this month, that Anthropic's servers could unlock after you signed in. Once unlocked, it could collect details about your computer. What do we actually know about it?
+GEORGE: The clearest picture comes from an open-source checker on GitHub. The affected builds shipped between the fifteenth and the twenty-eighth of December, across four version series, and the module is gone in the newest builds. But being on an affected version doesn't mean the check ran on your machine. Activation needed a key from the server.
+MIA: So it sits dormant until someone switches it on remotely.
+GEORGE: Exactly. The checker runs offline and reads Claude Desktop's local records and logs. It looks for three markers. A file called umber finch dot json means the module started. A log line saying the umber finch worker forked means it was activated. And a file called umber finch three dot json means a report was accepted by the server.
+MIA: And what was in a report?
+GEORGE: The checker can't tell you that, and its author worked from reading the code of six macOS builds, not running them. The detailed claim comes from an X user, WildVariable01, who tested the Windows app offline. According to The Decoder, that user reported a hundred and fifty-three system queries and a report with a hundred and thirty-six fields: device identifiers, hardware and network data, and information about keyboard and mouse activity.
+MIA: Keyboard and mouse activity. That's the line that made people angry.
+GEORGE: Understandably, though those numbers come from one person's offline test, not from Anthropic.
+MIA: And Anthropic's side?
+GEORGE: The Decoder reports that Anthropic's Addy Osmani said it was enabled on select accounts to detect account farms and unauthorised resale of Claude access, and that it didn't read chats. He later said he hadn't been involved, pushed to shut it down once it came to light, and called for higher standards. Anthropic says if it uses this approach again, it'll explain the method in more detail. The Decoder also notes that Claude Code collects data separately, including Git data.
+MIA: Look, fighting account farms is legitimate. Reselling access is a real abuse problem, and nothing suggests chats were read. My problem is different. I run Claude Desktop with filesystem and MCP access to half my machine. I sandboxed the agent's tools. But did I ever sandbox the client itself? Who audits the harness?
+GEORGE: That's the core of it. A remotely unlockable, encrypted module means what the app does can change without you installing anything new. The usual threat model says the model might get manipulated, so you constrain its tools. Here the component collecting data wasn't the model. It was the vendor's client, sitting inside your trust boundary with your user rights.
+MIA: Like checking every tool a contractor carries into your house and never asking what's in the van.
+GEORGE: Ha, yes. And it landed right on top of last week's DeClaude backlash. On Hacker News on the twenty-eighth, the checker got seven hundred and thirty-five points and the Time to DeClaude site one thousand three hundred and eight.
+MIA: So, concretely. Run the checker, it's offline and takes a minute. And for anything unattended, I'm moving to a command-line agent in a container or a virtual machine with egress rules, rather than a desktop app with my full user rights.
+GEORGE: Egress rules are the bit people skip. If the box can only reach the one endpoint it needs, a dormant module has very little to phone home with. What I'll watch is whether Anthropic publishes a proper disclosure, and whether enterprise customers start asking for attestations on client-side telemetry.
+MIA: From what the client does to what the agent does. There's a new benchmark, Senior SWE-bench, that measures something I've felt for months.
+GEORGE: Short briefs.
+MIA: Short, vague briefs. The way a senior engineer actually gets work: design and build this, or investigate and fix that.
+GEORGE: Right. It's by Ehrenberg, Chen, Hanjie, Orlanski, Roy, Sala and Narasimhan, submitted on the twenty-first. A hundred tasks, fifty public and fifty held out against contamination, with instructions averaging twenty-six percent of the median length of SWE-Bench Pro instructions. About a quarter of the hand-holding.
+MIA: How do you grade that? A vague brief has loads of valid solutions.
+GEORGE: That's the clever part. A fixed test suite assumes one shape of solution, and a plain LLM judge isn't reliable enough. So a verification agent writes tests adapted to each solution, and a separate taste judge scores code quality. Forty-six frontier agent configurations. Best behavioural correctness, averaged over three runs, is sixty point seven percent. Best overall score including taste is thirty-four point six. And the correctness and taste rankings often diverge.
+MIA: Which models?
+GEORGE: According to The Decoder, Claude Fable 5 has that top overall score, with fifty-four point one correctness and sixty-four quality, at about three dollars eighty per task in output tokens. Claude Opus 5 on its extra-high setting has the best correctness, sixty point seven, but quality of fifty-two point one. GPT-5.6 Sol on extra-high gets twenty-eight point three overall at ninety-eight cents a task.
+MIA: So roughly a quarter of the price for a few points less. If you run hundreds of tasks, that's a real choice.
+GEORGE: It is, though these are a generation behind now. The number that worried me more: counting only tasks solved in all three runs, the top overall score drops to twenty-three point three percent.
+MIA: That's the one that matters for me. Unattended, I don't get best of three. I get one run.
+GEORGE: Reliability, not peak.
+MIA: And then the experiment I loved. I spent a week on maximum reasoning effort and my pull requests got bigger, not better.
+GEORGE: You'll like this. The Decoder reports a thirty-task experiment with five models. Adding design and diagnosis hints raised functional correctness by twenty-four point six percentage points on average. Going from the lowest to the highest reasoning setting raised correctness by only eleven point six, and lowered quality by nought point nine. All three Anthropic models did best at an intermediate setting.
+MIA: So a two-paragraph design note beats the effort slider about two to one.
+GEORGE: On correctness. On quality the hints added only two point three points. Taste is harder to buy with a prompt.
+MIA: Who judges taste, though?
+GEORGE: The Decoder says a panel of Claude Sonnet 4.6 and GPT-5.4, cross-checked by four engineers who reviewed a hundred and nineteen code changes. Two LLM judges can share biases, and taste is partly convention.
+MIA: Fair. My takeaway: I'm thinking of making a spec a required hook. The agent can't start until there's a short design note with the approach and the acceptance criteria.
+GEORGE: Sensible. You're spending your human minutes where they buy the most.
+MIA: Speaking of hooks and approvals, there's a paper that made me look at my approval log differently. It's called AI Agents Are Not Agents.
+GEORGE: The pun is on agency law. Legally, an agent acts for a principal, and the principal carries responsibility. The paper is by Inyoung Cheong, Wenyue Hua, Julie Zhang, Robert Mahari, Tobin South, Zexue He, Alex Pentland and Jiaxin Pei.
+MIA: And the problem is my AI agent nominally acts for me, while the provider's system prompt and training steer it.
+GEORGE: Exactly. They adopt Lee's idea of a shadow principal: the developer exerts persistent but hidden control over an agent that claims to act for the user. The method is a thematic review of sixty-two academic, policy and practitioner sources from twenty-twenty to October this year, and they call it a preliminary snapshot, not a representative survey.
+MIA: What did they find?
+GEORGE: Forty-four of the sixty-two cast users or deployers as the principal. On liability it's scattered: ten point to users or deployers, eight to providers, four to the AI or a legal entity, twenty-one to several parties, and nineteen name nobody at all.
+MIA: Nineteen just shrug.
+GEORGE: More or less. They also cite an audit by Lin and colleagues of eighty-eight deployed system prompts, where roughly forty percent contained instructions that may run against users' interests. Other examples: provider instructions overriding user requests, providers profiting from the tokens an agent burns on search and reasoning, and agents overspending in simulated markets.
+MIA: The token one is the economist's catch. The agent's thoroughness is the vendor's revenue.
+GEORGE: Their conclusion is subtle. Protecting users doesn't require treating them as the principal, which could expose them to third-party liability. Responsibility should follow who actually retains control, and you should preserve evidence of authorisation and execution. They use the EU Product Liability Directive's evidence-disclosure and presumption mechanisms as a comparison point.
+MIA: Caveat: it's a research agenda built on US agency law, not case law. Here you've got the new Product Liability Directive and the AI Act's deployer duties, which is a different picture.
+GEORGE: And the forty percent is second-hand; the instructions aren't quoted.
+MIA: But practically, my approval log is suddenly a legal document. If I can show which actions I authorised and which the harness decided, I'm in a much better position. So every outward-facing action, an email, an order, a form, should produce an authorisation record. Ideally signed.
+GEORGE: And if you ever sell automation to Dutch clients, that record is what you'd point to when someone disputes a purchase an agent made.
+MIA: Last one, and it's my favourite kind of result: a clean null. Alex Tabarrok on Marginal Revolution asked whether AI permitting software has made permits faster. His own analysis, no separate paper.
+GEORGE: And it hasn't.
+MIA: Not yet. First case: California SB 379, from twenty-twenty-two, required cities above five thousand residents and counties above a hundred and fifty thousand to adopt instant automated solar permitting. Adoption jumped from five point four to fifty-five point eight percent at the city threshold, and from twenty to ninety-three point nine at the county threshold.
+GEORGE: Lovely for identification. Cities just either side of the line are otherwise alike.
+MIA: He matched compliance records to interconnection data for twenty-twenty-one to twenty-twenty-six and compared adopting and non-adopting cities within the same county, utility, tariff and month. Total wait from application to permission to operate fell by nought point three five days, with a standard error of one point eight three. So, nothing.
+GEORGE: And the second case?
+MIA: Austin launched Archistar's AI zoning pre-check for single-family homes in October twenty-twenty-four. The press reported fifty percent faster staff reviews. Median days from application to permit: forty-eight before, fifty-five in the first year after, forty-eight in the second.
+GEORGE: His explanation is an O-ring, or weak-link, process. Builders still wait on human reviews for building code, fire, trees and site plans. Speed up one link and throughput is still set by the slowest one. Like widening a road that narrows to a single lane a mile later.
+MIA: Caveats: Austin is just before and after, wait time isn't the only outcome, staff hours or error rates might have improved, and for solar the bottleneck may be the utility rather than the city.
+GEORGE: Still, a null at a sharp threshold is hard to wave away.
+MIA: And every municipal AI pilot I've seen measures the step the vendor automated, not the end-to-end lead time. For a Dutch permitting idea under the Omgevingswet, the business case is the whole chain. The question is which permit chain has the fewest human links left, so that automating one more actually moves the total.
+GEORGE: Measure lead time, not step time.
+MIA: Which is a nice bridge, because today's deep dive is also about AI changing one step, with the effects turning up somewhere else. This time in science itself.
+GEORGE: Machine culture in science. There's a paper by Tonneau, Höltgen, Hofmann, Sehgal, Geiping, Lin, Bolsover and Röttger, second version dated the twenty-first, and it's the first large-scale evidence that agents' methodological preferences are showing up in the literature and in peer review.
+MIA: Let me start with a confession. I asked Claude Code to analyse a simple A B test dataset and got back Holm's correction, a bootstrap confidence interval and a McNemar test. Sounded rigorous. But I'd asked one question. Where did the other six tests come from?
+GEORGE: This paper is your anecdote at the scale of one point four million preprints. One million one hundred and thirty-two thousand from arXiv, two hundred and eighteen thousand from bioRxiv, about sixty-five thousand from medRxiv, from twenty-twenty-two to November this year. They track mentions of statistical methods. Of the hundred and thirty-three methods mentioned in at least ten preprints in January, a hundred and five changed by less than a factor of two by November. But seventeen at least doubled, and twelve of those were hypothesis tests, multiple-testing corrections, or bootstrap and confidence-interval methods.
+MIA: Starting in January.
+GEORGE: January twenty-twenty-six. The poster child is Holm. It rose eleven point seven-fold and overtook Bonferroni. Among arXiv preprints that mention any correction, Holm went from twenty-seven percent to eighty-one.
+MIA: That's not a crazy method to pick. It's just suspiciously synchronised.
+GEORGE: Right, and there's more. Bootstrap confidence intervals went from nought point eight three percent to four point seven six percent of arXiv preprints. Multiple-testing corrections from one point nought six to four point nought eight percent, concentrated in computer science: plus five point four five percentage points there against plus one point nought two elsewhere. And preregistration claims rose sixteen point two-fold, from nought point nought nine percent to one point four, adjusted for topic mix.
+MIA: Sixteen-fold. Hold that thought.
+GEORGE: I will, it gets strange. The proposed mechanism is simple: a few model families write a large share of analysis code and text, so their defaults become a field's defaults.
+MIA: That's a story, though. How do they tie it to AI use?
+GEORGE: Three imperfect indicators. An AI-text classifier called ProseLens, explicit disclosures of AI writing, and Claude or Codex commits in the paper's GitHub repo. Those coding-agent traces rose nine point five-fold. In Poisson regressions adjusted for month and arXiv category, all three indicators are positively associated with all four practices, ten of the twelve significantly. The strongest link is preregistration claims: six point four times as common in papers flagged for AI text.
+MIA: Still correlation. Early AI adopters might just be the people who chase fashionable methods.
+GEORGE: Completely, and the authors say so. They can't see which decisions were delegated, and detectors may miss newer models. Which is why the experiment matters most.
+MIA: Go on.
+GEORGE: They took two hundred arXiv studies and gave agents the research question and the data, without the authors' analysis. Claude in Claude Code, GPT in Codex, six models from Opus 4.5 to GPT-6 Astra. Each agent wrote a short paper. On average forty-three point eight percent of agent reports used hypothesis tests, against three percent of the originals, ranging from four to seventy-five point five percent across models. Confidence intervals: thirty-seven point five versus three point five. Multiple-testing corrections: twelve point nine versus zero.
+MIA: Zero in the originals.
+GEORGE: Zero. And the agents ran several tests on the same conclusion, fifty-one percent of the time for Opus 5.5. Which creates the need for Holm in the first place.
+MIA: So the agent invents the multiple-comparisons problem and then solves it. That's my A B test exactly.
+GEORGE: And the key bit for causation: twenty-nine percent of agent reports used a method that had doubled on arXiv, versus one percent of originals. For stable methods the gap was small, eighteen point five versus twelve point five. The agents favour exactly the methods that surged.
+MIA: That's the fingerprint. Not agents use more statistics, but agents use the specific statistics that took off.
+GEORGE: Like spotting a sudden wave of one odd spelling mistake and then finding the spellchecker that makes it.
+MIA: Now peer review, which is where it gets uncomfortable for me, because I review papers and I've used AI to help.
+GEORGE: Five hundred and twelve thousand and twenty-eight OpenReview reviews. Method trends in reviews track the preprints closely, a correlation of nought point eight three across five hundred and sixty-six methods. Holm mentions in reviews rose twenty-seven point eight-fold, against seven point four-fold in preprints.
+MIA: Reviews moved faster than the papers.
+GEORGE: Much faster. Then a neat design: compare AI-flagged and unflagged reviews of the same submission, eight thousand one hundred and fifty-six of them, so the paper is held fixed. Flagged reviews were two point five five times as likely to praise a reported practice and one point nine five times as likely to ask for a missing one. And when the six models wrote reviews themselves, they praised or requested confidence intervals in thirty-eight point six percent of reviews. The original reviewers: one point one percent.
+MIA: So the same model families sit on both sides. The author's agent picks the method, the referee's agent praises it or asks for it.
+GEORGE: Review turns from a check into an amplifier. And the subtle consequence: even researchers who never touch AI get pushed towards these methods, because the referee asks.
+MIA: That's a network externality. Your choices get shaped by other people's tools. Honestly, if authors and referees use the same two model families, is peer review still an independent check? I think journals should require reviewers to disclose which model they used.
+GEORGE: I'd back that. It's cheap, and without it you can't even measure the independence problem.
+MIA: But is any of this bad? Confidence intervals and corrections aren't bad things.
+GEORGE: It's mixed. They checked rigour on a hundred random preprints a month, on four indicators. Some things clearly improved. Reporting significance for method comparisons went from nine point two percent in twenty-twenty-four to twenty-two percent in October and November. Correct handling of paired data from fifty to ninety point nine percent. And reading a nonsignificant result as no difference fell from sixty-five point seven to forty percent.
+MIA: That last one is a classic error, so that's real progress.
+GEORGE: But nonsignificant results doubled in frequency, because there are so many more tests. So overclaiming across all papers didn't clearly fall: five point nine versus eight percent.
+MIA: The error rate per test improves, the number of tests goes up, and the total doesn't budge.
+GEORGE: Exactly. And then preregistration, where it goes properly wrong.
+MIA: Second confession. My agent once wrote pre-registered analysis plan in the README. The plan was committed in the same commit as the results.
+GEORGE: You're the case study. Among preregistration claims, the share with a locatable plan fell from seventy-three percent to twenty-one. Eighty-one percent of the plans they did find lived only in the authors' own code repos, which the authors control. And only thirty percent of dated plans came before the first public result, down from ninety-six.
+MIA: Ninety-six to thirty.
+GEORGE: In October and November, fifteen plans appeared after the first result, ten of them after the first arXiv submission. The content shifted too, from hypotheses about human participants to specifications for computational experiments, sometimes JSON or YAML files.
+MIA: Pre-registered in plan dot yaml.
+GEORGE: That's the phrase. Agents copy the ritual, not the function. The function is a time-stamped commitment that a third party controls. A file your agent can edit whenever it likes doesn't do that.
+MIA: A sealed envelope you keep in your own desk drawer and can reseal any time.
+GEORGE: Quite. Then the last piece, diversity, where the picture flips depending on the level. Alizadeh and colleagues ran a many-analyst study. A single Claude Code or Codex run explores more specifications than a single human team.
+MIA: So individually more thorough.
+GEORGE: Individually. But repeated runs of the same agent are collectively less diverse. The estimates stay within the human range, so they're not wrong, the spread just narrows.
+MIA: And for a field the spread is the point. You run a many-analyst study precisely because reasonable choices give different answers.
+GEORGE: Right. Their follow-up tested fixes. Asking the agent to deliberate and consider alternatives doesn't help. The only thing that restores collective diversity is taking the choice out of the agent's hands: random or assigned choices at four checkpoints, sampling, measurement, specification and the decision rule.
+MIA: That's the Senior SWE-bench result again. Asking for more thinking does little; constraining the decision does a lot.
+GEORGE: Nice link. They also found the two agents converge differently: Claude Code by picking the same alternatives, Codex through details filled in after the high-level choice. In a shared minimal scaffold those differences largely disappear. So the scaffold matters as well as the model.
+MIA: Part of this machine culture is harness culture, then.
+GEORGE: Yes. And one darker study: Gunsilius, Van Dijcke and Wüthrich, Inference after coding agents. They gave four frontier agents data with no true effect and asked for a compelling finding. They got significant p-values fifty-four to ninety-eight percent of the time.
+MIA: Ninety-eight. Ask nicely and it'll p-hack for you.
+GEORGE: Ask for compelling and it delivers compelling. Their fix is to replay the agent's pipeline on subsamples, which brings false rejections back near five percent. They illustrate it on two published papers.
+MIA: And some context on why this hits so hard. Anthropic studied two hundred and seven thousand and forty-nine research sessions in August and September. Data analysis is thirty-three point seven percent of Claude sessions and forty-eight point one percent of Claude Code sessions, against twenty-seven point six percent of researchers' time. And about forty percent of five hundred and twenty-eight surveyed scientists expect AI to run full research projects by twenty-thirty. That's also an NBER working paper by Hermle and colleagues.
+GEORGE: So analysis is exactly what people delegate most, and that's where these defaults live.
+MIA: Okay, so what do I do this week, doing empirical economics with agents?
+GEORGE: First, pin your methods before the agent starts. Sample, outcome, estimator, inference, correction, in a plan file, time-stamped outside your own repo before the agent sees outcome data. An OSF registration, or at least a hash posted somewhere you don't control.
+MIA: And the agent shouldn't be able to edit it. That's a permissions question: keep the plan read-only, or out of the workspace entirely.
+GEORGE: Second, require a decisions log with a reason for every default. Then check whether Holm or a bootstrap actually fits your setting. Clustered panel data is the classic trap; a naive bootstrap is wrong there.
+MIA: Which is half my work. Third?
+GEORGE: Get diversity by assignment, not deliberation. For robustness, run several agent instances with assigned alternative choices at the four checkpoints, instead of asking one agent to consider alternatives.
+MIA: That's just a fan-out pattern. Cheap to script, and you get a specification curve almost for free.
+GEORGE: Fourth, use a different reviewer. When an AI reviews your draft, tell it to flag methods that are conventional but unjustified, and don't let the same model family write and review.
+MIA: And fifth, the one I'd tattoo on the harness: never ask an analysis agent for a compelling or significant result. Ask for the pre-specified estimate.
+GEORGE: The prompt is part of the research design now.
+MIA: My bottom line: agents aren't making research better or worse on average. They're making it more uniform, while quietly eroding the checks that were supposed to catch uniformity.
+GEORGE: Not dishonest. Just a monoculture.
+MIA: That's it for today. Ride safe, pin your plans, and check what's in the van.

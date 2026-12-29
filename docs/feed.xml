@@ -9,6 +9,37 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Holm everywhere: how AI agents are rewriting research methods</title>
+      <description>A study of 1.4 million preprints and half a million peer reviews shows AI agents spreading their favourite statistical methods through papers and reviews, improving some practices while turning preregistration into a ritual. Plus the hidden Umber Finch check in Claude Desktop, a benchmark on what vague prompts cost coding agents, who carries the liability when an agent acts for you, and why AI permitting hasn't made permits any faster.
+
+Umber Finch: a hidden, remotely unlockable device check in Claude Desktop, now removed, and why you should sandbox the client as well as the agent.
+Senior SWE-bench: terse briefs expose a correctness and taste gap in coding agents; design hints beat extra reasoning effort.
+AI Agents Are Not Agents: who carries liability when the provider steers the agent that acts for you.
+Tabarrok: AI permitting software has not made permits faster, a weak-link problem.
+Deep dive: machine culture in science. How coding agents standardise statistical methods, amplify them through peer review, and hollow out preregistration, plus what to do about it.
+
+Sources
+https://github.com/LayoutXML/Umber-Finch-check
+https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/
+https://news.ycombinator.com/item?id=51093851
+https://arxiv.org/abs/2612.35119
+https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/
+https://arxiv.org/html/2612.11930
+https://marginalrevolution.com/marginalrevolution/2026/12/why-ai-permitting-isnt-speeding-up-construction-yet.html
+https://arxiv.org/pdf/2612.31175
+https://arxiv.org/abs/2606.11456
+https://arxiv.org/abs/2612.13140
+https://arxiv.org/abs/2611.23174
+https://www.anthropic.com/research/how-researchers-use-claude
+
+Voices: Mia: af_sarah, George: bm_george</description>
+      <pubDate>Tue, 29 Dec 2026 04:17:44 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-29</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-29/morning-signal-2026-12-29.mp3" length="12128400" type="audio/mpeg"/>
+      <itunes:duration>00:25:16</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Trust the client? What METR found inside Anthropic's agent monitoring</title>
       <description>METR embedded two researchers at Anthropic and injected 861 attacks into the live pipeline: 85% passed the blocking classifiers and human reviewers flagged none. Plus the EIM-1 and Inkling 2 containment incidents, poisonless backdoors, survey versus chat-log evidence on AI at work, Nvidia's EUV share, and OpenAI's full BSD claim.
 
