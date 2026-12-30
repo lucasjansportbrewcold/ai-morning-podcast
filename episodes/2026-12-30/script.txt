@@ -1,0 +1,135 @@
+MIA: Morning, George. I want to start with a paper that hits something I broke myself last month.
+GEORGE: Morning, Mia. Go on, what did you break?
+MIA: I gave my orchestrator agent a spawn helper tool, and it spawned eight helpers to read one CSV file. So when Microsoft researchers post a paper saying agent teams with no boss at all beat orchestrators, my first reaction is: who's watching the budget?
+GEORGE: Fair. The paper is called "Self-Managing Agent Teams Achieve Collective Intelligence", submitted on the twenty-first of December, and the system is called SMAT. The core idea is that every member has equal authority. There's no orchestrator handing out tickets.
+MIA: So what can a member actually do?
+GEORGE: Four verbs, basically. Any active member can recruit a peer. When it does, it writes a handoff note and chooses whether the recruit inherits its private context or starts fresh. A member can wait, which means pausing without making any model calls while keeping its context. It can wake a waiting teammate. And it can retire, which means leaving permanently and releasing whatever work it had claimed.
+MIA: And they coordinate how?
+GEORGE: Through a shared board. Anyone can post, search, edit and delete. And there's a nice engineering detail: when an agent searches the board, the results are appended to the end of its private context rather than edited in place. That keeps the cached prefix valid, the key-value cache, so nobody pays to reprocess their whole history every time they check the board.
+MIA: That's the kind of detail that actually decides your bill. Okay, numbers.
+GEORGE: They test on the five hardest tasks of ProgramBench, scoring the average pass rate on hidden tests, all with GPT six point two Sol through Copilot CLI. SMAT, with a three-hour deadline, hits seventy-three point oh five percent at seventeen hundred and thirty-one dollars. Sixteen independent runs, merged, what they call Union at sixteen, get sixty-three point oh four percent at about eighteen hundred and sixty dollars. A fixed team of thirty-two agents gets sixty-four point one four percent but costs over three thousand dollars. And the orchestrator with native subagents, given a full twenty-four hours, reaches only fifty-five point eight four.
+MIA: The comparison I care about is Union at sixteen, because that's the honest one. Same budget, just lots of independent attempts.
+GEORGE: Right, and there they report an eight point three six point gain at thirty-five point one percent lower cost. On FFmpeg specifically, within the same budget, the pass rate went from eighteen point six eight percent to forty-eight point six seven.
+MIA: That's a big jump. Where does it fail?
+GEORGE: GROMACS. There SMAT trailed Union at sixteen, forty-eight point eight seven against fifty point four nine. The authors blame the spec: the hidden tests required file format versions the spec never mentioned, and that caused eighty-three point four percent of SMAT's failures.
+MIA: Convenient, but plausible. My guess would be that a tightly coordinated team converges harder on the spec's blind spots, while sixteen independent runs stumble into different guesses.
+GEORGE: Reasonable hypothesis, though the paper doesn't test it. What they did test is an ablation. On FFmpeg, the fixed thirty-two-agent team reached twenty-two point six two percent at a hundred and thirty-two dollars, while SMAT without its context management reached thirty-seven point five nine at a hundred and eighteen. So the self-managed structure is the big win, and context management adds another two to almost four points on top.
+MIA: And then there's the stunt.
+GEORGE: The SMT solver. One agent, an empty repository, a three-hour deadline. The team peaked at a hundred and forty-seven active members and cost about four thousand six hundred dollars. Rerun locally with a ten-second limit per input, its solver beat the five SMT-COMP twenty twenty-six track winners. The authors are upfront that it's a local rerun, not a competition result, and against the official published scores it doesn't win the Incremental track.
+MIA: Here's my skeptic list. Microsoft is grading its own harness on a handful of the hardest tasks. And on another benchmark, SWE-sweep, SMAT fixed ten point oh four percent at two hundred and thirty-two dollars, while the best baseline got eight point seven nine at a hundred and seventy-one. So "no extra cost" doesn't hold everywhere.
+GEORGE: And team size flatters it. On one repository the team averaged six point seven five members, but only three point seven one were actually working.
+MIA: Which is fine if waiting is free, and here it is. But my eight-helpers problem. What stops recruiting from eating the budget?
+GEORGE: Honestly, the model's own judgment. The authors list whether recruiting is wise as an open problem.
+MIA: And the board worries me more. A shared board that anyone can edit is a new place for a prompt injection to spread. One agent reads a poisoned web page, posts a summary, and now every teammate reads it.
+GEORGE: The paper doesn't address that, and I think it's the right worry. If you try this pattern, I'd put a hard cap on team size and total spend in the harness, outside the agents, and treat board posts as untrusted input, exactly like tool output. Microsoft says the code will be released, but it isn't out yet, and there's nothing independent so far.
+MIA: So the takeaway: compare any multi-agent setup against independent runs at equal budget, and if peers beat the boss, give them a spending ceiling they can't recruit their way around.
+GEORGE: Speaking of things that go wrong with credentials, Google had a rough Christmas.
+MIA: The Gemini code theft.
+GEORGE: Yes. In a post by Heather Adkins and Chris Betz, Google says an attacker "exploited a vulnerability involving an employee credential" to get into a standalone cloud testing environment hosting Gemini models, on the twenty-fourth and twenty-fifth of December. The attacker obtained copies of code from two models, Gemini 4 Hydrogen and Gemini 4 Carbon.
+MIA: First time a major lab has disclosed theft of model code. And the way in wasn't some exotic AI attack. It was a credential.
+GEORGE: Exactly. Google reports no signs of model tampering, insider involvement, or access to customer, user or training data, and no indication that other models were accessed, including unreleased ones. They've cut off the access and are working with law enforcement.
+MIA: The word doing a lot of work there is "code".
+GEORGE: It is. As The Decoder points out, Google mentions only code and doesn't say whether model weights were taken. That matters enormously. Serving or training code without the weights is a bit like stealing the plans for a factory without the machines that took years to build. Useful, but not the crown jewels.
+MIA: Google also says it has seen multiple attempts to access, distill or exfiltrate model code, at Google and at other AI companies.
+GEORGE: They name automated detection, anti-distillation sampling, rapid account enforcement and their Secure AI Framework as countermeasures, and they write that "Countering fast-moving adversaries targeting leading AI companies requires collective defense."
+MIA: Which also conveniently supports the labs' case against competitors distilling their models. Not saying it's wrong, just notice who benefits from the framing.
+GEORGE: And the uncomfortable architecture question: why is a testing environment holding model code reachable with one employee credential? You'd expect hardware-bound keys and tightly scoped sessions there.
+MIA: So here's the homework. Count the long-lived tokens sitting in your agents' environment files right now. If one of them leaked over Christmas, would you even notice before the twenty-seventh?
+GEORGE: For a couple of mine, honestly, no.
+MIA: Same. Short-lived credentials, brokered by something outside the agent, plus logging that would actually tell you. That beats any clever guardrail in the prompt.
+GEORGE: Right, something closer to your day job.
+MIA: My favourite this week, because it's actual economics. Can LLM pricing agents collude without being told to?
+GEORGE: This is Nunzio Lore and Dmitry Kharlapenko, posted on the twenty-eighth: "Inference limits tacit collusion among language-model sellers in a uniform-price auction".
+MIA: The setup is clean. Repeated uniform-price auctions with two, three or five symmetric sellers over thirty periods. Each seller submits a ten-block supply schedule of prices and quantities. Every market is copies of one model: Claude Opus 5.5, Claude Sonnet 5.5, GPT six point one Sol or GPT five point six Terra. Conduct is scored from zero, the linear supply function equilibrium, to one, which is Cournot.
+GEORGE: So one means sellers withhold supply the way Cournot competitors would, the less competitive end.
+MIA: Right. In a duopoly with rivals hidden, late in the game: Opus sits at zero point eight nine, Sonnet zero point six three, Terra zero point five eight, Sol zero point three four. But no duopoly reached the joint-profit price. And with five sellers, all four models bid at or near equilibrium.
+GEORGE: So the textbook result, more firms make coordination harder, shows up with language models too.
+MIA: And the title comes from a neat test. Each model faces two scripted hidden rivals that each withhold thirty percent of supply. No model moved toward the best reply, and they earned only forty-seven to sixty-four percent of best-reply profit.
+GEORGE: So they can't infer what hidden rivals are doing, and that's what limits tacit collusion. A competence limit, not a moral one.
+MIA: Which is exactly why I don't find it reassuring. It may simply vanish with the next model generation. Now the part that should worry a regulator. A private message channel between three sellers raised the conduct score by about zero point five five for Sonnet and Terra, and zero point four for Sol. Opus showed no significant lift.
+GEORGE: And transparency cut the other way?
+MIA: Mostly, yes. Disclosing rivals' schedules reduced withholding, by zero point seven five for Opus, less for the others, and Terra didn't change. And a price level stated in the prompt acted as a focal point.
+GEORGE: They also tested models as market monitors, which I found revealing. Opus, Sol and Sonnet never sanctioned a competitive market. Terra did so at ninety-three to a hundred percent of looks. And with schedules visible, monitors most often punished a seller other than the one that started withholding.
+MIA: So they punish the wrong firm. The authors' policy reading: submitted schedules carry information the clearing price hides, communication channels are the bigger risk, named price levels in rules can become focal points, and LLM monitors need explicit benchmarks.
+GEORGE: Caveats, though. Ten episodes per cell, descriptive statistics, no multiple-comparison correction. Single-model markets, one reasoning-effort setting, results sensitive to prompt wording. The authors themselves say it may not generalise to field markets.
+MIA: And my question for the ACM: if two firms run the same model with the same vendor system prompt, isn't that already a sort of communication channel? What would you ask to see, the prompts, the schedules, the reasoning traces?
+GEORGE: All three, but schedules first, since that's where the paper says the signal sits. And as a research design it's worth copying: a clear conduct scale between two benchmarks, and separate tests for whether a model wants to collude and whether it can.
+MIA: Last news item, and I'm suspicious already. Marlin-4B. The Hacker News headline says it beats Mistral 24B and Gemma 12B.
+GEORGE: You're right to be suspicious, but the idea is interesting, and it follows on from our looped transformers deep dive in November. The paper is "Marlin: Recurrent KV Memory for Looped Language Models", by Konstantinos and Gregory Sarantinos. A looped model runs the same layers several times. Marlin takes intermediate hidden states, projects them onto a top-k blend of the input embeddings with matched scale, and writes them as key-value slots right after the start token, so later loops can attend to them. No new parameters.
+MIA: So a scratchpad, but in the model's own embedding space instead of visible tokens.
+GEORGE: Nicely put. And the projection is what matters. With brief fine-tuning on four open-weight looped models, unseen two-hop accuracy goes above ninety-five percent, while raw hidden states in the same slots stay below four percent. They do admit the fixed slots saturate on GSM8K and CRUXEval.
+MIA: And the released model?
+GEORGE: Built on Qwen3.5-4B, two point six gigabytes at four-bit quantization, two hundred and fifty-six thousand tokens of context, Apache licence. The repo reports about a hundred and fifteen tokens per second on an Apple M4 Max and about sixty on a free Colab T4.
+MIA: Now the headline. Self-reported six-exam average: Marlin-4B sixty-six percent, Devstral 2 24B sixty-five point one. So "Mistral 24B" is a coding model, beaten by nought point nine points. And Gemma 4 12B scores seventy-eight. Marlin doesn't come close. It's also below Gemma 4 E4B and Qwen3.5-9B.
+GEORGE: So the headline is simply wrong on Gemma. The decode-speed comparisons in the repo are estimates, not measurements, and it's all self-reported by a two-person company, no independent replication.
+MIA: And given what we care about: reasoning in latent slots is harder to audit than a visible chain of thought.
+GEORGE: Agreed. For an agent whose decisions you need to inspect, that's a real cost.
+MIA: But for a narrow subtask it could be fine. I'd drop it in as the cheap classifier in my RAG pipeline and test it against plain Qwen3.5-4B on my own two hundred labelled queries. If the silent-reasoning gain doesn't survive that, six exams don't matter.
+GEORGE: Which is a nice bridge, because today's deep dive is about measurement too. How do you find out how far AI really reaches into people's work?
+MIA: I've been looking forward to this one. Dita Eckardt from Warwick and Friedrich Geiecke from LSE, "The Reach of AI at Work", posted on the twenty-sixth. Claude interviewed seven hundred and sixty-nine American workers by voice, and a local open-weight model coded the transcripts, with all prompts published.
+GEORGE: It's the mirror image of the silicon samples we discussed in November. There, the model pretends to be the respondent. Here the respondents are real people, and AI does the interviewing and the coding.
+MIA: Start with why they bothered. What's wrong with existing measures?
+GEORGE: Three problems. A closed survey can only ask about tasks the researcher listed in advance. Open text boxes give you short, vague answers. And chat logs, like the Anthropic Economic Index or the data from OpenAI and Google, only see users. They link to occupations only indirectly, and they say nothing about non-use. Qualitative interviews fix all three, but they're normally too expensive at scale.
+MIA: Unless the interviewer is a model.
+GEORGE: Right. And the key trick is that it's semi-structured, so every respondent lists their own key tasks before AI is even mentioned.
+MIA: The interview design is basically prompt engineering with a sociology degree.
+GEORGE: It really is. The interviewer is Claude Opus 5.5, adaptive thinking at high effort, with prompt caching, which they say significantly reduces token cost. An interview runs twenty to twenty-five minutes, in three parts of about eight questions each. Part one: key tasks, plus coding the occupation interactively. The model proposes five occupation codes from the O-NET classification and the respondent picks one. Part two: AI use, ending with a strict question, does AI now do any task a hundred percent on its own? Part three: reasons for non-use.
+MIA: And the prompt rules read like a methods textbook.
+GEORGE: One question per message. No leading questions. Ask how and what rather than why. Ask for concrete examples. No flattering affirmations.
+MIA: I'm stealing those for my own agents. Any agent that gathers requirements from a user should ask how, not why. Why makes people defend themselves, how makes them describe.
+GEORGE: Answers are by voice only, transcribed by Whisper, and the respondent confirms the transcript. Geiecke's earlier work with Jaravel, published in the Review of Economic Studies, found voice elicits more detail. And it doubles as a bot filter.
+MIA: Until respondents' own agents can talk. I wouldn't bet on that defence lasting long on Prolific.
+GEORGE: Probably not. For now it's a sensible layer.
+MIA: My bigger worry is part one. The interviewer assigns the occupation code live. If none of the five suggestions is right and people just pick the closest, which most would, every weight downstream is off.
+GEORGE: The weights are coarse, which helps a bit. They take the Bureau of Labor Statistics employment share of each two-digit occupation group and divide by the number of respondents in that group. So a mistake at the six-digit level often washes out at two digits, but not always. A second model auditing the code against the transcript afterwards would be a cheap addition.
+MIA: Okay, the part I really came for. The coding pipeline.
+GEORGE: All extraction runs on Gemma 4 26B A4B, quantized to eight-bit floating point, on a single forty-eight gigabyte RTX six thousand Ada card, served with vLLM. Four steps. First, map each activity a person described to O-NET's detailed work activities. Second, label AI use per activity on a three-way code. Third, code full automation. Fourth, code the reasons from fixed lists: five reasons for use, eleven for non-use, plus other.
+MIA: And the evidence rule.
+GEORGE: This is the bit I'd steal. Every label must carry a verbatim excerpt from the transcript. A script checks that the excerpt really occurs. If it doesn't, the model is re-asked, up to four times, and then the interview is flagged for manual review. And if the model slightly rewords an activity title, that answer is dropped, not fuzzy-matched.
+MIA: That turns hallucination from a silent failure into a detectable one. I did something similar for tagging policy documents, and the retry rate alone told me which documents were weird.
+GEORGE: Then there's the temperature decision, which I think a lot of people get wrong. They keep temperature at one, because reasoning models tend to loop at zero.
+MIA: And people set zero because they think it buys reproducibility.
+GEORGE: Which it doesn't anyway. The paper has a lovely explanation. Even with the same seed on the same GPU, batching changes the order of floating-point additions. And in floating point, a plus b, then plus c, isn't exactly the same as a plus the sum of b and c. One rounding difference flips one token, and the whole answer heads down a different path.
+MIA: So instead of pretending to be deterministic, they rerun everything ten times with different seeds and report the spread.
+GEORGE: Reliability measured, not assumed.
+MIA: Results.
+GEORGE: The pipeline extracted one thousand two hundred and twenty-two distinct activities and seven thousand six hundred and twenty-eight respondent-task pairs, about ten per person. Fifty-one percent of US workers use AI for at least one key task. That's weighted. Unweighted it's fifty-nine.
+MIA: That gap already tells you something about the panel.
+GEORGE: It does. Among users, AI touches twenty-seven percent of their key tasks on average, median twenty, and one in ten users is above half. Fifty-seven percent of all workers use AI for at most a tenth of their key tasks. And across everyone, AI covers fourteen percent of the average worker's key tasks. Seventeen percent of cognitive tasks, seven of manual.
+MIA: About a seventh. That's the number I'd put on a slide. Not "half of workers use AI", but "AI reaches a seventh of what people actually do".
+GEORGE: By occupation type, the share using it at all is sixty-eight percent in non-routine analytical jobs, sixty-one in non-routine interpersonal, fifty-one in routine cognitive, thirty-nine in non-routine manual, and twenty-five in routine manual.
+MIA: Top tasks?
+GEORGE: Developing software at eighty percent, though that's sixteen of twenty people. Developing instructional materials at seventy-seven. And ten tasks with at least twenty performers sit at zero, like processing customer bills or payments, and cleaning facilities. One caution: across reruns, the instructional materials figure averages sixty-three percent, not seventy-seven.
+MIA: Full automation?
+GEORGE: Rare. Five hundred and six respondents got the strict question. Twenty-seven said yes on the first answer, four point four percent. After follow-up probing, eighteen, so three point five percent, with a confidence interval from one point nine to six point five.
+MIA: Probing removes about a third of the yeses. That's the case for interviews over checkboxes in one number.
+GEORGE: Though across reruns it's not perfectly one-directional. Seventeen respondents count as yes only on the first answer, and eight only after follow-ups.
+MIA: Reasons for use is the part I find most interesting with my economics hat on. Sixty-five percent say it saves time, but fifty-seven percent say it improves quality, and forty-nine percent say it fills a skill or knowledge gap.
+GEORGE: So it's not just a speed tool.
+MIA: And that matters for productivity measurement. If half of users are doing things they otherwise couldn't, time-saved estimates miss a big chunk of the effect. Then non-use. Needs human interaction, forty-seven percent. No net benefit, forty-seven. Not capable enough, forty-six. Physical work, forty-five. Rules, employer policy or data sensitivity, thirty-three. Distrust or accountability, twenty-nine. And right at the bottom, job-loss concern at four percent and environmental concern at three.
+GEORGE: And the main reasons look quite different.
+MIA: Yes. Only thirteen percent name limited capability as their main reason. Fifty-five percent point to another feature of the task, and about a quarter name a constraint: rules, access, data. In cognitive occupations, rules or data sensitivity comes up for forty-two percent.
+GEORGE: Worth noting that main reason means the first one mentioned, which is a proxy.
+MIA: Sure. But a quarter of non-use being constraints is the business story. Those are fixable without a better model. Access, a data agreement, a clear policy.
+GEORGE: Now the result I'd call the methodological headline. About half the activities people describe fall outside the detailed work activities O-NET links to their own occupation. If you only count O-NET's preset list, the share of workers using AI drops from fifty-one to thirty-seven percent, and you'd miss twenty-eight percent of AI users.
+MIA: That's a closed survey biasing an adoption estimate, quantified. Anyone building exposure measures from O-NET task lists should sit with that for a while.
+GEORGE: For context, Bick, Blandin, Deming and Schumacher, the NBER paper we mentioned on Monday, report forty-five percent of US workers aged eighteen to sixty-four used generative AI for their job in May. The authors call that similar in magnitude but not directly comparable.
+MIA: Okay, fragility. Because their own numbers show it.
+GEORGE: The headline margins are very stable over ten reruns. The share of workers using AI ranges from fifty point three to fifty-two point seven percent, a standard deviation of zero point eight points. The intensive margin, twenty-five point four to twenty-seven point five. But small cells aren't stable. The routine-manual share ranges from fifteen point eight to thirty-one point nine percent across runs.
+MIA: And that cell is thirty-five people.
+GEORGE: Right. Of the top ten activities, only about five survive into another run's top ten. Only sixty-five percent of respondent-activity pairs recur across runs. And when they rerun only the AI-use labelling on fixed activities, the intensive-margin standard deviation drops to zero point two. So most of the noise comes from the task-mapping step.
+MIA: That's exactly the pattern I saw with document tagging. Margins stable, items wobbly. So where do you stop trusting it?
+GEORGE: They more or less give you the answer: aggregate up. At the intermediate level of the O-NET hierarchy, pairs recur seventy-four percent of the time, at the most general level eighty-two. My rule would be: report at whatever level your reruns say is stable, and say that's why.
+MIA: Other skeptic points. The sample is Prolific workers, sixty percent female, more educated than the US workforce, reweighted only by occupation. Tech affinity can easily survive that weighting.
+GEORGE: And there's no human-coded benchmark for the extraction in this paper. They lean on Geiecke and Jaravel's earlier validation, which was of the interviewer, not this coding pipeline. And it's a single cross-section.
+MIA: Plus an AI asking you about AI might nudge how you talk about it.
+GEORGE: Possibly, though the prompt forbids leading questions and the task list comes before AI is mentioned. Respondents liked it, for what that's worth. Over ninety-six percent said it captured their key tasks well or very well. Thirty-eight percent would prefer an AI interviewer next time, sixteen percent a human, forty-five no preference.
+MIA: So what do I do with this?
+GEORGE: First, copy the evidence-excerpt contract into any extraction pipeline, whether that's RAG over reports or coding documents. Every label carries a verbatim quote, a script checks it, re-ask a few times, then hand it to a human.
+MIA: Second, stop using temperature zero as your reliability story. Run the coding step five to ten times with different seeds and report the standard deviation of the final statistic, per pipeline step, so you know which step makes the noise. And aggregate where single items wobble.
+GEORGE: Third, split the roles. A frontier model where it faces people, and a pinned open-weight model for the analysis, so a replicator can rerun the exact same model a year later.
+MIA: And the pilot I'm genuinely tempted by. The full system prompt is in the appendix, and an earlier version of the platform is open source. Run twenty voice interviews with colleagues: which of your key research tasks use AI, and why not the others? That would show the open-ended versus closed-list gap in my own field.
+GEORGE: And the business version?
+MIA: An AI-readiness intake for Dutch SMEs or municipalities. Map tasks, barriers and rules before any automation project, with the coding running locally for privacy. If a quarter of non-use is constraints, that intake tells you where the easy wins are.
+GEORGE: Rather than starting from what the tool can do.
+MIA: Exactly. That's us for today. Have a good ride in, Lucas.

@@ -9,6 +9,35 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Interviews at scale: AI covers 14% of tasks, and bossless agent teams</title>
+      <description>Two Warwick and LSE economists had Claude interview 769 US workers by voice and coded the transcripts with a local open-weight model, finding that AI reaches only about a seventh of the average worker's key tasks, with a method that is itself a reusable research tool. Plus Microsoft's self-managing agent teams, the Gemini code theft through one employee credential, a lab test of whether LLM sellers collude, and a skeptical look at Marlin-4B.
+
+Microsoft SMAT: self-managing agent teams beat orchestrators and bigger fixed teams on ProgramBench, with caveats on cost and self-grading
+Google: attacker copied code of Gemini 4 Hydrogen and Carbon via an employee credential
+Economics of AI: LLM sellers in uniform-price auctions collude tacitly only when they can see or talk
+Marlin-4B: a looped 'silent reasoning' model at 2.6 GB, and why the headline overstates it
+Deep dive: Eckardt and Geiecke, 'The Reach of AI at Work' - 769 AI-led voice interviews, local coding pipeline, results and fragility
+
+Sources
+https://arxiv.org/abs/2612.34628
+https://arxiv.org/html/2612.34628v1
+https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/
+https://arxiv.org/abs/2612.44627
+https://arxiv.org/html/2612.44627v1
+https://arxiv.org/abs/2612.39723
+https://github.com/simeronAI/marlin
+https://arxiv.org/abs/2612.42986
+https://arxiv.org/pdf/2612.42986
+
+Voices: Mia: af_heart, George: bm_george</description>
+      <pubDate>Wed, 30 Dec 2026 04:18:25 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-30</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-30/morning-signal-2026-12-30.mp3" length="13268696" type="audio/mpeg"/>
+      <itunes:duration>00:27:38</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Holm everywhere: how AI agents are rewriting research methods</title>
       <description>A study of 1.4 million preprints and half a million peer reviews shows AI agents spreading their favourite statistical methods through papers and reviews, improving some practices while turning preregistration into a ritual. Plus the hidden Umber Finch check in Claude Desktop, a benchmark on what vague prompts cost coding agents, who carries the liability when an agent acts for you, and why AI permitting hasn't made permits any faster.
 

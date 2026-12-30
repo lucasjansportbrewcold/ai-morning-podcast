@@ -1,0 +1,13 @@
+{
+  "title": "Interviews at scale: AI covers 14% of tasks, and bossless agent teams",
+  "summary": "Two Warwick and LSE economists had Claude interview 769 US workers by voice and coded the transcripts with a local open-weight model, finding that AI reaches only about a seventh of the average worker's key tasks, with a method that is itself a reusable research tool. Plus Microsoft's self-managing agent teams, the Gemini code theft through one employee credential, a lab test of whether LLM sellers collude, and a skeptical look at Marlin-4B.",
+  "shownotes": "Microsoft SMAT: self-managing agent teams beat orchestrators and bigger fixed teams on ProgramBench, with caveats on cost and self-grading\nGoogle: attacker copied code of Gemini 4 Hydrogen and Carbon via an employee credential\nEconomics of AI: LLM sellers in uniform-price auctions collude tacitly only when they can see or talk\nMarlin-4B: a looped 'silent reasoning' model at 2.6 GB, and why the headline overstates it\nDeep dive: Eckardt and Geiecke, 'The Reach of AI at Work' - 769 AI-led voice interviews, local coding pipeline, results and fragility\n\nSources\nhttps://arxiv.org/abs/2612.34628\nhttps://arxiv.org/html/2612.34628v1\nhttps://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/\nhttps://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/\nhttps://arxiv.org/abs/2612.44627\nhttps://arxiv.org/html/2612.44627v1\nhttps://arxiv.org/abs/2612.39723\nhttps://github.com/simeronAI/marlin\nhttps://arxiv.org/abs/2612.42986\nhttps://arxiv.org/pdf/2612.42986\n\nVoices: Mia: af_heart, George: bm_george",
+  "date": "2026-12-30",
+  "guid": "morning-signal-2026-12-30",
+  "published": "2026-12-30T04:18:25+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-30/morning-signal-2026-12-30.mp3",
+  "audio_bytes": 13268696,
+  "duration_seconds": 1658.4833333333333,
+  "deep_dive": "AI-led interviews as a research instrument: what 769 voice interviews say about how far AI reaches at work",
+  "voices": "Mia: af_heart, George: bm_george"
+}
