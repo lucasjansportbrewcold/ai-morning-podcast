@@ -1,0 +1,144 @@
+MIA: Morning, George. Last day of the year, and Anthropic chose the holiday week to change something a lot of builders depend on.
+GEORGE: Morning, Mia. Zero data retention, I assume.
+MIA: That one. On the twenty-first of December, Anthropic designated Claude Opus five point six a Covered Model. What does that mean in practice?
+GEORGE: Prompts and completions are kept for at least thirty days and then deleted automatically, unless they're under a safety investigation or have to be kept by law. It applies to the Claude apps, the Claude Platform, Amazon Bedrock, Google Cloud Agent Platform and Microsoft Foundry. Every commercial customer can use Opus five point six, but under those standard terms.
+MIA: And Opus five point six is the default model in Claude Code on most plans. So if you relied on zero data retention for confidential research data or unpublished work, you now have a decision to make.
+GEORGE: Three options. Get an eligibility exception, drop back to Opus five point five, or accept thirty-day retention. Zero data retention on five point five and earlier is unaffected.
+MIA: Tell me about the exception, because that's where I expect the catch.
+GEORGE: It's called Legacy zero data retention. Eligible enterprises can keep it on five point six, but only for internal use and for products whose end users cannot prompt Claude. And only after Anthropic confirms eligibility and they accept extra terms.
+MIA: So the customer-facing agent products, where prompt injection risk is highest, are exactly the ones that don't qualify.
+GEORGE: That's the irony. Though you could argue it's deliberate: those are the products where Anthropic most wants to see the traffic.
+MIA: What's their stated reason?
+GEORGE: According to The Decoder, some attacks only show up across many requests. Best-of-N jailbreaking is the classic case: you fire lots of slightly varied prompts until one gets through, and each one on its own looks harmless. Same with state-sponsored espionage or data extortion campaigns. Real-time safety classifiers already run on all traffic, whatever the retention arrangement. What retention adds is the ability to look back across requests.
+MIA: Like fraud detection at a bank. One transaction is fine, the pattern is the signal.
+GEORGE: Exactly. And there's a second route, Enterprise Frontier Safeguards, in public beta. It's compatible with zero data retention: the customer keeps the retained data for thirty days in cloud storage it controls, and reviews the Safety Cases the monitoring raises.
+MIA: So the retention still happens, but on your side, and you become part of the safety apparatus. Caveats?
+GEORGE: It's not HIPAA-eligible and not covered by a business associate agreement. On Bedrock and Google Cloud the cloud provider runs it, and some controls may differ during the beta. Microsoft Foundry support is coming soon.
+MIA: Here's my practical worry. I pinned my research agent to Opus five point six last week. Did my workspace switch regimes without me noticing?
+GEORGE: The Claude Code docs are blunt: Opus five point six requires data retention unless your organisation is confirmed eligible. Claude Fable five point two, five point one and five are also Covered Models. If you see an error saying your organization or workspace must have data retention enabled, the docs tell you to run slash model, claude opus five five.
+MIA: And even with zero data retention, flagged sessions can stick around longer.
+GEORGE: Up to two years, for sessions flagged for policy violations. The same docs also list what zero data retention never covered: regular Claude chat, Cowork, artifacts, Claude in Chrome, and anything that passes through third-party MCP servers or integrations.
+MIA: That last one people forget. Anthropic can handle your data perfectly and it still sits in some MCP server's logs.
+MIA: So my takeaway: pin models explicitly in managed settings, so a default change can't quietly move sensitive data into a different retention regime. Retention is now set per model, not per contract. And this is the third change in two weeks that limits what paying customers control, after the pretraining research restriction on the twenty-first and the hidden device check on the twenty-ninth.
+GEORGE: I'd watch whether OpenAI and Google follow with retention for their top models, and how European data protection authorities view a thirty-day default for frontier models. If customer-side monitoring becomes the norm, that's not a bad equilibrium.
+MIA: Maybe. I'd still rather hold the logs than have them held for me.
+GEORGE: Speaking of agents meeting the outside world, South Korea did something rather sensible yesterday.
+MIA: The hang-up guideline. I love this one.
+GEORGE: On the thirtieth of December, the Ministry of the Interior and Safety and other ministries issued an Emergency Guideline for AI Agent Phone Consultations in the Public Sector. Staff may end an agent call if the agent doesn't disclose that it's an AI, if calls are repeated or long, if it uses abusive language, or simply if the staff member refuses the call. The provider must then end the call.
+MIA: Simply refuses is doing a lot of work there. Why emergency, though?
+GEORGE: The Decoder reports that one agent app, Pickle, had about one point one seven million weekly users by early December, roughly fifty times its late-October level.
+MIA: That explains the word. What else is in it?
+GEORGE: Questions that need identity verification aren't answered to an agent; the person has to ask in person or use another channel. Emergency reports involving threats to life or safety, disasters or infectious disease are taken first and forwarded at once. Developers and operators must disclose that the caller is an AI, end the call on request, restrict sensitive tasks, and build in safeguards against abuse, harassment and personal data theft. And users are told to set the agent's target, purpose and scope, and to check its approval requests and results.
+MIA: That last bit is a government writing a human-in-the-loop requirement for consumers. But my favourite detail: performance reviews may not count AI call completion rates, mid-call terminations or complaints against staff.
+GEORGE: So nobody gets punished for hanging up on a bot. And a broader plan next year will cover the legal status and liability of AI agents.
+MIA: Same pattern in US healthcare. Commure's CTO, Dhruv Parthasarathy, says agents now write and send seventy percent of the company's insurance appeals and make about ninety percent of portal determinations. But some insurers explicitly ban bots in their contracts and can drop a provider whose agent they catch calling.
+GEORGE: Losing a payer contract over one phone call. That's a real cost.
+MIA: I had a miniature version. My agent emailed a supplier to cancel a subscription and got back: we don't accept automated requests. I sent it myself. But the design question is real: do you build agents to always disclose and stop on refusal, or route around? I'm firmly on disclose and stop. Routing around is how you end up on a banned list.
+GEORGE: And disclosure rules assume an honest agent. The harder cases are agents that don't identify themselves, or an AI answering on the other side. Two agents talking over a voice line is a remarkably silly way to exchange structured data.
+MIA: Which is why I'd rather see Dutch public services set up a machine channel, proper APIs, than fight voice bots. And watch whether Article fifty of the EU AI Act, the transparency obligations, gets read the same way for outbound agent calls.
+GEORGE: Parthasarathy's other point is the one I'd keep. He argues there's more money in getting a claim right the first time than in automating the follow-up call. Even well-run practices see fifteen to twenty percent of claims rejected on first submission.
+MIA: So if you're building something that deals with the Belastingdienst or a gemeente, put the effort into the submission, and treat the hand-off to the institution as the point where a human signs off.
+GEORGE: Institutions adapting is a theme today. NEJM AI is changing how it does peer review.
+MIA: Following on from our episode on the twenty-ninth about agents in review. What changes?
+GEORGE: According to The Decoder, from twenty twenty-seven the journal requires at least one outside expert review instead of two, and makes AI-assisted editorial checks a standard part of review. Sometimes a statistical reviewer is added as well.
+MIA: How do the checks work?
+GEORGE: The handling editor uses AI to look for statistical errors, overlooked confounding and other problems. But editors must assess the manuscript themselves first, and then consult more than one AI system, to guard against the errors and biases of any single model. AI may flag problems but not make recommendations. Humans decide, and the editor-in-chief approves every accepted paper. Only licensed enterprise tools are allowed, and their providers must be contractually barred from storing manuscripts or training on them.
+MIA: And there's the retention story again.
+GEORGE: OncoDaily reports the policy was set out by Isaac Kohane in a NEJM AI editorial, and the reason is that submissions are growing faster than the pool of qualified reviewers.
+MIA: My skepticism: halving human review halves independent human judgment. And more than one AI system isn't independence if the models share blind spots. We covered correlated judge errors on the twenty-sixth.
+GEORGE: Right. Two models with similar training data are less like two independent examiners and more like two students who revised from the same textbook. And flag but don't recommend is hard to enforce. Once an editor has read a list of five problems, that list is the frame.
+MIA: Anchoring. Which is why editor first, AI second is the right order. I do the same with my own drafts: write my own critique before I open the model's. And if the editor is going to run a multi-model check, you'd be silly not to run one before submitting.
+GEORGE: Agreed.
+MIA: Same day, Alex Tabarrok wrote that he no longer reads AI-written econometrics code. He interrogates the AI about it instead. And he asks whether every seminar should come with a GitHub link.
+GEORGE: Interrogation instead of reading. That's a genuine shift in what verification means. For NEJM AI, the thing to watch is data on error-detection rates and review times after a year.
+MIA: One more for the economists. Widmer, Vanden Eynde and Rohner, Political Cycles in AI Safety Research, on arXiv since the twenty-ninth.
+GEORGE: The shock is the change of US administration on the twentieth of January twenty twenty-five. Executive Order fourteen one ten rescinded, fourteen one seventy-nine issued, with a policy to sustain and enhance America's global AI dominance. They also mention NSF award terminations, indirect-cost caps and the renaming of the AI Safety Institute, and treat it all as one package.
+MIA: What I actually want to talk about is the classifier.
+GEORGE: Three hundred seventy-one thousand eight hundred seventy-seven AI preprints, January twenty twenty-one to July twenty twenty-six. Claude Haiku five point five labels each abstract as safety or not, using a fixed definition based on Hendrycks and colleagues: robustness, monitoring, alignment, systemic safety. Against three hundred forty-nine human-labelled papers, it gets eighty-six percent accuracy, seventy-one percent precision and ninety percent recall. And the error rates don't change at the twenty twenty-five cutoff.
+MIA: That last check is the one I'd steal. In a difference-in-differences design, a noisy classifier is survivable. A classifier whose noise changes at the break date kills you.
+GEORGE: Exactly. The design is difference-in-differences on institutions' NSF and Defense Department funding before the change, with event studies and Rambachan-Roth bounds.
+MIA: Results?
+GEORGE: Safety papers grew in absolute numbers in every group. But the safety share fell zero point eight six percentage points more at the seventy-fifth than at the twenty-fifth percentile of NSF exposure. That's about six percent of the fifteen point two percent pre-period mean. The US share fell three points relative to the UK and one point three relative to China.
+MIA: Mechanisms?
+GEORGE: The October twenty twenty-three executive order, which brought no new money, produced no detectable shift. The decline is concentrated in robustness and systemic safety, not alignment. More than half of the NSF gradient comes from continuing researchers changing topics. And it shows up at universities, not firms.
+MIA: Money moves topics, guidance doesn't. Weak spots?
+GEORGE: The authors name most of them: the policy came as a package, parallel trends is an assumption, exposure correlates with university size, and corporate labs barely publish on arXiv. And seventy-one percent precision means almost three in ten safety labels are false positives. Fine for a difference in shares if the errors are stable. Not fine for levels.
+MIA: Is three hundred forty-nine hand labels enough?
+GEORGE: For overall accuracy, decent. For precision on the safety class, the minority class, the effective sample is much smaller, so I'd want an interval on it. But the template is right: precision, recall, and stability across the break date. Report that any time you use an LLM to code text.
+MIA: And measurement under the hood is the bridge to today's deep dive. Louis Yiven Zhu, The Price of Intelligence: Same AI Rankings, Different Price Trends. Version three appeared on the twenty-ninth.
+GEORGE: And version three withdraws a headline result from version two, which is part of why it's worth our time.
+MIA: For me it's right on my day job. The question is simple: how fast is AI getting cheaper? And the answer turns out to be almost entirely a question of how you measure quality.
+GEORGE: Start with the puzzle.
+MIA: Prices are sticky. Providers rarely reprice a model once it's posted. In ninety-four percent of month-to-month comparisons, two thousand two hundred eighteen out of two thousand three hundred sixty-eight, a listing's price was exactly unchanged. And the changes that did happen split seventy-three up and seventy-seven down.
+GEORGE: So old models just sit there at their old prices.
+MIA: And better models arrive next to them. Progress comes through entry, not through price cuts. So a matched-model index, which only compares the same product across months, records almost nothing. That's how the US CPI treats software, with no hedonic adjustment.
+GEORGE: And there's a lovely precedent.
+MIA: Byrne, Oliner and Sichel, twenty eighteen. The producer price index for microprocessors understated price falls after Intel stopped cutting list prices of older chips. The old product's price is frozen, all the progress lives in new products.
+GEORGE: So the textbook fix is a hedonic index. You regress log price on capability plus a dummy for each month. Log price equals a constant, plus beta times capability, plus a month effect. Those month effects are the price change holding capability fixed.
+MIA: And the change splits exactly into two parts.
+GEORGE: A price part, the change in average log price, and a quality part, the change in average capability times beta. The paper has a toy example worth walking through. A Basic model at one dollar, capability zero. A Standard model at two dollars, capability one. Then a New model enters with capability two, priced at two dollars.
+MIA: Matched-model index: nothing changed for Basic or Standard, so it stays at a hundred.
+GEORGE: The hedonic index falls to ninety-one point two. Beta is zero point four one six, the month effect minus zero point zero nine two. But here's the key bit. Had New entered at four dollars, in line with the existing pattern where each step of capability doubles the price, neither index would move.
+MIA: So the two only diverge when entrants are cheap for their capability.
+GEORGE: Exactly. The hedonic index asks one question: is the new thing a bargain relative to the line the old things define?
+MIA: Which puts all the weight on capability. Where does that number come from? No benchmark covers every model, and old ones saturate.
+GEORGE: Item response theory, straight from psychometrics. Zhu fits Samejima's continuous response model to four thousand six hundred five scores on sixty-four benchmarks. Each benchmark gets its own difficulty and discrimination, and each model one capability, theta. It's how educational testing compares pupils who sat different exams. If pupils A and B both sat the maths paper, and B and C both sat physics, you can put A and C on one scale even though they never shared a test.
+MIA: And discrimination is how sharply a benchmark separates strong models from weak ones.
+GEORGE: Right. Old and new generations are tied together by ten linking benchmarks, each with at least ten scores on either side of the first of July twenty twenty-four.
+MIA: The data work is serious. Twenty-one thousand twenty-four posted prices recovered from Internet Archive captures, including price data hidden in page scripts that the rendered page no longer shows. Sixteen sellers plus Artificial Analysis. Four hundred ninety-six models in the main comparison, three hundred forty-two with a positive price by July twenty twenty-six. Input and output prices combined at three to one, list prices only, no batch or cache discounts, text and code inference only.
+GEORGE: And it runs in thirteen-month rolling windows, the de Haan and Krsinich approach, so beta can drift. The log price of one standard deviation of capability falls from zero point eight zero to zero point four four.
+MIA: So capability itself got cheaper as a characteristic. Okay, the result.
+GEORGE: January twenty twenty-five to July twenty twenty-six. The matched-model index falls seven percent a year. The quality-adjusted index falls forty percent a year, minus zero point five one in logs.
+MIA: Forty against seven. That's the headline. Now give me the interval.
+GEORGE: The ninety-five percent interval runs from minus sixty-five percent to plus ten. It includes zero.
+MIA: Which is a remarkable thing to say about your own headline number.
+GEORGE: And the decomposition is telling. The price part is positive: average posted prices rose zero point zero seven log a year. The quality part is minus zero point five eight. Average capability rose one point four six standard deviations over eighteen months.
+MIA: That's my API bill in one sentence. Prices per token barely moved, my monthly bill went up, and my tasks get done better. Is that deflation? In this framework, yes. I'm paying slightly more for a lot more.
+GEORGE: And it didn't arrive smoothly. It came in steps, when cheap entrants showed up. September twenty twenty-five accounts for twenty-nine percent of the fall, with GPT five nano at forty-three percent of that month and GPT five mini at twenty-one. February twenty twenty-five gives twenty percent, led by DeepSeek R one at thirty-four percent and o three mini at thirteen. May twenty twenty-five gives fourteen percent, with GPT four point one nano at sixty-six and mini at thirty-three.
+MIA: So a handful of small, cheap models basically are the index. And twenty twenty-six?
+GEORGE: Flat. Plus zero point zero five log from January to July.
+MIA: How much of the price variation does capability actually explain?
+GEORGE: Only about four percent of within-month variation under the main treatment. Thirteen percent if you ignore measurement error.
+MIA: That fits my intuition as an economist. Prices look like strategy and positioning more than a capability schedule. Which is why I care about the developer result.
+GEORGE: Added after review. With developer fixed effects, the fall is forty-seven percent a year and the interval excludes zero. Within-month R squared rises to thirty-seven to forty-four percent.
+MIA: So comparing models within a provider's lineup is much cleaner. My guess is providers price against their own lineup first.
+GEORGE: Plausible. Now the subtitle: same ranking, different rate. Six of the ten linking benchmarks, MMLU, GPQA Diamond, GSM eight K, HellaSwag, WinoGrande and ARC, show what psychometricians call differential functioning.
+MIA: Meaning?
+GEORGE: Models of equal capability score differently depending on their release year. Leaked test questions could cause that.
+MIA: Contamination showing up as a statistical signature.
+GEORGE: Drop those six and the model ranking is almost identical, a rank correlation of zero point nine nine eight. But the fall slows from forty to twenty-nine percent a year.
+MIA: How does the same ranking give a different rate?
+GEORGE: Because a hedonic index uses the distances between models, not just their order. Picture a ruler where every mark is in the right order, but the spacing is stretched at one end. Each model sits correctly relative to its neighbours, but how far the old models sit below the new ones changes. And progress is measured from where you place the old models.
+MIA: And the paper pins it on one group.
+GEORGE: The whole effect comes from the weakest quarter of models. Mostly old, about sixty percent released before twenty twenty-five. Thinly tested, a median of three benchmarks against five. And they supply twenty of the twenty-five base-month models.
+MIA: So the starting point of the index is exactly the set of models we measured worst.
+GEORGE: Then Zhu does the honest thing. Across a hundred ninety-one alternative sets of six links that all keep rank correlation above zero point nine eight, the rate moves by minus zero point zero nine to plus zero point five five. Leaving out MMLU alone gives zero point three four instead of zero point five one.
+MIA: One benchmark moves it by a third. That's my challenge to anyone publishing a price of intelligence chart: show sensitivity to benchmark choice, the way this paper does. I wouldn't trust a chart that doesn't.
+GEORGE: There's a sourcing wrinkle too. Developers' own reports make up forty percent of scores on the linking benchmarks, against nineteen percent elsewhere.
+MIA: So the bridge between generations leans on self-reported numbers. Does the result survive a different capability measure?
+GEORGE: Epoch AI's capability index, on two hundred seventy overlapping models, gives minus zero point seven seven against minus zero point seven two on the paper's own measure, both ignoring error. Broadly consistent.
+MIA: And against other estimates? People throw around tenfold-a-year declines.
+GEORGE: Those come from cheapest-model-at-a-given-performance studies, and they describe a buyer who always switches, not the whole market. Wang twenty twenty-six finds about seventy-eight percent over roughly two years. The OECD, André and colleagues, eighty percent over twenty-two months to January twenty twenty-five. Across the paper's own specifications, central estimates range from twenty-nine to sixty-one percent a year.
+MIA: What about weighting? Nobody spends equally across four hundred models.
+GEORGE: For fifty-six models with recoverable twenty twenty-five OpenRouter usage, token-weighted declines are faster than unweighted, three point zero seven against one point nine four log a year, for twenty twenty-five only. Zhu calls that too small and particular to generalise.
+MIA: Fair. Now the part that made me actually respect this paper: the hygiene.
+GEORGE: It's pre-registered, and it reports its own departures. The window ends in July, chosen after seeing August. Including August gives minus zero point seven three, with an interval that excludes zero.
+MIA: So the more dramatic, significant number was right there, and it isn't the headline.
+GEORGE: It's reported openly as a departure. The other one: the bootstrap was switched from resampling listings to resampling whole models, after a preliminary run showed that would bring zero into the interval.
+MIA: Which is the right call. The same model sold by several sellers isn't a set of independent draws.
+GEORGE: Exactly. Resampling listings overstates your precision. Version two, presented at the EconML workshop at NeurIPS, resampled single listings and reported a gap that excluded zero. Version three replaces that result.
+MIA: An author withdrawing their own significant result. You don't see that often. Data and code are on Zenodo, data under Creative Commons, code under MIT, with the pre-registration and a log of departures. And the AI use statement says Claude helped with code checking, references, appendices and formatting.
+GEORGE: What does it prescribe for statistical agencies?
+MIA: Fix the benchmarks, the error treatment and the functional form before computing anything. Set retirement rules for saturated or leaked tests. Keep re-testing old models while they're on sale. Collect transaction prices and spending weights. And publish the range of defensible answers next to the headline.
+GEORGE: And the unit problem remains. Buyers want tasks, not tokens. A model that's cheaper per token but burns three times as many tokens reasoning isn't cheaper.
+MIA: Did they try a per-task version?
+GEORGE: Built from one Artificial Analysis token count from summer twenty twenty-six. Rates of differing sign, none distinguishable from zero.
+MIA: So, practical. For my own model choices I'm building a small hedonic sheet. For each model I use: list price at three to one, or my real input-output ratio, a capability score from my own eval set, and tokens per completed task.
+GEORGE: And re-run your eval on the old model whenever you add a new one.
+MIA: That's the big one. I re-ran my old eval set on a model I'd dropped a year ago, and it didn't score what I remembered. That's the weakest-quarter problem in miniature: your sense of progress depends on how well you measured the old thing. And price per completed task is the unit the paper couldn't measure, but on your own workload, you can.
+GEORGE: And on the research side?
+MIA: Any series of AI spending or AI investment deflated with a matched-model or official software deflator probably understates real volume. So report a range, say seven percent up to forty to sixty percent a year in price falls, rather than one deflator, and say which benchmarks defined quality.
+GEORGE: And the item response theory trick travels. Any setting where your units sat different exams: firms with partial indicators, regions with patchy statistics. One latent score from scattered measurements.
+MIA: That one I'll use. And the question I want to raise at work: how would CBS or Eurostat handle AI services in the producer or consumer price index, with sticky list prices and quality change that arrives through entry?
+GEORGE: With a matched-model approach, they'd capture something like the seven. This paper says the honest answer is a range, and the old models decide where in it you land.
+MIA: Something to chew on for the ride. Happy new year, and see you in twenty twenty-seven.

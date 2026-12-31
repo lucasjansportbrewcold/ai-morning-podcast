@@ -1,0 +1,13 @@
+{
+  "title": "Same ranking, different price: measuring how fast AI gets cheaper",
+  "summary": "Anthropic drops default zero data retention for Opus 5.6, South Korea lets civil servants hang up on AI agents, NEJM AI cuts human peer review to one reviewer plus AI checks, and a new paper tracks how US AI safety research shifted after January 2025. The deep dive takes apart a pre-registered hedonic price index for AI inference: a 40% a year fall at constant capability against 7% in a CPI-style index, and why benchmark choice and old models decide the number.",
+  "shownotes": "Anthropic makes Claude Opus 5.6 a Covered Model: 30-day retention by default, Legacy ZDR exceptions and Enterprise Frontier Safeguards\nSouth Korea's emergency guideline lets public servants end AI agent calls; US insurers ban bots in healthcare appeals\nNEJM AI moves to one outside reviewer plus multi-model AI editorial checks from 2027\nPolitical Cycles in AI Safety Research: an LLM-classified difference-in-differences study of the January 2025 US policy shift\nDeep dive: The Price of Intelligence (Zhu, arXiv 2608.29843v3): hedonic vs matched-model price indices for AI inference, item response theory over benchmarks, and why benchmark choice moves the rate\n\nSources\nhttps://support.claude.com/en/articles/15425695\nhttps://code.claude.com/docs/en/zero-data-retention\nhttps://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/\nhttps://www.korea.kr/news/policyNewsView.do?newsId=148979038\nhttps://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/\nhttps://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/\nhttps://www.youtube.com/watch?v=RlczppXDDs8\nhttps://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/\nhttps://oncodaily.com/voices/gustavo-monnerat-ai-661685\nhttps://marginalrevolution.com/marginalrevolution/2026/12/ai-is-coming-for-economics-in-2027-feat-alex-tabarrok.html\nhttps://arxiv.org/abs/2612.46833\nhttps://arxiv.org/html/2612.46833v1\nhttps://arxiv.org/pdf/2608.29843v3\n\nVoices: Mia: af_bella, George: bm_george",
+  "date": "2026-12-31",
+  "guid": "morning-signal-2026-12-31",
+  "published": "2026-12-31T04:21:39+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-31/morning-signal-2026-12-31.mp3",
+  "audio_bytes": 13570900,
+  "duration_seconds": 1696.2686666666666,
+  "deep_dive": "The price of intelligence. Why measuring AI deflation is really a problem of measuring quality",
+  "voices": "Mia: af_bella, George: bm_george"
+}

@@ -9,6 +9,38 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Same ranking, different price: measuring how fast AI gets cheaper</title>
+      <description>Anthropic drops default zero data retention for Opus 5.6, South Korea lets civil servants hang up on AI agents, NEJM AI cuts human peer review to one reviewer plus AI checks, and a new paper tracks how US AI safety research shifted after January 2025. The deep dive takes apart a pre-registered hedonic price index for AI inference: a 40% a year fall at constant capability against 7% in a CPI-style index, and why benchmark choice and old models decide the number.
+
+Anthropic makes Claude Opus 5.6 a Covered Model: 30-day retention by default, Legacy ZDR exceptions and Enterprise Frontier Safeguards
+South Korea's emergency guideline lets public servants end AI agent calls; US insurers ban bots in healthcare appeals
+NEJM AI moves to one outside reviewer plus multi-model AI editorial checks from 2027
+Political Cycles in AI Safety Research: an LLM-classified difference-in-differences study of the January 2025 US policy shift
+Deep dive: The Price of Intelligence (Zhu, arXiv 2608.29843v3): hedonic vs matched-model price indices for AI inference, item response theory over benchmarks, and why benchmark choice moves the rate
+
+Sources
+https://support.claude.com/en/articles/15425695
+https://code.claude.com/docs/en/zero-data-retention
+https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/
+https://www.korea.kr/news/policyNewsView.do?newsId=148979038
+https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/
+https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/
+https://www.youtube.com/watch?v=RlczppXDDs8
+https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/
+https://oncodaily.com/voices/gustavo-monnerat-ai-661685
+https://marginalrevolution.com/marginalrevolution/2026/12/ai-is-coming-for-economics-in-2027-feat-alex-tabarrok.html
+https://arxiv.org/abs/2612.46833
+https://arxiv.org/html/2612.46833v1
+https://arxiv.org/pdf/2608.29843v3
+
+Voices: Mia: af_bella, George: bm_george</description>
+      <pubDate>Thu, 31 Dec 2026 04:21:39 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2026-12-31</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2026-12-31/morning-signal-2026-12-31.mp3" length="13570900" type="audio/mpeg"/>
+      <itunes:duration>00:28:16</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Interviews at scale: AI covers 14% of tasks, and bossless agent teams</title>
       <description>Two Warwick and LSE economists had Claude interview 769 US workers by voice and coded the transcripts with a local open-weight model, finding that AI reaches only about a seventh of the average worker's key tasks, with a method that is itself a reusable research tool. Plus Microsoft's self-managing agent teams, the Gemini code theft through one employee credential, a lab test of whether LLM sellers collude, and a skeptical look at Marlin-4B.
 
