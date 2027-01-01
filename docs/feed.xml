@@ -9,6 +9,44 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Which wall holds? Sandboxes, Grok 5, and a $7.5M open model</title>
+      <description>Grok 5 puts SpaceX back near the frontier at $2/$6 per million tokens, River-1-Base shows a transparent $7.5M bill for a 2.66T open model, desktop clients from OpenAI and Anthropic turn out to leak around their own privacy switches, and a new Eurobarometer paper shows where silicon samples hold up. The deep dive compares isolation boundaries for unattended agents, from the Bash sandbox and gVisor to Firecracker and unkernel's Linux-in-WebAssembly.
+
+Grok 5: SpaceX Super Intelligence back near the frontier at $2/$6 per million tokens, strong agentic scores, weaker on HLE-Diamond and DeepFinance
+River-1-Base: 2.66T open-weight base model built by four people for about $7.5M, with a transparent compute bill
+Desktop AI clients leak around privacy switches: ChatGPT Desktop workspace diffs and Claude Desktop's Sift beacon
+Silicon samples validated three ways on Eurobarometer data: good at structure, poor at individuals and countries
+Deep dive: picking the isolation boundary for an unattended agent, from the Bash sandbox and sandbox runtime to gVisor, Firecracker and unkernel (Linux in WebAssembly), with a three-step plan for this week
+
+Sources
+https://spacexsi.com/news/grok-5
+https://artificialanalysis.ai/articles/grok-5
+https://latent.space/p/ainews-grok-5/
+https://river.ai/river-1-base
+https://simonwillison.net/2026/Dec/31/grok-5-river-1/
+https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass
+https://github.com/openai/codex/issues/71902
+https://github.com/DavidBellamy/claude-sift-beacon-evidence
+https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/
+https://arxiv.org/html/2611.00256v2
+https://code.claude.com/docs/en/sandboxing
+https://code.claude.com/docs/en/sandbox-environments.md
+https://gvisor.dev/docs/architecture_guide/security/
+https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+https://github.com/pithings/unkernel
+https://docs.wasmtime.dev/security.html
+https://github.com/NJannasch/unkernel-rs
+https://github.com/southpolesteve/computerplease
+https://simonwillison.net/2026/Dec/31/unkernel/
+
+Voices: Mia: af_sarah, George: bm_george</description>
+      <pubDate>Fri, 01 Jan 2027 04:16:33 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2027-01-01</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2027-01-01/morning-signal-2027-01-01.mp3" length="13001806" type="audio/mpeg"/>
+      <itunes:duration>00:27:05</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Same ranking, different price: measuring how fast AI gets cheaper</title>
       <description>Anthropic drops default zero data retention for Opus 5.6, South Korea lets civil servants hang up on AI agents, NEJM AI cuts human peer review to one reviewer plus AI checks, and a new paper tracks how US AI safety research shifted after January 2025. The deep dive takes apart a pre-registered hedonic price index for AI inference: a 40% a year fall at constant capability against 7% in a CPI-style index, and why benchmark choice and old models decide the number.
 
