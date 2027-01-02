@@ -1,0 +1,13 @@
+{
+  "title": "The unglamorous lever: rerankers beat your RAG architecture",
+  "summary": "Five papers from the last week of December all find that a small off-the-shelf cross-encoder, a wide enough candidate pool and a smart cut beat graphs, fine-tuning and extracted memories, and that a missing system-prompt line hurts more than broken retrieval. What that means for how you build and test your own RAG and agent memory, including why a second relevant passage can make the answer worse.",
+  "shownotes": "The four-stage pipeline: hybrid retrieval, cross-encoder reranking, selection, reader (Accenture, What Matters Under a Token Budget?)\nFine-tuned rerankers and custom memory architectures add little over a stock reranker (Accenture; Rashomon Recall)\nThe candidate pool caps everything: log realised tokens, not just the budget\nAveraging, not adding: why a second relevant passage can hurt, and adaptive cutting with E-LongRAG\nFull context, reranked retrieval and Mem0: the winner depends on the benchmark, and the cost gap is large\nMutation testing a RAG agent: the grounding line in the system prompt is the real safeguard\nWhat to try this week: stock reranker, four logged metrics, adaptive cut, mutation tests in CI, verbatim memory\n\nSources\nhttps://arxiv.org/html/2612.40094\nhttps://arxiv.org/html/2612.34986\nhttps://arxiv.org/html/2612.39410\nhttps://arxiv.org/html/2612.36181\nhttps://arxiv.org/html/2612.37218\nhttps://dev.to/felipe0liveira/rags-humbling-week-rerankers-prompts-and-benchmarks-beat-fancy-graph-architecture-4074\n\nVoices: Mia: af_heart, George: bm_george",
+  "date": "2027-01-02",
+  "guid": "morning-signal-2027-01-02",
+  "published": "2027-01-02T04:21:08+01:00",
+  "audio_url": "https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2027-01-02/morning-signal-2027-01-02.mp3",
+  "audio_bytes": 14181262,
+  "duration_seconds": 1772.5606666666667,
+  "deep_dive": "The unglamorous lever. Why the reranker and the cut after it matter more than your RAG or memory architecture",
+  "voices": "Mia: af_heart, George: bm_george"
+}

@@ -1,0 +1,156 @@
+MIA: Morning Lucas, Saturday, second of January, and George and I are doing one topic properly today. It's the least glamorous part of a RAG pipeline, and going by a pile of papers from the last week of December, it's the part that matters most.
+GEORGE: Morning. So, the reranker, and the cut that comes after it. Between the twenty-first and the twenty-fourth of December, five or so arXiv papers came at RAG and agent memory from completely different angles and all landed on roughly the same thing.
+MIA: Which is a bit uncomfortable, because the same thing is: the graph, the extracted memories, the fine-tuning you spent weeks on, they matter far less than a small cross-encoder sitting over a decent candidate pool, plus a sensible decision about how much of that pool the model actually gets to read.
+GEORGE: That's the headline. Today is about whether it holds up, and where it breaks.
+MIA: Let me start with a confession, because this is exactly what happened to me. I spent a weekend building a knowledge graph over my documentation RAG. Entity extraction, relations, the lot. Then I dropped a twenty-two-million-parameter reranker behind my existing search in one afternoon and it beat the graph. So why does that keep happening?
+GEORGE: To answer that you have to look at the pipeline as four separate stages, because most people treat it as one blob called retrieval. Stage one is cheap and wide. B M twenty-five keyword search plus a small dense embedder, and you fuse the two rankings with reciprocal rank fusion, with the usual constant of sixty. Out comes a pool of the top fifty or top hundred candidates.
+MIA: The hybrid bit most of us already have.
+GEORGE: Right. Stage two is the cross-encoder. And the key mechanism is that it reads the query and the passage together, in one forward pass, and scores that pair. An embedding model never does that. It squeezes the query into one vector and the passage into another, separately, and then you compare the two vectors.
+MIA: So the embedder is judging two people from their passport photos, and the cross-encoder actually puts them in a room together.
+GEORGE: That's a good way of putting it. The cross-encoder can see that this word in the question lines up with that phrase in the passage. Much more accurate. The catch is you can't precompute anything, so it's far too slow to run over a whole corpus. That's why it only ever sees the pool from stage one.
+MIA: And stage three?
+GEORGE: Stage three is a selection rule, and it's the one people forget is a design decision at all. You either fill a token budget greedily from the top of the reranked list, or you cut at some score threshold. And stage four is the reader, the L L M that writes the answer.
+MIA: And the nice thing about the Accenture paper is that it measures those stages separately instead of just reporting one end-to-end number.
+GEORGE: Yes. It's called "What Matters Under a Token Budget?", by Koneru, Kumar and Radhakrishnan at Accenture's Center for Advanced AI, published on the twenty-fourth. The setup is exactly that pipeline. B M twenty-five plus a MiniLM embedder, fusion with k of sixty, then a reranker, then greedy filling of a token ceiling with whole conversation turns, presented in chronological order. The answerer is Claude Sonnet 4.6 at temperature zero, and the judge is Claude Opus 5.5, with GPT-5.5 as a second judge.
+MIA: And the benchmarks are conversational memory, so this is agent memory as much as document RAG.
+GEORGE: Eighty-four LongMemEval questions and two hundred LoCoMo questions. Now the headline number. At a budget of just five hundred and twelve tokens on LongMemEval, plain hybrid retrieval gets sixty-three point one percent. Add reranking over the hybrid top fifty and it goes to eighty-five point seven. That's twenty-two point six percentage points.
+MIA: From one stage. At a tiny budget.
+GEORGE: And evidence recall, meaning whether the needed turns actually made it into the context, went from point seven one four to point nine. On LoCoMo the gain is smaller but still real, forty-six percent to fifty-seven, so eleven points.
+MIA: And what's the reranker? Because I know the answer and I want you to say it.
+GEORGE: A stock twenty-two-million-parameter MiniLM cross-encoder, trained on MS MARCO. The one everybody has in their tutorials.
+MIA: So that's my weekend explained. The graph was trying to fix a stage-one problem with structure, when the actual issue was that my ranking inside the pool was mediocre.
+GEORGE: Probably. The evidence was already in the pool, it just wasn't near the top, and at a small budget only the top survives.
+MIA: One thing worth flagging: the gain shrinks as the budget grows.
+GEORGE: Yes. Twenty-two point six points at five hundred and twelve tokens, thirteen point one at a thousand and twenty-four, seven point one at two thousand and forty-eight. Which makes sense. If you let the reader see more, bad ordering hurts less, because the right turn gets in anyway, just lower down.
+MIA: So the reranker is most valuable exactly where the money is, when you're trying to keep the context small.
+GEORGE: Which brings us to the obvious next move. If a stock reranker gives you twenty points, surely a reranker fine-tuned on your own data gives you more.
+MIA: That's what I'd do. That's what every consultant would sell.
+GEORGE: The Accenture team tried it. A five-model fine-tuned ensemble, trained on a hundred and fifty-eight LongMemEval questions. And to be precise, that eighty-five point seven headline was actually the fine-tuned ensemble. The zero-shot cross-encoder got seventy-seven point four at that budget.
+MIA: So fine-tuning bought eight points there.
+GEORGE: Eight point three on LongMemEval at five hundred and twelve tokens. But after correcting for multiple comparisons, the Holm-adjusted p-value is point one one nine. Not significant. And then on LoCoMo, the ensemble was one point worse than zero-shot, fifty-seven against fifty-eight. And on LongMemEval at eight thousand one hundred and ninety-two tokens, the zero-shot reranker got ninety-two point nine percent, the fine-tuned one eighty-five point seven, and hybrid alone eighty-one.
+MIA: So at a larger budget the fine-tuned one is seven points worse than the stock model.
+GEORGE: Seven point one worse. And the interesting detail is why. Fine-tuning improved evidence coverage, so it got more of the right turns in. It just didn't turn that into better answers.
+MIA: Which is a lesson I keep having to relearn. Retrieval metrics going up is not the same as answers going up. I'd also say, from the business side, a five-model ensemble fine-tuned on a hundred and fifty-eight questions is a maintenance liability. Something you have to retrain and monitor. If it doesn't clearly win, it's pure cost.
+GEORGE: Agreed. And then there's the memory-architecture side, which is the second paper. "Rashomon Recall", by Deepesh Sonar, on the twenty-first. What I like about it is that the author takes apart his own memory system, called ICE.
+MIA: The rare paper where someone dismantles their own product.
+GEORGE: He compares ICE against vector search, long context, Mem0, A-Mem, Graphiti, and a no-memory baseline. And he separates pre-registered, pre-specified and exploratory results into different tables, which is more care than most memory papers take. The key ablation is on real user histories at a two-thousand-token budget. The full ICE system scores thirty-nine point two percent. A "small version", which is just verbatim turns, meaning search plus keyword search, fused and reranked, scores thirty-eight point three.
+MIA: And he can't tell those apart.
+GEORGE: The paper can't distinguish the difference from zero. And then the reranker's own contribution: plain vector search goes from twenty point nine percent to thirty-three point two with a reranker. Meaning search alone goes from fourteen to thirty-four point six.
+MIA: So the reranker more than doubles the meaning-search score, and everything clever on top adds about one point.
+GEORGE: Roughly, yes. Keyword search is worth something too, plus five point three without a reranker, plus three point seven with one. So the hybrid part is still pulling its weight.
+MIA: Here's my pushback, though. He built the system and he built the test. A lot of people would read this and think: single author, own benchmark, grain of salt.
+GEORGE: And you should. He built both ICE and the test set, and he gave most of the human verdicts himself. But notice which way the conclusion runs. It runs against his own architecture. If you were going to bias a study, you wouldn't bias it towards "my fancy system is basically a reranker".
+MIA: Fair. Bias towards the conclusion that hurts you is the kind I can live with.
+GEORGE: There's also a useful idea in that paper. It splits failures into three kinds. Not found, where the evidence never entered the pool. Found but not kept, where it was in the pool but got cut. And read but misread, where the reader had it and still got it wrong.
+MIA: That taxonomy alone is worth the read, because each one has a completely different fix. Not found is a stage-one problem. Found but not kept is ranking or selection. Misread is prompt or model.
+GEORGE: And people tend to throw architecture at all three.
+MIA: Okay, so now my second confession. I added a reranker to one of my pipelines a while back and accuracy went down. I assumed the reranker was bad on my domain. It wasn't.
+GEORGE: Let me guess. Your pool was too small.
+MIA: My pool was too small, and I was filling about three-quarters of my token budget. I never noticed because I only logged the budget I set, not what actually went in.
+GEORGE: That's exactly what happened in the Accenture study, which is nice because they actually chased it down. On LoCoMo at two thousand and forty-eight tokens, the reranked pipeline lost to plain hybrid retrieval. Sixty percent against sixty-five point five, and that one was significant, p of point oh two seven.
+MIA: So the reranker made things significantly worse.
+GEORGE: Apparently. But the cause was mechanical. The top-fifty pool only contained fifteen hundred and seventy-two tokens on average. So when you rerank and then fill a two-thousand-token budget from that pool, you physically can't fill it. Plain hybrid retrieval delivered two thousand and forty-seven tokens, basically the whole budget.
+MIA: So it wasn't really a ranking comparison. It was comparing fifteen hundred tokens of context against two thousand.
+GEORGE: Exactly. When they widened the pool to the top hundred, in a post hoc analysis, budget utilisation went from seventy-six point seven percent to ninety-nine point eight, and accuracy went to sixty-six percent. Slightly above hybrid. Candidate recall, whether the evidence is anywhere in the pool, went from point nine oh seven to point nine seven four with the top fifty and point nine eight six with the top hundred.
+MIA: The principle is simple once you say it out loud. The reranker can only promote what stage one brought in. It's a sorting step. It can't find anything.
+GEORGE: The analogy I'd use is an editor choosing from a stack of submissions. A brilliant editor with a thin stack will still publish a thin issue.
+MIA: And the practical thing is: log realised tokens, not just the nominal ceiling. It's one line of code and nobody does it.
+GEORGE: There's another descriptive number in there that I find clarifying. When evidence coverage was complete, accuracy was ninety-three point five percent. When it was missing, twenty-two point two.
+MIA: Which tells you most of the reader's job is already done if the right turns are in the window.
+GEORGE: With the caveat that it's descriptive, not causal. Questions where coverage is complete might also be easier questions. But the gap is large enough that it points you in the right direction.
+MIA: And the cost of this step? Because if I'm putting a reranker into an agent loop, latency is the thing I'll actually feel.
+GEORGE: In the Accenture setup, median local selection took about five hundred and forty-eight milliseconds with the reranker, against twenty-seven without it, on Apple hardware with cached embeddings. Half a second. But Rashomon Recall reports nineteen to forty-six seconds per prompt on real histories, on one laptop G P U.
+MIA: Forty-six seconds. That's not a memory lookup anymore, that's a coffee break.
+GEORGE: It depends heavily on hardware and on how much history you're scoring. Long real conversations mean a lot of text to push through the cross-encoder.
+MIA: So for an agent that queries memory at every step, this is a real design constraint. You'd want to rerank once per task rather than once per tool call, or cap the pool, or run it on proper hardware.
+GEORGE: Which is in tension with what we just said about widening the pool. More candidates, more recall, more latency. There's no free version.
+MIA: Alright. So we've got a good ranked list. Now the question I actually find most interesting. How much of it do you pass on? Because my instinct, and I think everyone's instinct with million-token windows, is: if it's relevant, put it in.
+GEORGE: And this is where "Averaging, Not Adding" comes in. Zongye Lyu at Monash, the twenty-second. The question is how an L L M reader combines several passages. Does it add up evidence, so two supporting passages are better than one? Or does it do something more like a weighted average?
+MIA: And the answer's in the title.
+GEORGE: It is. They tested ten open-weight readers, from one and a half billion to seventy-two billion parameters, Qwen, Llama, Mistral and Phi, on Natural Questions and TriviaQA. Take a weaker supporting passage, relevant but not great. On its own, it raises the log-odds of the right answer by at least two and a half logits in every reader. So it helps.
+MIA: Fine so far.
+GEORGE: Now put that same weaker passage next to a stronger one. Instead of helping further, it lowers the log-odds, by point seven to one point eight logits, again in every reader. The combined difference-in-differences is minus two point oh one logits, with a confidence interval from minus two point three seven to minus one point six five. So it's not noise.
+MIA: So the weak passage drags the average down. Like adding a mediocre reference to a strong job application. It doesn't add, it dilutes.
+GEORGE: That's the intuition, and a weighted-average model had the lowest cross-validated error in all ten readers.
+MIA: Okay, but here's my "so what" question. Is this a small-model artefact? Seventy-two billion is the top of their range. I'm using frontier models with huge context windows.
+GEORGE: That's the right worry. It's open readers up to seventy-two billion, and it's tested only on short English factoid answers. A frontier reader might well tolerate a weak second passage better. And notably, the Accenture paper, which used Sonnet 4.6, found the opposite kind of problem: not too much context, but too little, the unfilled budget.
+MIA: So both could be true. Dilution for small readers on short questions, starvation as the bigger issue for strong readers.
+GEORGE: And there's a nuance inside the averaging paper itself that people will miss. In a list of ten passages, with eight irrelevant ones, that same weak passage helped. And accuracy usually kept rising up to twenty passages. Only the Qwen 2.5 three billion model fell after twenty.
+MIA: Wait, so noise protects you from the averaging effect?
+GEORGE: In a sense. If the context is already full of junk, a weak-but-relevant passage is better than what's around it, so it pulls the average up. The dilution effect bites when your context is short and clean, where everything else is already strong.
+MIA: Which is precisely the situation a good reranker creates. You've cleaned up the context, and now the marginal weak passage hurts.
+GEORGE: Exactly. And the paper also says that for ranking retrievers at a fixed number of passages, hit rate and precision are fine as metrics. It's the cut that's subtle, not the ranking.
+MIA: So how do you cut in practice? A fixed top three feels crude.
+GEORGE: That's E-LongRAG, from Pranav Vinodh at NITK Surathkal, the twenty-third. It uses a per-query adaptive threshold on the cross-encoder scores. For each query you take the mean of the rerank scores minus alpha times the standard deviation, with a floor. The floor is point four, alpha is point five. If nothing clears the bar, you keep the top one anyway. And they remove near-duplicates at a cosine similarity of point eight five.
+MIA: So the threshold adapts to how the scores are spread for that query. If there's one clear winner and a flat tail, you keep little. If lots of passages score high, you keep more.
+GEORGE: Right. On HotpotQA, two hundred questions with a Qwen 2.5 one and a half billion reader, prompt tokens went from about fourteen hundred and sixty-eight to about four hundred and twenty-two. That's roughly a seventy percent cut. Latency went from eight hundred and twenty-five milliseconds to four hundred and fifty-one, so about one point eight three times faster. Exact match stayed at forty-six percent. Token F one went from twenty-five to thirty-four percent. And context precision went from about twenty percent to about sixty-one.
+MIA: That's a nice trade. Seventy percent fewer tokens, same exact match, better F one. What's the catch?
+GEORGE: Supporting-fact recall fell from a hundred percent to seventy-two and a half.
+MIA: Ah. So more than a quarter of the supporting facts got dropped.
+GEORGE: And the multi-hop bridge paragraphs are exactly what a threshold like this drops. A bridge passage doesn't look very relevant to the question by itself. It's relevant to the other passage. So a cross-encoder scoring query against passage gives it a middling score, and the threshold cuts it.
+MIA: That one worries me for research work, where half the questions are synthesis. "How did this policy affect that outcome", and the link sits in some paragraph that doesn't mention the outcome.
+GEORGE: And it's a silent failure. The answer still looks fluent. It's just missing the hop.
+MIA: Did the adaptive part actually beat a simple fixed cut?
+GEORGE: It adds four point three recall points over a static top two. So modestly, yes. One thing to flag: the abstract claims a thirty percent cut in cross-encoder latency for their cascade, but their own Table 2 shows forty-one point six to thirty-seven point two milliseconds, which is about eleven percent. So read the tables, not the abstract.
+MIA: Always. And the code for that one is public.
+GEORGE: Yes, on GitHub under the author's name.
+MIA: Okay, let's do the money part, because there's a comparison in the Accenture paper that I think every team lead should see. Full context versus reranked retrieval.
+GEORGE: Go on, this is your territory.
+MIA: On LongMemEval at five hundred and twelve tokens, reranked retrieval got eighty-five point seven percent and dumping the whole history into context got eighty-one. So the small context actually came out ahead. Now look at the bill. Eight hundred and sixty-eight billed input tokens per question, against a hundred and twenty-four thousand eight hundred and sixty. In dollars, about point four four cents per question against about thirty-eight cents.
+GEORGE: Something like eighty-five times cheaper, and at least as accurate.
+MIA: And if you're running an agent that answers a few thousand questions a day, that's the difference between a rounding error and a real line item. But, and this is the important but, on LoCoMo the picture reverses.
+GEORGE: Full context won by twenty-six points on LoCoMo at five hundred and twelve tokens.
+MIA: Twenty-six points. And the two only converged at eight thousand one hundred and ninety-two tokens, eighty-two versus eighty-three percent, with retrieval using forty-four and a half percent of the input.
+GEORGE: So on one benchmark retrieval is better and far cheaper, and on the other you need sixteen times the budget just to catch up.
+MIA: Then Mem0, the extracted-memory approach. It lost on LongMemEval at every budget. Seventy-six point seven, eighty point eight and eighty-six point three percent at five hundred and twelve, a thousand and twenty-four, and two thousand and forty-eight tokens, against eighty-four point nine, eighty-seven point seven and ninety point four for reranked retrieval. But on LoCoMo, Mem0 beat reranked retrieval by eleven, fifteen and nineteen points at the same ceilings.
+GEORGE: So which is better? Neither, and that's the point.
+MIA: And Mem0 has costs that don't show up in the accuracy tables. The extraction is a one-time pass with GPT-5.4-mini that cost about a dollar ninety-seven per LongMemEval history. And during ingestion, Azure's content filtering blocked one thousand three hundred and fifty-five chunks across eleven histories.
+GEORGE: That last one is quite a sobering operational detail.
+MIA: It's the kind of thing that kills a production system. Your memory layer silently refuses to remember parts of a user's history because a safety filter didn't like them. If I were building memory for, say, a Dutch healthcare or legal client, that would be a blocking issue before accuracy even comes up.
+GEORGE: And Rashomon Recall makes this benchmark dependence even starker, hence the title. On LongMemEval at two thousand tokens, vector search beat ICE by eleven point one points. On LoCoMo, ICE led by five point eight. On six real WildChat users, ICE led by seventeen point four.
+MIA: And on the real users, the other systems weren't even close.
+GEORGE: In that setup, with Qwen, ICE got sixty point one percent, Mem0 thirty point seven, Graphiti sixteen point one, and no memory at all eleven point two.
+MIA: Graphiti not that far above no memory. That's harsh for the graph camp.
+GEORGE: It is, though it's six users. And here's the detail I find most instructive. One question-design choice was enough to flip the verdict: asking about what the assistant itself said earlier in the conversation. On those questions ICE led by eighteen and a half points.
+MIA: Which makes total sense. A lot of memory setups mostly extract facts about the user. Then you ask, "what did you recommend to me last Tuesday?", and that was never written down.
+GEORGE: Whereas keeping turns verbatim, including the assistant's turns, just preserves it.
+MIA: So for anyone building memory into a Claude skill or an agent: keep the raw turns with dates, and put assistant-side questions in your eval set. Otherwise your benchmark is only measuring half the memory.
+GEORGE: And choose your benchmark to look like your users, because the ranking of architectures literally depends on it.
+MIA: There were two smaller items the same week pointing the same way, too.
+GEORGE: Yes, these come via a blog roundup on dev dot to. First, a reproducibility study of Rank-R1, a reranker trained with reinforcement learning to reason. According to the roundup, its generalisation advantage over plain supervised fine-tuning disappears on two newer benchmarks.
+MIA: So the fancy reasoning reranker joins the fancy graph.
+GEORGE: Same direction, yes. But the second one is a fair counterpoint for the graph people. The roundup reports that indexing L L M-extracted triplets as a second index inside an ordinary hybrid search engine raised recall at ten by nine point one points on a twenty-six-thousand-document industrial corpus.
+MIA: So the structure helps, but as another index feeding stage one, not as a separate graph database with its own query path.
+GEORGE: That's how I'd read it. Graph-like information as extra signal for the candidate pool, where it can fix the "not found" failures. Which is exactly the stage a reranker can't help with.
+MIA: That actually reconciles my weekend. The graph wasn't useless, I just bolted it on in the wrong place.
+GEORGE: Now the last paper, and for you, Lucas, probably the most directly useful one, given how much you think about autonomous agents. "Mutation Testing for Assessing RAG Pipeline Reliability", by Momtaz, Brescia and Ettari, also the twenty-second.
+MIA: Mutation testing as in software engineering? Deliberately break the code and check whether your tests notice?
+GEORGE: Exactly that. They took a deployed hybrid RAG agent, B M twenty-five plus MiniLM plus reciprocal rank fusion, built on LangGraph with nine tools, and injected thirteen deliberate faults. The corpus is a lovely niche one, two hundred and thirty-one pages of fifteenth-century incunabula, with thirty-two queries in Italian. Generators were Llama 3.3 seventy billion and GPT-4o.
+MIA: And what breaks it?
+GEORGE: Here's the surprise. The retrieval and context faults, dropping relevant documents, shuffling them, truncating them, injecting irrelevant pages, mostly lowered relevance, not faithfulness. Hallucination stayed at zero percent, except three point one percent for shuffling under GPT-4o.
+MIA: So when retrieval breaks, the answers get worse or more cautious, but not invented.
+GEORGE: Right. With adversarial context, sixty-six percent of answers were abstentions, thirty-four percent were faithful to the bad context but wrong, and zero percent fell back on the model's own parametric knowledge.
+MIA: And the fault that did cause hallucination?
+GEORGE: Removing the grounding instruction from the system prompt. The one line that tells the model to answer from the provided documents. Without it, GPT-4o hallucinated in twenty-eight point one percent of answers, against nine point four for Llama 3.3 seventy billion. And depending on which judge you used, the figure ranged from nine point four to thirty-seven and a half percent.
+MIA: And relevance?
+GEORGE: Relevance scores went up.
+MIA: Of course they did. The model is free to answer fluently from what it knows, so it sounds more on-topic.
+GEORGE: Which means if you monitor a single "answer quality" metric, the broken pipeline scores better than the working one.
+MIA: That's genuinely alarming for anyone running an agent unattended. The thing holding your grounding together isn't your retriever, it's one sentence in a prompt that someone might edit during a refactor.
+GEORGE: So test it like code.
+MIA: And I'd do it literally. Put it in CI. Run your eval set once with the grounding line removed and once with documents shuffled or dropped, report faithfulness and relevance as separate numbers, and fail the build if faithfulness drops. That's a guardrail that lets you stay out of the loop, because the pipeline tells you when someone quietly broke it.
+GEORGE: Let me put my skeptic hat on for a minute, because we've been quite enthusiastic.
+MIA: Go ahead.
+GEORGE: Every one of these results comes from small samples. Eighty-four to two hundred questions, six real users, thirty-two queries. The Accenture authors list their own limitations: two constructed benchmarks, only ten LoCoMo conversations, most extended analyses post hoc, one answerer model, and a protocol freeze that was internal rather than an external preregistration.
+MIA: To their credit, they say so.
+GEORGE: They do. And the constructed benchmarks disagree with each other, which is honestly the main finding of the week. So "reranker good, architecture bad" is a strong prior, not a law.
+MIA: My own skeptic point is about the cut. Thresholding is a precision-for-recall trade. For economic research questions, which are multi-hop or synthesis almost by default, dropping the bridge passage is the failure you won't see in a demo.
+GEORGE: And the averaging and E-LongRAG results are from small open readers on short factoid answers. I wouldn't assume they transfer one-to-one to a frontier model writing a long synthesis.
+MIA: So, concretely, Lucas, here's what I'd do this week. One: before touching architecture, put a stock cross-encoder behind your existing hybrid retrieval. The MiniLM MS MARCO one, or a multilingual cross-encoder if your documents are Dutch. Pull a wide pool, fifty to a hundred, and measure the difference on answers, not just recall at k.
+GEORGE: Two: log four numbers per query. Candidate recall, is the evidence in the pool at all. Evidence recall after selection. Realised tokens against the budget. And answer correctness. Then sort your failures into not found, found but not kept, and read but misread.
+MIA: Three: try the adaptive cut, mean minus alpha times the standard deviation of the rerank scores, with a top-one fallback, on a small eval set. And look specifically at your multi-hop questions to see if the bridge passage disappears.
+GEORGE: Four: the mutation test in CI. No grounding line, shuffled documents, removed documents. Faithfulness and relevance reported separately, and the build fails on faithfulness.
+MIA: And five, for agent or skill memory: keep turns verbatim with dates, and make sure your tests ask what the assistant said earlier, not only what the user said.
+GEORGE: None of which is glamorous. Which, I suppose, was the point.
+MIA: The unglamorous lever. Enjoy your weekend, Lucas.
+GEORGE: Cheers, see you Monday.

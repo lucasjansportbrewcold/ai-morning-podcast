@@ -9,6 +9,33 @@
     <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>The unglamorous lever: rerankers beat your RAG architecture</title>
+      <description>Five papers from the last week of December all find that a small off-the-shelf cross-encoder, a wide enough candidate pool and a smart cut beat graphs, fine-tuning and extracted memories, and that a missing system-prompt line hurts more than broken retrieval. What that means for how you build and test your own RAG and agent memory, including why a second relevant passage can make the answer worse.
+
+The four-stage pipeline: hybrid retrieval, cross-encoder reranking, selection, reader (Accenture, What Matters Under a Token Budget?)
+Fine-tuned rerankers and custom memory architectures add little over a stock reranker (Accenture; Rashomon Recall)
+The candidate pool caps everything: log realised tokens, not just the budget
+Averaging, not adding: why a second relevant passage can hurt, and adaptive cutting with E-LongRAG
+Full context, reranked retrieval and Mem0: the winner depends on the benchmark, and the cost gap is large
+Mutation testing a RAG agent: the grounding line in the system prompt is the real safeguard
+What to try this week: stock reranker, four logged metrics, adaptive cut, mutation tests in CI, verbatim memory
+
+Sources
+https://arxiv.org/html/2612.40094
+https://arxiv.org/html/2612.34986
+https://arxiv.org/html/2612.39410
+https://arxiv.org/html/2612.36181
+https://arxiv.org/html/2612.37218
+https://dev.to/felipe0liveira/rags-humbling-week-rerankers-prompts-and-benchmarks-beat-fancy-graph-architecture-4074
+
+Voices: Mia: af_heart, George: bm_george</description>
+      <pubDate>Sat, 02 Jan 2027 04:21:08 +0100</pubDate>
+      <guid isPermaLink="false">morning-signal-2027-01-02</guid>
+      <enclosure url="https://github.com/lucasjansportbrewcold/ai-morning-podcast/releases/download/ep-2027-01-02/morning-signal-2027-01-02.mp3" length="14181262" type="audio/mpeg"/>
+      <itunes:duration>00:29:33</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Which wall holds? Sandboxes, Grok 5, and a $7.5M open model</title>
       <description>Grok 5 puts SpaceX back near the frontier at $2/$6 per million tokens, River-1-Base shows a transparent $7.5M bill for a 2.66T open model, desktop clients from OpenAI and Anthropic turn out to leak around their own privacy switches, and a new Eurobarometer paper shows where silicon samples hold up. The deep dive compares isolation boundaries for unattended agents, from the Bash sandbox and gVisor to Firecracker and unkernel's Linux-in-WebAssembly.
 
